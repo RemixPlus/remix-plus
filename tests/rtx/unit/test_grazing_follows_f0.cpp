@@ -103,7 +103,7 @@ namespace dxvk {
     }
 
     void testArgs() {
-      static_assert(sizeof(OpaqueMaterialArgs) % 16 == 0, "The opaque material arguments stay 16-byte aligned.");
+      static_assert(sizeof(OpaqueMaterialArgs) == 112, "The opaque material arguments are seven 16-byte rows.");
       const OpaqueMaterialArgs defaults;
       require(defaults.grazingFollowsBaseReflectivity == 0, "The rule must be off by default in the shader arguments.");
       OpaqueMaterialArgs filled;
