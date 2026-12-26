@@ -301,6 +301,11 @@ The presenting thread and the render thread both look for changed options, to pr
 
 ## 2026-12-22
 
+### Fix: glass, water and mirrors in front of the sky were too bright
+A reflection or refraction ray (PSR) that left the scene added the light the pixel already held to it a second time. The surface's own glow and its diffuse layer counted twice, four times where both rays of a glass pixel left the scene, and the reflected sky then counted twice as well. The miss now replaces the stored light, as a hit does. Such glass, water and mirrors get darker; surfaces without a glow or a diffuse layer change only where both rays miss.
+- Options: none.
+- Commits: this commit. Port of upstream `ac50e03b2ee` (REMIX-6708).
+
 ### Fix: a shader compile or a capture no longer waits forever for a sleeping worker thread
 The thread pool that finishes ray tracing pipelines and writes a capture's buffers and textures woke a worker before it counted the new task. A worker that looked in between saw no work and slept again, so the task stayed in the queue until another one was scheduled. When none followed, the last compile of a start, a frame that needed the pipeline, a quit or a capture waited forever. The task is now counted first.
 - Options: none.
