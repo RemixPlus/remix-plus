@@ -155,6 +155,13 @@ struct ShadowTerminatorArgs
 // (resolveSimplifySecondaryHit).
 #define SECONDARY_RAY_FLAG_SIMPLE_SHADING (1u << 1)
 
+// RaytraceArgs::indirectSpecularFireflyFilter, how reSTIRGIFireflyThreshold limits the first bounce's specular radiance.
+#define INDIRECT_SPECULAR_FIREFLY_FILTER_OFF 0u
+// Each color channel on its own, which desaturates bright colors.
+#define INDIRECT_SPECULAR_FIREFLY_FILTER_PER_CHANNEL 1u
+// The luminance, with the channels scaled together.
+#define INDIRECT_SPECULAR_FIREFLY_FILTER_LUMINANCE 2u
+
 // Values of RaytraceArgs::underwaterEnable.
 #define UNDERWATER_OFF 0
 // Surfaces that the primary ray reached inside a medium.
@@ -639,7 +646,7 @@ struct RaytraceArgs {
   uint emissiveFollowsAlphaBlend;
 
   // rtx.shadowRays.firstHitSubsurface: 1 = the diffusion-profile subsurface shadow rays end at the first confirmed
-  // opaque hit (visibility.slangh). Last in the struct, so the offsets of the other members do not move.
+  // opaque hit (visibility.slangh).
   uint shadowRayFirstHitSubsurface;
 
   // Mean linear scale of the view-model correction applied this frame (1 without view models), for distances
@@ -658,6 +665,9 @@ struct RaytraceArgs {
   // rtx.hostCalibration.exposureRelativeViewModelEmissive: the emission of view model surfaces is multiplied by this
   // (viewModelEmissiveReferenceExposure / exposure), see resolve.slangh. 0 = off.
   float viewModelEmissiveExposureScale;
+
+  // INDIRECT_SPECULAR_FIREFLY_FILTER_* from rtx.integrateIndirect.specularFireflyFilterMode.
+  uint indirectSpecularFireflyFilter;
 
   // rtx.displacement.enableIndirectHit: 1 = the rays of the indirect passes march the relief of the displaced surfaces
   // they hit (opaqueSurfaceMaterialInteractionCreate). 0 while pomMode is Off.
