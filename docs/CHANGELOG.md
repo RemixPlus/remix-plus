@@ -301,6 +301,11 @@ The presenting thread and the render thread both look for changed options, to pr
 
 ## 2026-12-22
 
+### Fog can hide the sun's reflection more than it dims the sunlight
+A glossy surface mirrors the sun so brightly that the share of it thin ground fog lets through still clips to white, so wet or polished surfaces sparkled in fog as if nothing were in front of the sun. Haze v3's fog transmittance can now be applied to the sun's and moon's reflection as a power, without changing their diffuse light. At the default of 1 the picture is unchanged.
+- Options: added `rtx.skyProvider.sunReflectionFogPower` (default 1 = off), in the sky menu under Ground fog ("Fog Hides Sun Reflections").
+- Commits: this commit (from the Fallout 4 line, c4f3d2660ed).
+
 ### Fix: a shader compile or a capture no longer waits forever for a sleeping worker thread
 The thread pool that finishes ray tracing pipelines and writes a capture's buffers and textures woke a worker before it counted the new task. A worker that looked in between saw no work and slept again, so the task stayed in the queue until another one was scheduled. When none followed, the last compile of a start, a frame that needed the pipeline, a quit or a capture waited forever. The task is now counted first.
 - Options: none.

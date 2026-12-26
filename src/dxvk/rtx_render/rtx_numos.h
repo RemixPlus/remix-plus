@@ -53,6 +53,12 @@ namespace dxvk {
       "provider then discards what it measured about the old world (NUMOS's automatic ground level), and the VRAM "
       "budget releases GPU memory the old world held (see rtx.vramBudget.enable). A teleport "
       "that moves the camera far (rtx.atmosphere.cloudAnchorCutKm) is detected without it.");
+    RTX_OPTION_ARGS("rtx.skyProvider", float, sunReflectionFogPower, 1.0f,
+      "How strongly haze v3's fog hides the sun's and moon's reflection on glossy surfaces, as a power of the share of "
+      "the light the fog lets through. 1 dims the reflection as much as the diffuse light, which in thin ground fog "
+      "leaves wet or polished surfaces sparkling white. Higher values fade the reflection sooner. The diffuse light, "
+      "the clouds' shadow and surfaces outside the fog do not change.",
+      args.minValue = 1.0f, args.maxValue = 16.0f);
     RTX_OPTION("rtx.numos", bool, logLights, false,
       "Logs the direction, strength and cloud shading of the sun and moon lights of every ray traced frame, as they are "
       "handed to the light manager. For tests: the log grows by one line per light and frame.");
