@@ -208,6 +208,22 @@ namespace dxvk {
       require(pack(surface)[kIndexStrideOffset] == 4, "An emissive blend alone does not set the additive flag.");
     }
 
+    void testFacingSharesIndexStride() {
+      RtSurface surface = makeSurface();
+      surface.firstIndex = 0xFFFFFFu;
+      surface.indexStride = 4;
+      surface.isOneSided = true;
+      require(pack(surface)[kIndexStrideOffset] == (4u | SURFACE_ONE_SIDED_FLAG), "The one-sided flag keeps the index stride.");
+
+      surface.isFrontFaceFlipped = true;
+      surface.isAdditiveBlend = true;
+      surface.alphaState.emissiveBlend = true;
+      const uint32_t packed = pack(surface)[kIndexStrideOffset];
+      require((packed & SURFACE_INDEX_STRIDE_MASK) == 4, "The index stride survives all three flags.");
+      require((packed & ~SURFACE_INDEX_STRIDE_MASK) ==
+              (SURFACE_ONE_SIDED_FLAG | SURFACE_FRONT_FACE_FLIPPED_FLAG | SURFACE_ADDITIVE_BLEND_FLAG), "The three flags have bits of their own.");
+    }
+
   }
 
 }
@@ -220,6 +236,7 @@ int main() {
     dxvk::testLostCutoutStaysOpaque();
     dxvk::testCutoutApplies();
     dxvk::testAdditiveBlendSharesIndexStride();
+    dxvk::testFacingSharesIndexStride();
   } catch (const dxvk::DxvkError& error) {
     std::cerr << "TEST FAILED: " << error.message() << std::endl;
     return -1;

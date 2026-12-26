@@ -272,8 +272,12 @@ struct RtSurface {
     writeGPUHelperExplicit<1>(data, offset, color0Stride);
 
     writeGPUHelperExplicit<3>(data, offset, uint32_t(firstIndex + firstIndexOffset));
-    assert(indexStride < SURFACE_ADDITIVE_BLEND_FLAG);
-    writeGPUHelperExplicit<1>(data, offset, uint32_t(indexStride | (isAdditiveBlend && alphaState.emissiveBlend ? SURFACE_ADDITIVE_BLEND_FLAG : 0u)));
+    assert((indexStride & ~SURFACE_INDEX_STRIDE_MASK) == 0);
+    uint32_t indexStrideAndFlags = indexStride;
+    indexStrideAndFlags |= isAdditiveBlend && alphaState.emissiveBlend ? SURFACE_ADDITIVE_BLEND_FLAG : 0u;
+    indexStrideAndFlags |= isOneSided ? SURFACE_ONE_SIDED_FLAG : 0u;
+    indexStrideAndFlags |= isFrontFaceFlipped ? SURFACE_FRONT_FACE_FLIPPED_FLAG : 0u;
+    writeGPUHelperExplicit<1>(data, offset, indexStrideAndFlags);
 
     const AlphaState alpha = gpuAlphaState();
 
@@ -421,6 +425,8 @@ struct RtSurface {
 
     static_assert(static_cast<uint32_t>(TexGenMode::Count) <= 4);
     textureFlags |= ((static_cast<uint32_t>(texgenMode) & 0x3) << 17);
+    // Texture flags bits 16 and 19-30 hold the cutout. The buffer flags hold isViewModel, and the index stride's byte
+    // holds isOneSided and isFrontFaceFlipped (surface_shared.h).
     if (hasCutout()) {
       assert(cutoutSamplerIndex <= SURFACE_CUTOUT_SAMPLER_MAX);
       textureFlags |= (cutoutChannel & 0x3u) << SURFACE_CUTOUT_CHANNEL_SHIFT;
@@ -594,7 +600,9 @@ struct RtSurface {
       "  isMotionBlurMaskOut: ", isMotionBlurMaskOut, "\n",
       "  skipSurfaceInteractionSpritesheetAdjustment: ", skipSurfaceInteractionSpritesheetAdjustment, "\n",
       "  spriteSheetEmissiveOnly: ", spriteSheetEmissiveOnly, "\n",
-      "  isHexTiled: ", isHexTiled));
+      "  isHexTiled: ", isHexTiled, "\n",
+      "  isOneSided: ", isOneSided, "\n",
+      "  isFrontFaceFlipped: ", isFrontFaceFlipped));
     
     // Print alpha state
     Logger::warn("=== Alpha State ===");
@@ -717,6 +725,11 @@ struct RtSurface {
   // rtx.windDeform.instanceShear: the wind that leans each host placement. Null: none. A pointer, since most
   // instances have none.
   std::shared_ptr<const PointInstancerWind> instanceWind;
+
+  // Facing in world space, from the flags of the instance (InstanceManager::updateInstance).
+  // Set when the instance is culled from behind, so emission leaves the front only.
+  bool isOneSided = false;
+  bool isFrontFaceFlipped = false;
   // on the GPU, multiple copies of this surface with different transforms will exist.  They will be in a continuous block, starting at surfaceIndexOfFirstInstance.
   size_t surfaceIndexOfFirstInstance = SIZE_MAX;
 };
