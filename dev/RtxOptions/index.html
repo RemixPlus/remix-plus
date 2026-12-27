@@ -5062,6 +5062,38 @@
 <td style="text-align: left;">A flag to enable or disable advancing time used by Remix subsystems (particle effects, animations, etc.).<br></td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.airShadow.direction</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, -1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The direction a game's light in the air (its light beams) travels in, in world space, for the shadow effects read as RemixFxAirShadow. A game plugin sets it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.airShadow.newShare</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">The share of a frame's own shadow rays in the running mean. Lower is steadier, higher follows moving things sooner.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.airShadow.rayLengthMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">400</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">20000</td>
+<td style="text-align: left;">How far away something may be and still shade the air, in metres.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.airShadow.reach</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How that light is spread over the distance, in world units: a share exp(-reach / distance) of it is in front of a distance. The shadow is worked out for slices of air that hold the same share each. 0 turns the shadow off. A game plugin sets it.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.aliasing.beginPass</td>
 <td style="text-align: center;">int</td>
 <td style="text-align: center;">0</td>
@@ -5846,6 +5878,78 @@
 <td style="text-align: left;">Deprecated: replaced by rtx.atmosphere.cloudBaseHeightMeters. An existing value is migrated automatically. Save the config again to stop the notice.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusBaseHeightMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">5500</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The height of the sheet of thin broken clouds, in metres. Real ones form from about 2000 to 7000. Higher up the cloudlets look smaller.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusCellSizeMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">400</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The size of one cloudlet with the gap beside it, in metres. 200 gives the fine grains of cirrocumulus, 400 altocumulus, 1000 large loose lumps. Use one size for all weathers: while it changes, the whole pattern slides across the sky.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusCoverageMean</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">The share of the sky the patches of thin broken clouds take, from 0 to 1. The gaps between the cloudlets of a patch come on top. Toward the edge of a patch the cloudlets grow smaller and fewer.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusEnable</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Draws altocumulus: thin broken clouds, patches of small soft cloudlets with clear sky between them, below the cirrus and above the other clouds. Like the cirrus it is a textured sheet rather than a marched volume, so it costs little. It casts a faint shadow and shows in reflections. Off, it costs nothing.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusNoiseSeed</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Picks a different pattern of thin broken clouds. Changing it bakes the pattern again, which takes a fraction of a millisecond.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusOpticalDepth</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">How opaque the thickest cloudlets are looking straight up. Around 0.3 is a faint veil of cloudlets the blue shows through, 1 is white, and above 2 they turn grey underneath.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusRippleAmount</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">How strongly the cloudlets line up in ripples, in the parts of the sky that have them. 0 leaves loose cloudlets everywhere.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusRippleDirection</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">360</td>
+<td style="text-align: left;">The compass direction the ripples follow one another in, in degrees. The rolls themselves lie across it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudAltocumulusWindScale</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1.5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How fast the thin broken clouds drift, as a multiple of Cloud Wind Speed and along Cloud Wind Direction.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.atmosphere.cloudAnchorCutKm</td>
 <td style="text-align: center;">float</td>
 <td style="text-align: center;">0.5</td>
@@ -6422,6 +6526,14 @@
 <td style="text-align: left;">Deprecated: replaced by rtx.atmosphere.unitsPerMeter and rtx.atmosphere.worldScale. An existing value is migrated automatically. Save the config again to stop the notice.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.atmosphere.cloudSecondaryLutDriftInterleave</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Keeps updating the cloud reflection dome in parts while the weather or the sun changes slowly. Without it any change, however small, updates the whole dome, so the saving is lost for as long as a weather transition lasts. A fast change still updates the whole dome every frame, and a sudden one (a weather command, switching a cloud layer on or off) starts it over at once instead of fading in. No effect with Cloud Reflection Interleave at 0.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.atmosphere.cloudSecondaryLutEnable</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">True</td>
@@ -6508,6 +6620,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Deprecated: replaced by rtx.atmosphere.cloudMarchRate = 3 (Sixteenth). An existing value is migrated automatically. Save the config again to stop the notice.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.cloudSkipUnseenTiles</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Leaves out the cloud work on the parts of the screen that show only surfaces in front of the clouds: a whole room, or the ground outdoors. This frame's own depth decides, so clouds are there in the same frame a door opens on the sky. The picture stays the same. It works with Cloud March Rate at half, quarter or sixteenth rate (Auto often picks one), not at full rate or with Quarter March Schedule 0. Reflections and the sky's light do not use these passes and are not affected.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.atmosphere.cloudSkyAmbientCloudOcclusionStrength</td>
@@ -7148,6 +7268,14 @@
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: left;">v3 haze: rolling fog. How far the wisps break apart into separate wisps with clear air between them. At 1 (with Rolling Fog Turbulence at 1) the gaps are clear and the wisps twice the fog's density; at 0 the wisps are only a gentle unevenness in an unbroken fog. The fog's mean density stays the same. Does nothing while Rolling Fog Turbulence is 0.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.atmosphere.hazeSkipEmptyInterior</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">v3 haze: in an interior whose air holds no fog (no Interior Fog Visibility, no fog from the game and no fog volume in range), leaves out the haze work that has nothing to light. In every interior it also refreshes the distant air's light only now and then, because no pixel shows it there. The picture is the same. The frame that brings fog into the room, or that leaves the interior, does all of the work again at once.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.atmosphere.hazeSkyFogLut</td>
@@ -8019,7 +8147,15 @@
 <td style="text-align: center;">False</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">Halo Meter: uses the addon's exact sky handling: the sky metered at albedo 1 with full weight at any brightness, no mean floor and no hold. Overrides rtx.autoExposure.halo.skyWeightMax, skyLumLow, skyLumHigh, meanFloorEv and minCoverage. Use it with rtx.autoExposure.halo.maxEv = 8 for the addon's limit.</td>
+<td style="text-align: left;">Halo Meter: uses the addon's exact sky handling: the sky metered at albedo 1 with full weight at any brightness, no mean floor and no hold. Overrides rtx.autoExposure.halo.skyWeightMax, skyLumLow, skyLumHigh, meanFloorEv, minCoverage, holdMaxStops, excludeGlowBeforeSky, excludeGlowBeforeSurfaces and excludeHaze. Use it with rtx.autoExposure.halo.maxEv = 8 for the addon's limit.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.autoExposure.halo.brightLimit</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Halo Meter: the highest mean level the exposed picture may have (scene light times exposure, before the tone curve; a grey card sits at rtx.autoExposure.halo.target). The meter takes the mean of the stops, so from under a dark roof, in a doorway or a cave mouth it goes by the dark and the land outside turns white; the plain mean goes by the bright part. It only ever darkens the picture. A pixel counts up to a level of 2, so a flame or the sun's disc hardly matters. About 0.3. Range 0 to 4, 0 = no limit.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.autoExposure.halo.centreWeight</td>
@@ -8062,6 +8198,30 @@
 <td style="text-align: left;">Halo Meter: meters the lighting rather than the image. Each pixel is divided by its albedo (at least 0.05) and multiplied by 0.18, so dark and pale textures under the same light meter the same. Sky pixels count as albedo 1. This is the addon's behaviour. Turn it off only to compare.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.autoExposure.halo.excludeGlowBeforeSky</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Halo Meter: leaves out the glow of effects in front of the sky, such as auroras. Needs a sky provider (NUMOS). With rtx.hostCalibration.emissiveBlendsFollowExposure that glow follows the exposure, so an effect that fills the view would otherwise drive the exposure to its floor.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.autoExposure.halo.excludeGlowBeforeSurfaces</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Halo Meter: leaves out the glow of effects in front of surfaces as well, such as clouds on a mountain or a fire. A pixel counts only for what the surface behind the effect adds. Turn it on for a game whose effects follow the exposure (rtx.hostCalibration.emissiveBlendsFollowExposure): bright clouds would otherwise darken the landscape around them. Needs a sky provider (NUMOS).</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.autoExposure.halo.excludeHaze</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Halo Meter: leaves out the haze and the clouds in front of surfaces, so the exposure goes by the light on the land and not by the air before it. The meter divides each pixel by the surface's albedo, so without this, haze in front of dark trees counts as several times the light it is, and misty views come out too dark, most of all with a low sun. Needs rtx.autoExposure.halo.excludeGlowBeforeSurfaces, a sky provider (NUMOS) and rtx.atmosphere.hazeMode v3.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.autoExposure.halo.excludeViewModel</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">True</td>
@@ -8084,6 +8244,14 @@
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: left;">Halo Meter: how far, from 0 to 1, the view model's share of the metered frame must rise above its average over about the last second to hold the exposure for up to half a second, as when a sight kicks back into the frame. The average resets on camera cuts. 1 never holds this way. About 0.15 catches aiming and recoil.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.autoExposure.halo.holdMaxStops</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Halo Meter: how far, in stops, an exposure held by rtx.autoExposure.halo.minCoverage may be from the one a bright sky in view asks for. It adapts to within this range. Without a limit, looking up while a night turns into a day keeps the night's exposure and shows a white picture. A night sky sets no limit. 0 = no limit, 2 suits a game with a day and a night. Range 0 to 16.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.autoExposure.halo.maxEv</td>
@@ -8116,6 +8284,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Halo Meter: the lowest exposure, in stops. The addon allows -24 to 0.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.autoExposure.halo.pixelFloor</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.0001</td>
+<td style="text-align: center;">1e-08</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Halo Meter: the darkest light a pixel counts as, in linear scene units before exposure. A frame darker than this is shown darker, it gets no more exposure. The light of a physically calibrated sky (NUMOS) while the sun is 5 to 10 degrees under the horizon is far below the default, so a game plugin can lower it for dusk and dawn. Range 1e-8 to 1.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.autoExposure.halo.saturatedLightWeight</td>
@@ -11307,7 +11483,7 @@
 <td style="text-align: center;">False</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">Updates UV-only animation of compatible fixed-function geometry without a BLAS refit, which saves GPU time. Shader capture, skinning, smooth normals and active opacity micromaps keep the refit. Turn it off to always refit animated geometry.</td>
+<td style="text-align: left;">Updates UV-only animation of compatible fixed-function geometry without a BLAS refit, which saves GPU time. Shader capture, skinning, wind, view models, smooth normals and active opacity micromaps keep the refit. Turn it off to always refit animated geometry.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.geometryHashMemoSelfCheckFrames</td>
@@ -11670,6 +11846,14 @@
 <td style="text-align: left;">Converts the game's light units to physical units: the radiance of every game, API and converted light is scaled by 2^lightsEv (stops). The sky provider's own lights (the NUMOS sun, moons and lightning) are physical already and are not scaled. 0 = use the game's units as they are. Measure it with the photometer (Diagnostics).</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.hostCalibration.nearLightLimit</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The most a single small round light gives a surface right next to it, in the game's own light units (before lightsEv): radiance x pi x radius^2 / distance^2 never passes this value. A game's lamp shines from a point in the air and is at its brightest a fixed level, while a light at the tip of a flame burns out the candle, the hearth or the wall beside it. Light further away hardly changes: it falls by half at the distance where the light alone would give this value. Applies to sphere lights without a projected image. 0 = off, the physical falloff.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.hostCalibration.seenEmissiveDisplayLevel</td>
 <td style="text-align: center;">float</td>
 <td style="text-align: center;">0</td>
@@ -11684,6 +11868,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">With exposureRelativeViewModelEmissive: the exposure (linear, rtx.tonemap.exposureBias included) at which view model surfaces glow at their authored level. Higher values make them brighter. Range 0.01 to 1024.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.hostCalibration.viewerLight</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">A faint light from the viewer's side on people (instances with REMIXAPI_INSTANCE_CATEGORY_BIT_VIEWER_LIT, or rtx.viewerLitTextures). Many games light their characters like this so that faces stay readable, and without it they look too dark beside the room around them. The value is its strength as a multiple of the average light in the picture, as the auto exposure measures it, so it fades in dark places. It is only seen by the camera: it casts no shadows and lights nothing else. About 1 to 2 comes close to such games. Range 0 to 8; 0 = off. Needs rtx.preExposure.enable and the auto exposure.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.hostImport.deferPrepareFlush</td>
@@ -11732,6 +11924,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Uses the dielectric reflectance an API material declares (remixapi_MaterialInfoDielectricSpecularEXT) as the F0 of its non-metal texels in place of the standard 0.04, scaled by the specular level of a specular/gloss map. For hosts whose content authors a specular level per material. Materials without the struct are unaffected. Takes effect immediately.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.hostImport.keepBlasOnContentRefresh</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Saves GPU and CPU time for meshes whose colors or texture coordinates the host refreshes every frame with remixapi_MeshInfoRefreshGeometryEXT while their positions stay the same, such as glows, mist and scrolling foam. The runtime compares the positions, normals and indices with the last refresh. When they are the same, it only copies the new vertices and keeps the acceleration structure and the instances. Skinned surfaces, meshes that sway in the wind, generated smooth normals and view models take the usual path. The image is the same. Takes effect with the second refresh of a mesh.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.hostImport.lockFreeIdleMeshFlush</td>
@@ -14190,6 +14390,14 @@
 <td style="text-align: left;">Logs the direction, strength and cloud shading of the sun and moon lights of every ray traced frame, as they are handed to the light manager. For tests: the log grows by one line per light and frame.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.numos.upscalerSkyMask</td>
+<td style="text-align: center;">int</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Which pixels tell the upscaler (DLSS, ray reconstruction, FSR) to take this frame's colour instead of its history, because the sky, its clouds and the air move on their own. 0: Off, none. 1: Everywhere, every pixel by its share of sky, clouds and air. 2: Open sky, only sky with no surface within 3 pixels, and fully. NVIDIA's guide asks for a mask of only 0 and 1 on few spots. With 1, leaves around every gap to the sky can turn into flat grey squares, and in dense fog every surface loses part of its history.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.ommHoldBoundMicromaps</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">True</td>
@@ -16414,12 +16622,60 @@
 <td style="text-align: left;">Simulates and draws raster particles (rain, snow and emitters a game creates) over the rendered frame. They are lit by the volumetric radiance cache, depth-tested against the scene and drawn before tone mapping, but they are not seen in reflections, refractions or shadows.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.rasterParticles.gameSnowBrightness</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Multiplies the light those flakes reflect.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.rasterParticles.gameSnowDensity</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Multiplies the number of snow flakes of a game that describes its own snowfall (__precip.snow).</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.rasterParticles.gameSnowReach</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Multiplies how far around the camera that snowfall reaches. The flakes per cubic metre stay, so their number grows with its third power, up to 32768.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.rasterParticles.gameSnowSize</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Multiplies the size of the snow flakes of a game that describes its own snowfall (__precip.snow).</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.rasterParticles.gameSnowSizeSpread</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">How far the sizes of those flakes lie apart. 0: nearly one size. 1: most are a third as wide, a few twice as wide.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.rasterParticles.hideAtViewModel</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">True</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Hides particles at pixels covered by the view model (first-person hands and weapon), whose depth does not match the world camera's.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.rasterParticles.hostPictureBlend</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Lays the smoke, dust and steam a host or a game draws over the picture as most older games do: on the picture's gamma scale, not as light. Blended as light, thin smoke shows several times too strong in front of something dark, faint additive effects and dark smoke too weak. While there are such particles, it costs one pass over the screen and an image of the output's size.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.rasterParticles.lightGain</td>
@@ -16446,12 +16702,28 @@
 <td style="text-align: left;">Rain amount (0..1) added to the weather's own amount. With a sky provider the weather presets set the amount (weather.rain), or the game through __precip.amount.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.rasterParticles.rainDropSize</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.012</td>
+<td style="text-align: center;">0.001</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: left;">Width of a rain streak, in metres. Thinner streaks make finer rain.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.rasterParticles.rainOpacity</td>
 <td style="text-align: center;">float</td>
 <td style="text-align: center;">0.3</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: left;">Opacity of a rain streak at its centre.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.rasterParticles.rainSeesFog</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Rain drops show the sky through the fog behind them. In rain that fog is most of what the sky shows, and without it drops take the light of the clear sky or the clouds above the fog. Costs three short fog evaluations per drop.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.rasterParticles.rainSpawnRate</td>
@@ -16494,6 +16766,14 @@
 <td style="text-align: left;">Snow amount (0..1) added to the weather's own amount (weather.snow, or __precip.amount).</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.rasterParticles.snowClumps</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Draws every snow flake as a small clump with a shape of its own that turns as it falls, instead of a soft round dot. On average each covers as much. The snowfall a game describes itself (__precip.snow) always looks like that where it has no picture.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.rasterParticles.snowOpacity</td>
 <td style="text-align: center;">float</td>
 <td style="text-align: center;">0.9</td>
@@ -16507,7 +16787,7 @@
 <td style="text-align: center;">4000</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">500000</td>
-<td style="text-align: left;">Snow flakes spawned per second at a snow amount of 1, in a volume of 24 x 24 x 12 metres around the camera.</td>
+<td style="text-align: left;">Snow flakes spawned per second at a snow amount of 1, in a volume of 24 x 24 x 12 metres around the camera. Not used while the game describes its own snowfall (__precip.snow).</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.rasterParticles.spawnBudget</td>
@@ -16638,6 +16918,14 @@
 <td style="text-align: left;">Replaces the picture with colors that show where rays are expensive and why. documentation/PerformanceTools.md explains how to read each view.<br>0: Off.<br>1: Ray cost, how long the graphics card works on the ray of each pixel. It needs a card that can read its clock in a shader (VK_KHR_shader_clock).<br>2: Cutout stops, how often a ray has to stop at a cutout to look for a hole in its texture. Blue cutouts have an opacity micromap, orange ones have none.<br>3: Kind of tree, how the acceleration structures hold each mesh: merged with others, on its own, repeated, or moving.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.rayreconstruction.albedoGuideFloor</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">The least diffuse albedo that DLSS Ray Reconstruction is told a surface has. It takes surfaces without any (burnt wood, a black effect surface that only glows) for brightly lit ones and shows them white. Only the guide changes, not the light on the surface. 0 = off, 0.02 is a dark soot.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.rayreconstruction.clearSkyHistoryBehindParticles</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">False</td>
@@ -16724,6 +17012,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Render preset for Ray Reconstruction. Default = 0 (DLSS picks the best preset), A = 1, B = 2, C = 3, D = 4, E = 5, F = 6.<br>A, B and C are the CNN models, which cost less than the transformer models on older and mobile GPUs.<br>They need an nvngx_dlssd.dll older than version 310.4 in the runtime folder (.trex).<br>With a newer DLL they fall back to Default and log a warning.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.rayreconstruction.skyGuides</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Gives pixels without a surface the guide values NVIDIA recommends for sky: a diffuse albedo of 0.5 and an infinite reflection distance, instead of 0 for both.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.rayreconstruction.smoothPreExposureSteps</td>
@@ -17318,6 +17614,70 @@
 <td style="text-align: left;">Indicates that pseudo-random number generator should be seeded with the frame number of the application every frame, otherwise seed with 0.<br>This should generally always be enabled as without the frame index each frame will typically be identical in the random values that are produced which will result in incorrect rendering. Only meant as a debugging tool.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.roomLight.negX</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The room's light that arrives from the world's -X side, linear radiance. A surface that faces -X gets the most of it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.roomLight.negY</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The room's light that arrives from the world's -Y side, linear radiance. A surface that faces -Y gets the most of it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.roomLight.negZ</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The room's light that arrives from the world's -Z side, linear radiance. A surface that faces -Z gets the most of it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.roomLight.posX</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The room's light that arrives from the world's +X side, linear radiance. A surface that faces +X gets the most of it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.roomLight.posY</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The room's light that arrives from the world's +Y side, linear radiance. A surface that faces +Y gets the most of it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.roomLight.posZ</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The room's light that arrives from the world's +Z side, linear radiance. A surface that faces +Z gets the most of it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.roomLight.reach</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The distance in world units over which 63 % of the room's light arrives along a ray before it hits a surface (95 % over three times that). Smaller values fill narrow places, higher values keep them dark. 0 uses 1.5 metres (rtx.sceneScale).</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.roomLight.strength</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How much of the room's own light (rtx.roomLight.posX to negZ) reaches the scene. Games light rooms with a light without a source, a colour per direction that reaches everything; this adds it over the indirect rays, and only as far as they see free space (rtx.roomLight.reach), so corners, undersides and gaps stay dark. 1 gives an open spot all of it, 0 turns it off and costs nothing. A host sets it, for interiors only.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.russianRoulette1stBounceMaxContinueProbability</td>
 <td style="text-align: center;">float</td>
 <td style="text-align: center;">1</td>
@@ -17596,6 +17956,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">The shadow rays of diffusion-profile subsurface scattering (the profile sample, the transmission boundary term and the single-scattering sample) stop at the first confirmed opaque hit instead of searching for the closest one. Their hit distance is never read, so the image should not change, and occluded rays get cheaper. Affects only scenes with diffusion-profile subsurface materials.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.shadowRays.startFootprints</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Shadow rays of direct light start this many pixel footprints away from the surface, towards the light. Far tree and grass cards whose normals point up are lit from both sides alike, and without this the half that faces away from the light shades itself. 1 is enough. Shadows inside one pixel are lost. 0 = rays start at the surface. 0 to 16.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.shadowTerminator.enableOffset</td>
@@ -17942,6 +18310,222 @@
 <td style="text-align: left;">Diagnostic: paint every sky miss green when the ray tracing passes read this frame's NUMOS AtmosphereArgs from their constant buffer (skyArgs), red when they read anything else (a stale or unbound buffer).</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.skyProvider.backdropDisplayLevel</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How bright a white backdrop is in the exposed picture, before tone mapping. Range 0 to 16.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.backdropHorizon</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">While rtx.skyProvider.visibleToCamera is off: the display color (0 to 1) seen at the horizon and below it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.backdropLayerDistanceMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">While rtx.skyProvider.visibleToCamera is off: blended surfaces that glow (clouds, auroras) farther from the camera than this belong to the backdrop. They show in their display colors at rtx.skyProvider.backdropDisplayLevel, whatever the exposure, and neither the sun nor the sky lights them. For a game plugin that draws the game's own sky on a shell around the camera. 0 = off.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.backdropMiddle</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">While rtx.skyProvider.visibleToCamera is off: the display color (0 to 1) seen 18 degrees above the horizon.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.backdropZenith</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">While rtx.skyProvider.visibleToCamera is off: the display color (0 to 1) seen straight up in place of the sky. For worlds whose sky is not an earthly one, set by a game plugin. Black by default. The exposure ignores it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.belowHorizonLight</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">How much of the sky's light comes from below the horizon. The sky continues the horizon downward there, which stands for the light of the ground outdoors. In a room nothing is down there: the light comes in through gaps between the floor and the walls and lights the foot of the walls. 0 takes it away, light through windows and openings above the horizon stays. A game plugin can set it for interiors.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.displayFloor</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The least the sky gets in the exposed picture, before tone mapping, as red, green and blue: the sky the camera sees, its clouds, the veil over land far away, and their reflection in water and mirrors. A real sky long before dawn is black beside a land bright enough to play in; many games paint it a dark blue. The sky never gets darker than about 70 % of this colour, and clouds, stars and glows still stand out. The sun, the moons, the haze over the land and the light on the scene stay as they are. A game plugin can set it by the hour and the weather. Range 0 to 16, 0 = off.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.displayGain</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">1, 1, 1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Multiplies the red, green and blue light of the sky the camera sees, its clouds, the haze, and their reflection in water and mirrors, before rtx.skyProvider.displayLimit. The light on the scene, the sun and the moons stay as they are. A real sky is a deeper violet blue than the ones many games paint; a game plugin can set the difference by the weather. Range 0 to 16, 1 = as it is.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.displayLimit</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">About the brightest the sky gets in the exposed picture, before tone mapping: the sky the camera sees, its clouds, the haze, and their reflection in water and mirrors. A real sky at dusk is many times brighter than the land under it, so an exposure for the land shows it white. Many games paint both at the same brightness; a game plugin can set this by the hour. What is brighter still stands out a little, so clouds keep their shading. The strongest of red, green and blue counts, so white clouds stay white beside a deep blue sky. The sun, the moons and the light on the scene stay as they are. Range 0 to 16, 0 = no limit.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.displayLimitContrast</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.9</td>
+<td style="text-align: left;">How much of its light and shade a sky far above rtx.skyProvider.displayLimit keeps, as a power, 0.25 to 0.9. At 0.25 a closed ceiling of cloud comes out nearly even. Higher values show its darker and brighter parts; a sky four times over the limit stays as bright as it was, a darker one gets darker. A game plugin can raise it under closed clouds.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.displayLimitThinHaze</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How much thin haze over surfaces follows rtx.skyProvider.displayLimit, 0 to 1. At 0 only haze that is itself brighter than the limit gets darker: with a low limit, thin haze near the camera then looks too bright beside the darker sky. At 1 it gets darker by as much as a sky of its brightness. It also dims the glow of lamps in haze while a limit is set, so a game plugin should use it by day only.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.farVeilAirColor</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The colour of the air at the horizon in the game's own picture, linear, which the two colours of the veil stand next to. Our own air has another colour than a game's, usually whiter, and a veil next to it lost the hue the game gives its far land: blue mountains came out brown. With this the veil takes only its brightness from our air. Its strongest channel says how much: 1 = wholly this colour, 0 = the colour our air has.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.farVeilFarColor</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">1, 1, 1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The same for the thick part of the veil, on land kilometres away. Between the two the colour follows the strength of the veil. Range 0 to 4, 1 = the colour of the air.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.farVeilMax</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How much of the land far away a veil in the colour of the air hides at most, 0 to 1. Real air shows mountains a few kilometres away nearly unveiled, and rtx.atmosphere.hazeWorldScale cannot veil them: it makes the air thicker, but lower by as much, and the summits stand above it. The veil depends on the distance alone. Needs the v3 haze. 0 = off.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.farVeilMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">2500</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The distance in metres at which rtx.skyProvider.farVeilMax has reached 63 % of its strength. A tenth of that distance is nearly free of it (3 %).</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.farVeilNearColor</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">1, 1, 1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The colour of the thin part of the veil over far land (rtx.skyProvider.farVeilMax), as red, green and blue next to the air at the horizon. Many games start their fog dark and let it grow brighter with the distance: below 1 land a few hundred metres away keeps its outlines in front of a bright sky. Range 0 to 4, 1 = the colour of the air.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogColor</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0, 0, 0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The display color (0 to 1) of the fog that shines by itself.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogCutAtMax</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How rtx.skyProvider.glowFogMax holds the fog back. Off, it makes the fog thinner at every distance. On, the fog grows as if there was no maximum and stops growing where it reaches it, as games do that cut their fog off.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogDisplayBlend</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Blends the fog that shines by itself as a game does that lays its fog over the finished picture: a thin fog lifts dark surfaces much less than bright ones. Off, it blends in linear light.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogDisplayLevel</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How bright a white fog of rtx.skyProvider.glowFogColor is in the exposed picture, before tone mapping. Range 0 to 16.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogEndMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1000</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Where the fog that shines by itself reaches rtx.skyProvider.glowFogMax, in meters.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogMax</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">A fog that shines by itself, over everything but the sky: the largest share of the picture it takes, 0 to 1. For places whose air glows in the game with no light to make it do so, such as a cave with glowing mist. The haze's own fog needs light. A game plugin sets it. The exposure ignores it. 0 = off.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogNearColor</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">-1, -1, -1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The display color (0 to 1) of that fog where it is thin, near the camera. It turns into rtx.skyProvider.glowFogColor as the fog gets thicker. A negative value = the same color everywhere.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogPower</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How the fog that shines by itself grows between its start and its end: 1 evenly, below 1 sooner. Range 0.05 to 8.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogStartMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How far from the camera the fog that shines by itself begins, in meters.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.glowFogSurfaceLight</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">With rtx.skyProvider.glowFogDisplayBlend: the display value (1 = white) a white surface has in the light of this hour without fog. Bright surfaces such as moonlit snow then fade into the fog as fast as in the game. Without it they show through. Range 0 to 16, 0 = not known.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.hazeDisplayBlend</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How far the haze over surfaces blends as in a game that lays its fog over the finished picture, 0 to 1. A thin haze in front of something in the shade then lifts it much less; far away, where the haze covers nearly everything, nothing changes. It also dims the glow of lamps in thin haze. For games whose own fog looks like that. 0 = physical.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.skyProvider.indirectHaze</td>
 <td style="text-align: center;">int</td>
 <td style="text-align: center;">2</td>
@@ -17958,12 +18542,132 @@
 <td style="text-align: left;">Automatic indirect haze (rtx.skyProvider.indirectHaze 1): the fog's vertical optical depth from the ground up, below which the indirect sky light skips the fog. The fog is fully in from twice this depth. A clear day's thin ground fog is about 0.02. 0 keeps the fog whenever there is any.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.skyProvider.layerFogEndMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1000</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Where the fog of rtx.skyProvider.layerFogMax would hide everything, in meters. It stops growing at its largest share.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.layerFogMax</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The largest share, 0 to 1, that the game's own distance fog takes of see-through layers far away that glow (clouds on mountains), where a game plugin mixes that fog into their color itself. Before the sky the fog's part of a layer then takes the color of the sky behind it, so it does not stand dark or bright in it. Before a surface the layer hides the fog of rtx.skyProvider.glowFogMax behind it. Layers near the camera do not change. A game plugin sets it. 0 = off.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.layerFogPower</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How the fog of rtx.skyProvider.layerFogMax grows between its start and its end: 1 evenly, below 1 sooner. Range 0.05 to 8.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.layerFogStartMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Where the fog of rtx.skyProvider.layerFogMax begins, in meters.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.paletteAmount</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How much the visible sky, its clouds and the haze take the colours of a game (rtx.skyProvider.palette*), 0 to 1. Their shapes and their brightness stay the sky's own, only the hue changes, also in reflections. Many games give each weather and hour one colour for the sky and another for its clouds, which one factor for all of it (rtx.skyProvider.displayGain) cannot follow: a dusk may have dark grey clouds before an orange sky. The light on the scene, the sun and the moons stay as they are. For a game plugin that reads the running weather. 0 = off.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.paletteCloudCover</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How much of the sky the clouds cover, 0 to 1. Water and mirrors reflect the sky and its clouds as one, and take the palette's colours in these shares.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.paletteCloudLimit</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">While the palette is on: the limit of closed clouds next to that of the sky beside them (rtx.skyProvider.displayLimit). Below 1 the clouds are darker than the gaps between them, as many games paint them at dusk. Range 0.01 to 16.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.paletteClouds</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">1, 1, 1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The palette's display color (0 to 1) of the clouds.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.paletteHaze</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">1, 1, 1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The palette's display color (0 to 1) of the haze in front of the land. A negative value = the haze keeps its own colors, for nights whose haze has the glow of lamps in it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.paletteHorizon</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">1, 1, 1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The palette's display color (0 to 1) of the sky at the horizon.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.paletteMiddle</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">1, 1, 1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The palette's display color (0 to 1) of the sky 18 degrees above the horizon.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.paletteZenith</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">1, 1, 1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The palette's display color (0 to 1) of the sky straight up. Only its hue counts, as in all colours of the palette.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.skyProvider.sunReflectionFogPower</td>
 <td style="text-align: center;">float</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">16</td>
 <td style="text-align: left;">How strongly haze v3's fog hides the sun's and moon's reflection on glossy surfaces, as a power of the share of the light the fog lets through. 1 dims the reflection as much as the diffuse light, which in thin ground fog leaves wet or polished surfaces sparkling white. Higher values fade the reflection sooner. The diffuse light, the clouds' shadow and surfaces outside the fog do not change.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.visibleToCamera</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">True</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Shows the sky where the camera looks past all geometry, directly or in a mirror, glass or water. Off: black, or the backdrop's colours (rtx.skyProvider.backdropZenith), while the sky still lights the scene. Many games draw no sky in rooms, and small gaps between their walls would show it as bright lines. A game plugin can set it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.waterLight</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How much sky light the colour inside water gets (the in-scatter colour of a translucent material). That colour is an artist's choice for one weather; under closed clouds nearly all light comes from the sky, and the same water glows. A game plugin can lower it then without sending the water again. Works with every sky, also a dome light. Range 0 to 16, 1 = as it is.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.skyProvider.waterShade</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How much the shade of a roof, a bridge or trees dims the colour inside water. The colour is lit by the sky, and without this water under a dock glows as if it lay in the open. Costs one or two rays for each pixel of water that has such a colour. Range 0 to 1, 0 = the open sky everywhere, no rays.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.skyProvider.worldChangeCount</td>
@@ -19172,6 +19876,22 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Specifies a mipmapping level bias to add to all material texture filtering when upscaling (such as DLSS) is used.<br>Mipmaps are determined based on how far away a texture is, using this can bias the desired level in a lower quality direction (positive bias), or a higher quality direction with potentially more aliasing (negative bias).<br>Note that mipmaps are also important for good spatial caching of textures, so too far negative of a mip bias may start to significantly affect performance, therefore changing this value is not recommended</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.usd.loadMeshesOnDemand</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Reads a replacement mesh when the game first draws the mesh it replaces, instead of reading all meshes of a mod at the start. A big mod then starts faster and holds only the meshes that were drawn in system memory. A mesh is left out of the picture while it is read, which mostly takes a few frames. Where Remix places the replacements of meshes a D3D9 game draws in many copies at once (rtx.worldSpaceCapture.replaceTableCopies and placeMeshReplacements), all meshes are read in the background right after the start instead. Takes effect when a mod is loaded. Has no effect when rtx.initializer.asyncAssetLoading is off, where all meshes are read at the start.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.usd.loadMeshesOnDemandTimeLimit</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How long a mesh may be left out of the picture while its replacement is read, in seconds. After that the game's own mesh is shown until the replacement is there. 0 shows the game's own mesh right away. Only used when rtx.usd.loadMeshesOnDemand is on.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.usd.reloadOnChanged</td>
@@ -21821,6 +22541,14 @@
 <td style="text-align: left;">Optional output capture file path. If empty, Nsight Graphics chooses the capture file name. Changes take effect after saving rtx.conf and reloading.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.numos.gameMoonMaps</td>
+<td style="text-align: center;">string</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">A folder with the surfaces of a game's own moons: moon0.bin for rtx.atmosphere.moon0, up to moon3.bin, in the format of numos/nightsky/moon.bin. A moon with a map shows its pattern and colour on its disc; its light keeps rtx.atmosphere.moon\&lt;N&gt;.color. Moons without one look like Earth's Moon. A game integration sets it; the maps are read again when the folder changes.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.opacityMicromapIgnoreTextures</td>
 <td style="text-align: center;">hash set</td>
 <td style="text-align: center;"></td>
@@ -22139,6 +22867,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">The vertex shader register, such as c15, whose 3 rows hold the object-to-world matrix that the vertex shader multiplies input positions by, row by row. Draws use the object placement the capture found when this is empty. Set it for games whose world meshes are placed by a matrix the camera constants do not cover.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.viewerLitTextures</td>
+<td style="text-align: center;">hash set</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Textures on draw calls that get rtx.hostCalibration.viewerLight, usually people: skin, hair and clothes.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.weather.gameWeather</td>

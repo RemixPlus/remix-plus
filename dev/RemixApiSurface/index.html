@@ -3790,6 +3790,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#remixapi_materialinfotranslucentanimatednormalext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_MaterialInfoTranslucentAnimatedNormalEXT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#remixapi_materialinfoportalext" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4102,6 +4113,17 @@
     <span class="md-ellipsis">
       
         remixapi_LightInfoIndirectEXT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_lightinfofalloffext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_LightInfoFalloffEXT
       
     </span>
   </a>
@@ -4542,6 +4564,17 @@
     <span class="md-ellipsis">
       
         remixapi_MaterialInfoMappingAlbedoEXT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_materialinfocoverext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_MaterialInfoCoverEXT
       
     </span>
   </a>
@@ -7495,6 +7528,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#remixapi_materialinfotranslucentanimatednormalext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_MaterialInfoTranslucentAnimatedNormalEXT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#remixapi_materialinfoportalext" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7807,6 +7851,17 @@
     <span class="md-ellipsis">
       
         remixapi_LightInfoIndirectEXT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_lightinfofalloffext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_LightInfoFalloffEXT
       
     </span>
   </a>
@@ -8247,6 +8302,17 @@
     <span class="md-ellipsis">
       
         remixapi_MaterialInfoMappingAlbedoEXT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_materialinfocoverext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_MaterialInfoCoverEXT
       
     </span>
   </a>
@@ -9460,7 +9526,7 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_VERSION_MINOR</code></td>
-<td style="text-align: left;"><code>21</code></td>
+<td style="text-align: left;"><code>22</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_VERSION_PATCH</code></td>
@@ -9503,6 +9569,10 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 <td style="text-align: left;"><code>1u  // the F0 lights highlights only; reflections use at most 0.04</code></td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>REMIXAPI_DIELECTRIC_SPECULAR_FLAG_LEVEL_IN_NORMAL_ALPHA</code></td>
+<td style="text-align: left;"><code>2u  // the F0 is multiplied by the normal texture's alpha</code></td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>REMIXAPI_OPEN_PBR_FLAG_USE_NEW_BSDF</code></td>
 <td style="text-align: left;"><code>1u  // shade with the energy-conserving BSDF in "Opt-in materials only"</code></td>
 </tr>
@@ -9517,6 +9587,34 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_OPEN_PBR_FLAG_FUZZ</code></td>
 <td style="text-align: left;"><code>8u  // the fuzz fields are set</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_TRANSLUCENT_ANIMATED_NORMAL_FLAG_NORMAL_INTENSITY</code></td>
+<td style="text-align: left;"><code>0x1u</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_TRANSLUCENT_ANIMATED_NORMAL_FLAG_MOTION</code></td>
+<td style="text-align: left;"><code>0x2u</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_TRANSLUCENT_ANIMATED_NORMAL_FLAG_SECONDARY_SCALE</code></td>
+<td style="text-align: left;"><code>0x4u</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_TRANSLUCENT_ANIMATED_NORMAL_FLAG_IN_SCATTER</code></td>
+<td style="text-align: left;"><code>0x8u</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_TRANSLUCENT_ANIMATED_NORMAL_FLAG_REFLECTION_SCALE</code></td>
+<td style="text-align: left;"><code>0x10u</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_TRANSLUCENT_ANIMATED_NORMAL_FLAG_SHORE_FADE</code></td>
+<td style="text-align: left;"><code>0x20u</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_TRANSLUCENT_ANIMATED_NORMAL_FLAG_SPARKLE</code></td>
+<td style="text-align: left;"><code>0x40u</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_CAMERA_FRAME_EVENT_CAMERA_CUT</code></td>
@@ -10001,6 +10099,10 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_MAX_PALETTE_BANDS</code></td>
 <td style="text-align: left;"><code>64u</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_MATERIAL_COVER_FLAG_VERTEX_ALPHA</code></td>
+<td style="text-align: left;"><code>0x1u</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_MAX_DISTORTION_VOLUMES</code></td>
@@ -10519,9 +10621,14 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 <td style="text-align: left;">Added in 1.15.</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_TRANSLUCENT_ANIMATED_NORMAL_EXT</code></td>
+<td style="text-align: center;"><code>0x4E56100C</code></td>
+<td style="text-align: left;">Added in 1.16 on the Fallout 4 line, which shares this numbering, and here in 1.22. A flat struct.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>REMIXAPI_STRUCT_TYPE_PARTICLE_BATCH_INFO</code></td>
 <td style="text-align: center;"><code>0x4E560020</code></td>
-<td style="text-align: left;">0x4E56100C (translucent animated normals, 1.16) is taken on the Fallout 4 alpha line, which shares this numbering; never give it to another struct here. See docs/RemixApi.md, "Version numbers shared with the Fallout 4 line". Added in 1.17. It holds a pointer and does not cross the bridge.</td>
+<td style="text-align: left;">Added in 1.17. It holds a pointer and does not cross the bridge.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_STRUCT_TYPE_INSTANCE_INFO_RAY_VISIBILITY_EXT</code></td>
@@ -10541,6 +10648,16 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_TERRAIN_LAYERS_EXT</code></td>
 <td style="text-align: center;"><code>0x4E560106</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT</code></td>
+<td style="text-align: center;"><code>0x4E561010</code></td>
+<td style="text-align: left;">Added in 1.22. Flat structs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_STRUCT_TYPE_LIGHT_INFO_FALLOFF_EXT</code></td>
+<td style="text-align: center;"><code>0x4E561011</code></td>
 <td style="text-align: left;"></td>
 </tr>
 </tbody>
@@ -10916,6 +11033,11 @@ InstanceCategories order.</p>
 <td style="text-align: left;"><code>REMIXAPI_INSTANCE_CATEGORY_BIT_HEX_TILING</code></td>
 <td style="text-align: center;"><code>1 &lt;&lt; 30</code></td>
 <td style="text-align: left;">Hides the visible repetition of the instance's textures (rtx.hexTiling). Ignored before version 1.13.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_INSTANCE_CATEGORY_BIT_VIEWER_LIT</code></td>
+<td style="text-align: center;"><code>1u &lt;&lt; 31</code></td>
+<td style="text-align: left;">Lit a little from the viewer's side, as many games light their people (rtx.hostCalibration.viewerLight). Ignored before version 1.22.</td>
 </tr>
 </tbody>
 </table>
@@ -12055,12 +12177,12 @@ predates the struct ignores it and animates every texture.</p>
 <tr>
 <td style="text-align: left;"><code>uint32_t</code></td>
 <td style="text-align: left;"><code>bodySize</code></td>
-<td style="text-align: left;">24 for revisions 1 and 2</td>
+<td style="text-align: left;">24 for revisions 1 to 3</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>uint32_t</code></td>
 <td style="text-align: left;"><code>revision</code></td>
-<td style="text-align: left;">2</td>
+<td style="text-align: left;">3</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>remixapi_Float3D</code></td>
@@ -12312,6 +12434,111 @@ remixapi_CreateTexture; 0 = none), whose red channel multiplies occlusionConstan
 <td style="text-align: left;"><code>remixapi_Bool</code></td>
 <td style="text-align: left;"><code>useDiffuseLayer</code></td>
 <td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="remixapi_materialinfotranslucentanimatednormalext"><code>remixapi_MaterialInfoTranslucentAnimatedNormalEXT</code><a class="headerlink" href="#remixapi_materialinfotranslucentanimatednormalext" title="Permanent link">&para;</a></h3>
+<p>Valid only if remixapi_MaterialInfo contains remixapi_MaterialInfoTranslucentEXT in its pNext chain. Per-material
+values for the translucent material's normal map and its animated-water layers, so that water bodies of one scene
+can have their own wave strength, flow and layer scale. Each value applies only while its flag is set; a field
+whose flag is clear is ignored and the material uses the global setting, so a zero-initialised struct has no effect.
+The motion and the secondary scale apply only where the animated-water path runs: the surface is in the
+AnimatedWater category and rtx.translucentMaterial.animatedWaterEnable is on. normalIntensity applies to every
+normal-mapped surface of the material. Revision 2 adds the medium's look (in-scatter, reflection scale, shore fade),
+for thick translucent materials such as water, and revision 3 the sparkle of its surface; each again only while its
+flag is set. The values reach the GPU as 16-bit floats. Read by a runtime whose
+QueryStructSupport(REMIXAPI_FUNCTION_CREATE_MATERIAL, ...) reports revision 1 or later; a runtime reads the fields of the revisions it knows from a longer body and ignores the rest, and other
+runtimes ignore the struct. Shorter bodies (bodySize 40 for revision 1, 64 for revision 2) are read as before.
+A flat struct (docs/api-vnext-design.md, section 3.5). Its number is that of 1.16 on the Fallout 4 line;
+on this line it came with 1.22, at revision 3.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>remixapi_StructType</code></td>
+<td style="text-align: left;"><code>sType</code></td>
+<td style="text-align: left;">REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_TRANSLUCENT_ANIMATED_NORMAL_EXT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>void*</code></td>
+<td style="text-align: left;"><code>pNext</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>bodySize</code></td>
+<td style="text-align: left;">40 for revision 1, 64 for revision 2, 72 for revision 3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>revision</code></td>
+<td style="text-align: left;">1, 2 or 3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>flags</code></td>
+<td style="text-align: left;">REMIXAPI_TRANSLUCENT_ANIMATED_NORMAL_FLAG_*</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>normalIntensity</code></td>
+<td style="text-align: left;">[0, 16], the strength of the decoded normal (1 = as stored)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>primaryNormalMotion[2]</code></td>
+<td style="text-align: left;">[-16, 16], UV per second of the first normal sample</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>secondaryNormalMotion[2]</code></td>
+<td style="text-align: left;">[-16, 16], UV per second of the second normal sample</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>secondaryNormalScale</code></td>
+<td style="text-align: left;">[1/64, 64], UV scale of the second sample relative to the first</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>reserved</code></td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>inScatterColor[3]</code></td>
+<td style="text-align: left;">revision 2: [0, 64] per channel, linear, multiplies the sky light</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>reflectionScale</code></td>
+<td style="text-align: left;">revision 2: [0, 64], scales the Fresnel reflectance seen from outside</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>shoreFadeDepth</code></td>
+<td style="text-align: left;">revision 2: [0, 65504] world units, 0 = no fade</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>reserved2</code></td>
+<td style="text-align: left;">revision 2: 0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>sparkleStrength</code></td>
+<td style="text-align: left;">revision 3: [0, 64], times a white surface facing the sun, 0 = none</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>sparklePower</code></td>
+<td style="text-align: left;">revision 3: [1, 65504], larger = smaller, rarer glints</td>
 </tr>
 </tbody>
 </table>
@@ -13904,6 +14131,53 @@ not carry it yet. A flat struct (docs/api-vnext-design.md, section 3.5). Added i
 <td style="text-align: left;"><code>uint32_t</code></td>
 <td style="text-align: left;"><code>reserved</code></td>
 <td style="text-align: left;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="remixapi_lightinfofalloffext"><code>remixapi_LightInfoFalloffEXT</code><a class="headerlink" href="#remixapi_lightinfofalloffext" title="Permanent link">&para;</a></h3>
+<p>Chain on the remixapi_LightInfo of a sphere light (remixapi_LightInfoSphereEXT) to shape how its light falls off, next
+to the lamp and far from it. On a light with a gobo the struct does nothing.
+Read by a runtime whose QueryStructSupport(REMIXAPI_FUNCTION_CREATE_LIGHT, ...) reports revision 1 or later;
+other runtimes ignore it. CreateLight, CreateLightBatched and UpdateLightDefinition read it; the 32-bit bridge does
+not carry it yet. A flat struct (docs/api-vnext-design.md, section 3.5). Added in 1.22.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>remixapi_StructType</code></td>
+<td style="text-align: left;"><code>sType</code></td>
+<td style="text-align: left;">REMIXAPI_STRUCT_TYPE_LIGHT_INFO_FALLOFF_EXT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>void*</code></td>
+<td style="text-align: left;"><code>pNext</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>bodySize</code></td>
+<td style="text-align: left;">16 for revision 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>revision</code></td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>nearLightLimit</code></td>
+<td style="text-align: left;">Lets a strong lamp shine brighter on a surface right next to it than rtx.hostCalibration.nearLightLimit allows: that option is one value for all lights, right for a candle and far too low for a large fire. The most this light gives a surface, as radiance x pi x radius^2 / distance^2 in the light's own units. The larger of the two values counts. Without the option (0, the physical falloff) it does nothing. Finite, 0 or more.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>reach</code></td>
+<td style="text-align: left;">The distance in world units at which the light is gone, for games whose lamps end at a radius of their own. The light is multiplied by (1 - (distance / reach)^4)^2: unchanged near the lamp, half as bright at 0.74 x reach. A light out of reach is not sampled either. 0 = no end. Finite, 0 or more.</td>
 </tr>
 </tbody>
 </table>
@@ -16155,6 +16429,142 @@ REMIXAPI_ALPHA_SOURCE_ALBEDO_MAX_RGB. remixapi_MaterialInfoMappingAlbedoEXT says
 <td style="text-align: left;"><code>float</code></td>
 <td style="text-align: left;"><code>paletteRowEnd</code></td>
 <td style="text-align: left;">revision 2: the row of the last band's far edge, 0 to 1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="remixapi_materialinfocoverext"><code>remixapi_MaterialInfoCoverEXT</code><a class="headerlink" href="#remixapi_materialinfocoverext" title="Permanent link">&para;</a></h3>
+<p>Chain on remixapi_MaterialInfo, together with remixapi_MaterialInfoOpaqueEXT: a cover that settled on the surface
+from above, as snow, moss, dust or sand do. It lies where the surface faces up, broken up by a noise texture, and
+its textures are laid on in world space from above, so its pattern runs on from one mesh to the next and stays in
+place when the render origin moves. See docs/RemixApi.md, "Cover layer".
+facing   = dot(shading normal, up) * (vertex alpha with REMIXAPI_MATERIAL_COVER_FLAG_VERTEX_ALPHA, otherwise 1)
++ vertexAlphaShift * (vertex alpha - 0.5)
+uv       = (dot(position, axisU), dot(position, axisV)), with the absolute world position
+weight   = facing - threshold - noiseAmount * noise(uv)
+coverage = smoothstep(clamp(weight / edge + 0.5, 0, 1)); an edge of 0 covers fully where weight is above 0
+The shading normal is the material's, with its normal map and its terrain layers. The cover then replaces the albedo,
+the normal and the roughness by its own where the coverage is 1, and lies as a dielectric over a metal, the detail
+layers, the emission, and a clear coat that the energy-conserving BSDF shades. The vertex color still multiplies the
+covered albedo when the material's does. The opacity, the height, the subsurface inputs, a fuzz and a clear coat of the
+legacy BSDF stay the material's own.
+The slots read their textures as the slots of the same names in remixapi_MaterialInfoMappingEXT do, noise as a scalar
+slot. albedo is read at uv * textureScale and multiplied by tint; without a texture the cover has the color tint.
+normal is read at uv * textureScale and detailNormal at uv * detailScale, and both are combined; without both the
+surface keeps its own normal under the cover. Their X and Y run along axisU and axisV. Without noise its value is 0.
+Wrap modes of the material do not apply: the cover's textures repeat.
+The textures must exist before the material.
+Returns REMIXAPI_ERROR_CODE_INVALID_ARGUMENTS for a cover it cannot read, or without remixapi_MaterialInfoOpaqueEXT.
+Read by a runtime whose QueryStructSupport(REMIXAPI_FUNCTION_CREATE_MATERIAL, ...) reports revision 1 or later;
+others draw the material without its cover. A flat struct (docs/api-vnext-design.md, section 3.5).
+Added in 1.22. Through the bridge for callers of 1.6 or later.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>remixapi_StructType</code></td>
+<td style="text-align: left;"><code>sType</code></td>
+<td style="text-align: left;">REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>void*</code></td>
+<td style="text-align: left;"><code>pNext</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>bodySize</code></td>
+<td style="text-align: left;">216 for revision 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>revision</code></td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uint32_t</code></td>
+<td style="text-align: left;"><code>flags</code></td>
+<td style="text-align: left;">REMIXAPI_MATERIAL_COVER_FLAG_*</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>roughness</code></td>
+<td style="text-align: left;">the cover's perceptual roughness, 0 to 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>remixapi_TextureSlot</code></td>
+<td style="text-align: left;"><code>albedo</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>remixapi_TextureSlot</code></td>
+<td style="text-align: left;"><code>normal</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>remixapi_TextureSlot</code></td>
+<td style="text-align: left;"><code>detailNormal</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>remixapi_TextureSlot</code></td>
+<td style="text-align: left;"><code>noise</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>tint[3]</code></td>
+<td style="text-align: left;">gamma space, multiplies the albedo; all zero means (1, 1, 1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>threshold</code></td>
+<td style="text-align: left;">the facing from which the cover lies, e.g. the cosine of the steepest slope</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>up[3]</code></td>
+<td style="text-align: left;">the world direction the cover settled from; all zero means the scene's up</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>noiseAmount</code></td>
+<td style="text-align: left;">how much facing the noise takes away</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>axisU[3]</code></td>
+<td style="text-align: left;">world direction of u, times the noise tiles per world unit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>edge</code></td>
+<td style="text-align: left;">the range of weight over which the cover fades in, 0 or more</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>axisV[3]</code></td>
+<td style="text-align: left;">world direction of v, times the noise tiles per world unit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>textureScale</code></td>
+<td style="text-align: left;">tiles of the albedo and the normal per noise tile; 0 means 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>detailScale</code></td>
+<td style="text-align: left;">tiles of the detail normal per noise tile; 0 means 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>vertexAlphaShift</code></td>
+<td style="text-align: left;">how much more (above 0.5) or less facing the vertex alpha adds; 0 means none</td>
 </tr>
 </tbody>
 </table>

@@ -3175,6 +3175,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#light-in-the-air" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Light in the air
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5494,6 +5505,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#light-in-the-air" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Light in the air
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6406,6 +6428,11 @@ one of these numbers.</p>
 <td><code>ConstantBuffer&lt;RemixFxParameters&gt; remixFxParams</code></td>
 <td>Declared parameter values</td>
 </tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><code>Texture3D&lt;float&gt; RemixFxAirShadow</code></td>
+<td>How much of a game's light in the air reaches the air in front of the picture (section 7, "Light in the air"). Read it with <code>remixFxAirLit</code></td>
+</tr>
 </tbody>
 </table>
 <p>None of the G-buffers is guaranteed to exist: which ones the renderer produced
@@ -6541,6 +6568,20 @@ their number in <code>remixFxFrame.distortionVolumeCount</code> and
 <p><code>position</code> is relative to the camera, in world axes and units, so the effect
 needs only the rotation of <code>worldToView</code> (<code>w = 0</code>) and no origin. How a volume
 bends the view is the effect's choice; <code>strength</code> is the host's scale for it.</p>
+<h3 id="light-in-the-air">Light in the air<a class="headerlink" href="#light-in-the-air" title="Permanent link">&para;</a></h3>
+<p>Some games add a light of their own to the air (volumetric light beams) as
+display values, which an effect can repeat. Its shadow comes from the runtime.
+A host sets <code>rtx.airShadow.direction</code> (the way the light travels, world space)
+and <code>rtx.airShadow.reach</code>: a share <code>exp(-reach / distance)</code> of the light is in
+front of a distance. The runtime then traces shadow rays through a grid of 64 x
+36 cells and 12 slices that hold the same share each, joins them with the last
+frames', and sets <code>REMIXFX_INPUT_AIR_SHADOW</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// The light in front of this pixel, with its shadows. Without the input it is the share itself.</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="nb">lit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remixFxAirLit</span><span class="p">(</span><span class="n">uv</span><span class="p">,</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">reach</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">remixFxLoadLinearDepth</span><span class="p">(</span><span class="n">uv</span><span class="p">))));</span>
+<span class="n">color</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lightOfTheAir</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">lit</span><span class="p">;</span>
+</code></pre></div>
+<p>Opaque surfaces and the solid part of alpha-tested ones cast it; glass and water
+do not. With <code>reach</code> 0, the default, nothing is traced.</p>
 <h2 id="8-historyinvalid-vs-cameracut">8. <code>historyInvalid</code> vs <code>cameraCut</code><a class="headerlink" href="#8-historyinvalid-vs-cameracut" title="Permanent link">&para;</a></h2>
 <p>Both are <code>uint</code> in frame data, both are about whether to start over, and they
 are separate because they answer <strong>different questions</strong>. An effect that treats

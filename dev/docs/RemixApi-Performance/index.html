@@ -5912,6 +5912,12 @@ counts surfaces written in place and surfaces that allocated. Skinned surfaces, 
 buffers are reused, so code that kept the previous geometry and reads its vertices on the CPU after the next refresh
 sees the new vertices. The runtime's own readers take the current geometry, but the option stays off by default
 because of this difference.</p>
+<p><strong>Refresh colors and texture coordinates without a BLAS update.</strong> With <code>rtx.hostImport.keepBlasOnContentRefresh</code> (off by
+default), the runtime hashes the positions, normals and indices of each refreshed surface. When they equal those of the
+last refresh, it copies the new vertices over the old ones and keeps the BLAS. Per-frame draws of such a mesh keep their
+instances too, so they cost as much as draws that did not change. The host needs no change: it refreshes the mesh as
+before. Skinned surfaces, meshes with wind, generated smooth normals and view models keep the usual path. The
+<code>transientPerFrame=...content:</code> field of <code>[PerfCpu]</code> counts these draws, which are also counted in <code>kept</code> or <code>moved</code>.</p>
 <p><strong>Particle BLASes.</strong> With <code>rtx.rebuildParticleBlas</code> (off by default), the BLAS of geometry with the particle category
 is rebuilt on every frame its vertices change instead of refit. Particles respawn in new places all the time, so a
 refit keeps the tree of the frame the BLAS was built and rays through the cloud test large, overlapping boxes. The
@@ -6374,7 +6380,7 @@ compare whole-frame times with it either on in both runs or off in both.</p>
 <tr>
 <td style="text-align: left;"><code>transientPerFrame=...built:</code></td>
 <td style="text-align: left;">Near 0</td>
-<td style="text-align: left;">Unstable per-frame draws. The <code>builtNew</code>, <code>builtDesc</code> and <code>builtAssets</code> fields say why.</td>
+<td style="text-align: left;">Unstable per-frame draws. The <code>builtNew</code>, <code>builtDesc</code> and <code>builtAssets</code> fields say why. <code>builtAssets</code> counts refreshed meshes. If only their colors or texture coordinates change, set <code>rtx.hostImport.keepBlasOnContentRefresh</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>lightSlotsUploadedPerFrame</code></td>

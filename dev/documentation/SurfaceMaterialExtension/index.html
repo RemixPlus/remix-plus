@@ -1621,6 +1621,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#entry-c-the-cover-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry C: the cover entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-cpu-keeps-the-entries-together" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4921,6 +4932,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#entry-c-the-cover-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry C: the cover entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-cpu-keeps-the-entries-together" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5088,7 +5110,7 @@ entry T follows entry B, or entry A when there is no entry B. An entry has layer
 <tr>
 <td style="text-align: left;">26-28</td>
 <td style="text-align: left;">dielectric F0, f16 linear RGB (<code>remixapi_MaterialInfoDielectricSpecularEXT</code>)</td>
-<td style="text-align: left;"><code>DIELECTRIC_SPECULAR</code> (9), <code>DIELECTRIC_SPECULAR_DIRECT_ONLY</code> (10)</td>
+<td style="text-align: left;"><code>DIELECTRIC_SPECULAR</code> (9), <code>DIELECTRIC_SPECULAR_DIRECT_ONLY</code> (10), <code>DIELECTRIC_SPECULAR_IN_NORMAL_ALPHA</code> (15)</td>
 </tr>
 <tr>
 <td style="text-align: left;">29</td>
@@ -5107,7 +5129,7 @@ entry T follows entry B, or entry A when there is no entry B. An entry has layer
 </tr>
 </tbody>
 </table>
-<p>Bits 14-15 are free. <code>OPEN_PBR</code> and <code>COAT</code> are written only while <code>rtx.opaqueMaterial.energyConservingBsdf.mode</code> lets
+<p>Bit 14 (<code>COVER</code>) says that entry C follows. No bit of word 0 is free: a further flag needs one of the reserved words. <code>OPEN_PBR</code> and <code>COAT</code> are written only while <code>rtx.opaqueMaterial.energyConservingBsdf.mode</code> lets
 the energy-conserving BSDF shade the material, and are read only by the <code>layers</code> kernels (<code>docs/ShaderVariants.md</code>).
 <code>COAT</code> is written only for a coat whose colour, IOR or darkening differs from the default. <code>COAT_WEIGHT_TEXTURE</code> and
 <code>COAT_ROUGHNESS_RAMP</code> follow the same modes and are written only when they do something (a texture; a lower bound below
@@ -5176,13 +5198,20 @@ blended layer heights, always as a raymarch, and SCCR shells leave the material 
 <p>The shader reads entry T in <code>opaqueSurfaceMaterialInteractionCreate</code> and in the parallax march (<code>pomHeightSourceCreate</code>),
 only when entry A has the <code>TERRAIN_LAYERS</code> flag. Entry A reports the textures of entry T and of the height entry with
 its own textures (<code>forEachTextureIndex</code>).</p>
+<h2 id="entry-c-the-cover-entry">Entry C: the cover entry<a class="headerlink" href="#entry-c-the-cover-entry" title="Permanent link">&para;</a></h2>
+<p>Entry C holds the cover of <code>remixapi_MaterialInfoCoverEXT</code> (<code>docs/RemixApi.md</code>, "Cover layer"). The words are the
+<code>SURFACE_MATERIAL_COVER_*</code> constants in <code>shared_constants.h</code>. It is the last entry of the run: after B, and after entry T
+and the height entry when the material has them. A material with shader layers has no cover.</p>
+<p>Entry B's flag <code>COVER</code> (bit 14) says that the run has an entry C, so a material with a cover always has an entry B. The
+shader finds C from entry A's index and the flags of A and T (<code>opaqueSurfaceMaterialCoverIndex</code>). A material without the
+flag reads nothing more than before.</p>
 <h2 id="how-the-cpu-keeps-the-entries-together">How the CPU keeps the entries together<a class="headerlink" href="#how-the-cpu-keeps-the-entries-together" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>RtSubsurfaceMaterial</code> keeps B's words with entry A (<code>setDielectricSpecular</code>, <code>setSpecularOcclusion</code>, <code>setOpenPbr</code>, <code>setCoat</code>, <code>setCoatWeightSources</code>) and makes the
   B entry with <code>bsdfEntry()</code>. Entry A has a B entry when any B flag is set.</li>
 <li><code>RtSubsurfaceMaterial::setTerrainLayers</code> keeps entry T and the height entry with entry A, already in their GPU
   encoding (<code>RtTerrainLayersEntries</code>). <code>successorEntries()</code> returns the entries that follow A, in order: B, T, the
-  height entry, the layer entries, each when present.</li>
+  height entry, the layer entries, entry C, each when present.</li>
 <li><code>SceneManager::trackSurfaceExtension</code> stores the run with <code>SparseUniqueCache::trackWithSuccessors</code>: entry A goes in
   the cache's map, and the entries after it are appended right after it without a map entry. Entry A's hash folds in
   their words, so two materials share a run only when all its entries match. The extension cache is never freed entry

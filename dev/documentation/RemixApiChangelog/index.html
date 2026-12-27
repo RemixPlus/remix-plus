@@ -5745,6 +5745,35 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   See <code>docs/RemixApi.md</code>, "Updates and config layers through the bridge".</li>
 </ul>
 <ul>
+<li>2026-12-26: version 1.22.0, the look of water. The flat struct
+  <code>remixapi_MaterialInfoTranslucentAnimatedNormalEXT</code>
+  (<code>REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_TRANSLUCENT_ANIMATED_NORMAL_EXT</code> = 0x4E56100C,
+  the number the Fallout 4 line gave it in 1.16) gives one translucent material its own wave
+  strength, flow and layer scale (revision 1), a colour inside the water, a reflection scale
+  and a shore fade (revision 2) and sparkle (revision 3). <code>QueryStructSupport</code> reports
+  revision 3 on <code>CREATE_MATERIAL</code>. Through the 32-bit bridge for clients of 1.6 or later. No
+  interface slot. See <code>docs/RemixApi.md</code>, "Look of water".</li>
+<li>2026-12-26: version 1.22.0, <code>remixapi_MaterialInfoDielectricSpecularEXT</code> revision 3:
+  <code>REMIXAPI_DIELECTRIC_SPECULAR_FLAG_LEVEL_IN_NORMAL_ALPHA</code> (2) multiplies the F0 by the
+  alpha of the material's normal texture. The layout is unchanged, an older runtime ignores
+  the flag, and through the 32-bit bridge it reaches the runtime as before. See
+  <code>docs/RemixApi.md</code>, "Dielectric specular".</li>
+<li>2026-12-26: version 1.22.0, <code>REMIXAPI_INSTANCE_CATEGORY_BIT_VIEWER_LIT</code> (<code>1u &lt;&lt; 31</code>): the
+  instance gets the light of <code>rtx.hostCalibration.viewerLight</code>, which is off by default. It is
+  the last free category bit. An older runtime ignores it. The 32-bit bridge forwards the
+  category flags as they are.</li>
+<li>2026-12-26: version 1.22.0, the falloff of a light. The flat struct
+  <code>remixapi_LightInfoFalloffEXT</code> (<code>REMIXAPI_STRUCT_TYPE_LIGHT_INFO_FALLOFF_EXT</code> = 0x4E561011),
+  chained on a sphere light: a <code>reach</code> at which its light ends, and a <code>nearLightLimit</code> of its
+  own for the surfaces right next to it. <code>QueryStructSupport</code> reports revision 1 on both light
+  functions. The 32-bit bridge does not carry it yet. <code>remix.h</code> has
+  <code>remix::LightInfoFalloffEXT</code>. See <code>docs/RemixApi.md</code>, "Falloff of a light".</li>
+<li>2026-12-26: version 1.22.0, cover layers. The flat struct <code>remixapi_MaterialInfoCoverEXT</code>
+  (<code>REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT</code> = 0x4E561010), chained on an opaque
+  material: snow, moss, dust or sand that lies where the surface faces up, with textures
+  projected in world space. <code>QueryStructSupport</code> reports revision 1 on <code>CREATE_MATERIAL</code>.
+  Through the 32-bit bridge for clients of 1.6 or later. No interface slot. See
+  <code>docs/RemixApi.md</code>, "Cover layer".</li>
 <li>2026-12-24: version 1.21.0, terrain layers. <code>remixapi_MaterialInfoTerrainLayersEXT</code>
   (<code>REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_TERRAIN_LAYERS_EXT</code> = 0x4E560106) and
   <code>REMIXAPI_TERRAIN_MAX_LAYERS</code> (8), chained on an opaque material: up to 8
@@ -5832,7 +5861,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   instance wind (<code>0x4E56100B</code>), is the same on both lines. None of the three
   appends a slot: dev goes from 1.13 to 1.17 so that 1.17 and its slot mean
   the same on both lines and one plugin binary runs on both. A 1.14 to 1.16
-  caller gets the 1.9 interface. <code>0x4E56100C</code> is reserved. See
+  caller gets the 1.9 interface. <code>0x4E56100C</code> was reserved until 1.22. See
   <code>docs/RemixApi.md</code>, "Version numbers shared with the Fallout 4 line".</li>
 <li>2026-12-19: precipitation game values and weather preset keys, no struct or
   slot changes. <code>SetGameValue</code> keys <code>__precip.scale</code>, <code>__precip.wind</code> (metres

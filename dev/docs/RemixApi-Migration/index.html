@@ -5737,7 +5737,7 @@ made) with the version the runtime was built with:</p>
   <code>remixapi_lib_loadRemixDllAndInitialize</code> unloads the DLL and returns that code.</li>
 </ul>
 <p>The 32-bit bridge client applies the same rule to the version a 32-bit game passes to it.</p>
-<p>Remix Plus reports API version <strong>1.21.0</strong>. <code>rebased-9-19</code> and the first Remix Plus release candidate report
+<p>Remix Plus reports API version <strong>1.22.0</strong>. <code>rebased-9-19</code> and the first Remix Plus release candidate report
 <code>0.1000.1</code>. Major 1 marks the Remix Plus line as distinct from NVIDIA dxvk-remix (0.x) and from other forks
 (for example 0.1003.x), whose tables have other layouts.</p>
 <table>
@@ -5870,7 +5870,7 @@ that runtime's minor stay null. Structs a runtime does not read are reported wit
 <tr>
 <td style="text-align: left;">1.16</td>
 <td style="text-align: left;">none</td>
-<td style="text-align: left;">no struct here yet (the Fallout 4 line's translucent animated normals; sType <code>0x4E56100C</code> is reserved)</td>
+<td style="text-align: left;">no struct at that version (the Fallout 4 line's translucent animated normals, <code>0x4E56100C</code>, which this line has since 1.22)</td>
 </tr>
 <tr>
 <td style="text-align: left;">1.17</td>
@@ -5896,6 +5896,11 @@ that runtime's minor stay null. Structs a runtime does not read are reported wit
 <td style="text-align: left;">1.21</td>
 <td style="text-align: left;">none</td>
 <td style="text-align: left;"><code>remixapi_MaterialInfoTerrainLayersEXT</code>, <code>remixapi_CameraInfoLensEXT</code>, <code>REMIXAPI_CAMERA_FRAME_EVENT_FALLBACK</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">1.22</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;"><code>remixapi_MaterialInfoCoverEXT</code>, <code>remixapi_LightInfoFalloffEXT</code>, <code>REMIXAPI_INSTANCE_CATEGORY_BIT_VIEWER_LIT</code>; <code>remixapi_MaterialInfoDielectricSpecularEXT</code> revision 3; <code>remixapi_MaterialInfoTranslucentAnimatedNormalEXT</code> (revision 3)</td>
 </tr>
 </tbody>
 </table>

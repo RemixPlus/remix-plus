@@ -3598,6 +3598,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#snow-moss-and-dust-122" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snow, moss and dust (1.22)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#skinned-meshes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5595,6 +5606,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#snow-moss-and-dust-122" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snow, moss and dust (1.22)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#skinned-meshes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6489,6 +6511,27 @@ The tint is kept at 8 bits per channel and clamped to [0, 1]; for a tint above 1
 BC7; for BC1 with alpha, BC2, BC4, BC5 SNORM and BC6H, set <code>remixapi_TextureInfoHostImportEXT::vkFormat</code> to the
 <code>VkFormat</code> value and ask <code>QueryFormatSupport(REMIXAPI_FORMAT_USE_TEXTURE, vkFormat, &amp;supported)</code> first. Mips follow
 one another, each mip's rows of 4 x 4 blocks packed.</p>
+<h3 id="snow-moss-and-dust-122">Snow, moss and dust (1.22)<a class="headerlink" href="#snow-moss-and-dust-122" title="Permanent link">&para;</a></h3>
+<p>If your engine projects snow or moss on surfaces that face up, chain <code>remixapi_MaterialInfoCoverEXT</code> instead of baking it
+or drawing a second mesh. Check <code>QueryStructSupport(REMIXAPI_FUNCTION_CREATE_MATERIAL,
+REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT, &amp;revision)</code> first.
+<a href="../../docs/RemixApi/#cover-layer-122">RemixApi.md</a> has the full rule.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Snow on slopes of up to 60 degrees in a z-up world, one tile of noise per 200 units.</span>
+<span class="n">remixapi_MaterialInfoCoverEXT</span><span class="w"> </span><span class="n">snow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">sType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT</span><span class="p">;</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">bodySize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">snow</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">offsetof</span><span class="p">(</span><span class="n">remixapi_MaterialInfoCoverEXT</span><span class="p">,</span><span class="w"> </span><span class="n">bodySize</span><span class="p">);</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">revision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">albedo</span><span class="p">.</span><span class="n">texture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">snowHash</span><span class="p">;</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">noise</span><span class="p">.</span><span class="n">texture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">noiseHash</span><span class="p">;</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">roughness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8f</span><span class="p">;</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span><span class="w">       </span><span class="c1">// cos(60 degrees)</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">noiseAmount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.3f</span><span class="p">;</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">edge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2f</span><span class="p">;</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">axisU</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.f</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">200.f</span><span class="p">;</span>
+<span class="n">snow</span><span class="p">.</span><span class="n">axisV</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.f</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">200.f</span><span class="p">;</span>
+<span class="n">opaque</span><span class="p">.</span><span class="n">pNext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">snow</span><span class="p">;</span><span class="w">        </span><span class="c1">// after remixapi_MaterialInfoOpaqueEXT</span>
+<span class="n">check</span><span class="p">(</span><span class="n">g_remix</span><span class="p">.</span><span class="n">CreateMaterial</span><span class="p">(</span><span class="o">&amp;</span><span class="n">material</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">handle</span><span class="p">),</span><span class="w"> </span><span class="s">"CreateMaterial"</span><span class="p">);</span>
+</code></pre></div>
 <h3 id="skinned-meshes">Skinned meshes<a class="headerlink" href="#skinned-meshes" title="Permanent link">&para;</a></h3>
 <p>Give each surface of a skinned mesh its blend data in <code>remixapi_MeshInfoSkinning</code>: <code>bonesPerVertex</code> weights and as
 many bone indices per vertex, so both arrays hold <code>bonesPerVertex * vertices_count</code> values. Then send the pose with
@@ -6752,6 +6795,10 @@ bits:</p>
 <tr>
 <td style="text-align: left;"><code>TERRAIN</code>, <code>ANIMATED_WATER</code></td>
 <td style="text-align: left;">Terrain blends and water surfaces.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VIEWER_LIT</code></td>
+<td style="text-align: left;">People, in a game that lights its characters a little from the camera. They get <code>rtx.hostCalibration.viewerLight</code>. From API 1.22.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>HEX_TILING</code></td>

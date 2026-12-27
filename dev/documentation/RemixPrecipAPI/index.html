@@ -3627,6 +3627,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-games-own-snowfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A game's own snowfall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#interiors-with-open-sky" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4901,6 +4912,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-games-own-snowfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A game's own snowfall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#interiors-with-open-sky" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4988,9 +5010,32 @@ thread.</p>
 <td>absent</td>
 <td>two amounts (0..1) that replace the weather presets', for a game without preset bindings.</td>
 </tr>
+<tr>
+<td><code>__precip.snow</code></td>
+<td><code>density width fall box</code></td>
+<td>absent</td>
+<td>the game's own snowfall, instead of the snow amount: flakes per cubic metre, their width in metres, metres per second down, the edge in metres of the cube around the camera they fall in. A density of 0 is no snow.</td>
+</tr>
+<tr>
+<td><code>__precip.snowSwirl</code></td>
+<td><code>min max degrees</code></td>
+<td><code>0 0 0</code></td>
+<td>the flakes go round ellipses: smallest and largest radius in metres, degrees per second.</td>
+</tr>
+<tr>
+<td><code>__precip.snowPicture</code></td>
+<td><code>hash columns rows</code></td>
+<td>absent</td>
+<td>the flakes' picture: a texture's hash (hexadecimal) and how many parts it has. Each flake shows one part. Without it, or until it is loaded, flakes have a drawn shape.</td>
+</tr>
 </tbody>
 </table>
 <p><code>rtx.rasterParticles.rain</code> and <code>.snow</code> add to the amounts, for testing and for games without weather.</p>
+<h2 id="a-games-own-snowfall">A game's own snowfall<a class="headerlink" href="#a-games-own-snowfall" title="Permanent link">&para;</a></h2>
+<p><code>__precip.snow</code> is for a game whose weathers describe their snow. The numbers hold for the moment they are given: a game
+blends them itself while its weather changes, and <code>__precip.scale</code> still multiplies the density. The snow amounts of the
+weather presets then only count for other systems. The picture must be a texture the runtime knows by that hash, for
+example one made with <code>CreateTexture</code>.</p>
 <h2 id="interiors-with-open-sky">Interiors with open sky<a class="headerlink" href="#interiors-with-open-sky" title="Permanent link">&para;</a></h2>
 <p>The runtime does not know what an interior is. Rain stops under cover by itself (shelter rays), so an
 interior with open sky can leave <code>__precip.scale</code> at 1.</p>

@@ -753,6 +753,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-a-big-mod-starts-slowly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a big mod starts slowly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#checking-the-result" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4923,6 +4934,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-a-big-mod-starts-slowly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a big mod starts slowly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#checking-the-result" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5001,6 +5023,8 @@
 <h2 id="by-hand">By hand<a class="headerlink" href="#by-hand" title="Permanent link">&para;</a></h2>
 <p>Extract the archive into the game folder, so that its <code>rtx-remix</code> folder merges with the one already there. When Windows asks about replacing files in <code>rtx-remix\mods\owners</code>, <strong>Replace</strong> makes the mod you are extracting win the conflicts; <strong>Skip</strong> keeps the earlier one.</p>
 <p>To remove a mod, delete its folder in <code>rtx-remix\mods</code>. The <code>owners</code> files it leaves behind are ignored.</p>
+<h2 id="when-a-big-mod-starts-slowly">When a big mod starts slowly<a class="headerlink" href="#when-a-big-mod-starts-slowly" title="Permanent link">&para;</a></h2>
+<p>All meshes of a mod are read at the start. With <code>rtx.usd.loadMeshesOnDemand = True</code> in <code>rtx.conf</code>, a mesh is read when the game first draws what it replaces, so the start is shorter and less system memory is used. In a new place, a replaced object can then be missing for a few frames while it is read. After <code>rtx.usd.loadMeshesOnDemandTimeLimit</code> seconds (5 by default) the game's own mesh is shown until the replacement is there. The <code>[ModMeshes]</code> lines in <code>rtx-remix\logs\remix-dxvk.log</code> say how many meshes were read, how long it took and how much memory they hold.</p>
 <h2 id="checking-the-result">Checking the result<a class="headerlink" href="#checking-the-result" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The Remix menu's <strong>Enhancements &gt; Mod Conflicts</strong> lists your Remix mods from lowest to highest priority, how much each replaces, and every conflict with the winner and why it won (ownership file, dependency, name or load order).</li>

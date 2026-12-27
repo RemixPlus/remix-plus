@@ -3643,6 +3643,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rooms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rooms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-look-of-the-visible-sky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The look of the visible sky
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fog-a-game-paints-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fog a game paints itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-games-original-sky-__skyoriginallight-__skyoriginalfog-__skyoriginalstops-__skyoriginalexposurebias" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5078,6 +5111,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rooms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rooms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-look-of-the-visible-sky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The look of the visible sky
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fog-a-game-paints-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fog a game paints itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-games-original-sky-__skyoriginallight-__skyoriginalfog-__skyoriginalstops-__skyoriginalexposurebias" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5214,6 +5280,10 @@ fog if their old scales differed, since those now follow the clouds'.</p>
 <tr>
 <td><code>rtx.atmosphere.moon&lt;N&gt;.*</code> (N = 0..3)</td>
 <td>game moons: <code>enabled</code>, <code>elevation</code>, <code>rotation</code>, <code>angularDiameter</code> (degrees; the old <code>angularRadius</code> key is migrated), <code>phase</code>, <code>color</code>, ...</td>
+</tr>
+<tr>
+<td><code>rtx.numos.gameMoonMaps</code></td>
+<td><code>NoSave</code>. A folder with the surfaces of the game's own moons: <code>moon0.bin</code> for <code>rtx.atmosphere.moon0</code>, up to <code>moon3.bin</code>, in the format of <code>numos/nightsky/moon.bin</code>. A moon with a map shows its pattern and colour on its disc; its light keeps <code>moon&lt;N&gt;.color</code>. Moons without a map, and all moons while the option is empty (default), look like Earth's Moon. The maps are read again when the folder changes</td>
 </tr>
 </tbody>
 </table>
@@ -5468,6 +5538,22 @@ settings the game set. Unknown keys and unparsable values are ignored.</p>
 <td style="text-align: left;"><code>__sky.nightCompensation</code></td>
 <td style="text-align: left;"><code>"&lt;0..1&gt;"</code>: how much of the Halo Meter's night compensation (<code>rtx.autoExposure.halo.compensationNightStops</code>) applies while <code>rtx.weather.gameSky</code> is on. 1 or unset = all of it. The meter only knows how dark a scene is, so a dim interior gets darkened like a night; a game that shows its interiors at normal brightness sends 0 inside and 1 outside.</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>__sky.shadeLight</code></td>
+<td style="text-align: left;"><code>"&lt;r&gt; &lt;g&gt; &lt;b&gt; &lt;amount&gt;"</code>: the color (linear) the sky's diffuse light on surfaces, particles and water takes while <code>rtx.weather.gameSky</code> is on, and how much of it, 0 to 1. Only the ratio of the three counts, the light stays as bright as the sky gives it. Unset or an amount of 0 = the sky's own color. A clear sky lights the shade a deep blue, while many games light it with a nearly grey ambient color and grade the picture for that. The visible sky, reflections and the haze keep their colors.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>__sky.sunLight</code></td>
+<td style="text-align: left;"><code>"&lt;r&gt; &lt;g&gt; &lt;b&gt; &lt;amount&gt;"</code>: the same for the sun's light on surfaces, as bright as the sun gives it. Unset or an amount of 0 = the sun's own color. Many games light a sunny place with a warm sun plus a bluish ambient light that nothing blocks, nearly white together, where a real sun is all there is and turns snow and pale rock pink. The sun's disc, the sky, the clouds and the haze keep their colors.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>__sky.exposureRange</code></td>
+<td style="text-align: left;"><code>"&lt;low&gt; &lt;high&gt;"</code> in stops: the limits of the Halo Meter while <code>rtx.weather.gameSky</code> is on, in place of <code>rtx.autoExposure.halo.minEv</code> and <code>maxEv</code>. The same number twice fixes the exposure. For games that never adapt to their rooms: the meter lifts a dark cellar and a bright hall to the same level, the game does not. The change fades in at the meter's own speed; <code>__sky.exposureBias</code> still comes on top. An empty value goes back to the options.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>__sky.openExposure</code></td>
+<td style="text-align: left;"><code>"&lt;share&gt; &lt;stops&gt; &lt;band&gt;"</code>: holds the exposure to the light outdoors instead of the picture, for games that never adapt to a view. The runtime works out the light that falls on level, open ground around the camera (the sun through the clouds and the fog of that moment, their shadows averaged over 1.5 km, and the sky with its clouds) and the exposure that shows a grey card in it at the Halo Meter's target. <code>stops</code> is added to that, and the meter may move <code>band</code> stops up and down from there. A <code>share</code> of 1 does so fully, 0 leaves the exposure to the meter, in between they blend. The game lowers the share at night and sends 0 indoors. It comes after <code>__sky.exposureRange</code>; <code>__sky.exposureBias</code> still comes on top.</td>
+</tr>
 </tbody>
 </table>
 <p>The mapping from a game's quantities to NUMOS settings is the integration's. Fog that is a color rather than a
@@ -5518,6 +5604,108 @@ lit medium maps onto <code>fogTint</code> (the fog's albedo per channel), so NUM
 </tr>
 </tbody>
 </table>
+<h2 id="rooms">Rooms<a class="headerlink" href="#rooms" title="Permanent link">&para;</a></h2>
+<p>Three settings bring back what a game's own room lighting does. All are off by default. A host sets them when the
+player enters a room, for example through <code>SetConfigVariable</code> or a config layer, and resets them outdoors.</p>
+<ul>
+<li><code>rtx.roomLight.*</code> is the light without a source that games give their rooms: a linear radiance for each of the six
+  world directions (<code>posX</code>, <code>negX</code>, <code>posY</code>, <code>negY</code>, <code>posZ</code>, <code>negZ</code>), times <code>strength</code> (0 = off). It is on the scale of a
+  lamp's radiance, so <code>rtx.hostCalibration.lightsEv</code> applies to it. A surface that faces +X gets most of <code>posX</code>. The light arrives over the first
+  segment of the indirect rays, and only as far as they see free space: 63 % of it over <code>reach</code> world units (0 = 1.5
+  metres), 95 % over three times that. Corners, undersides and narrow gaps stay dark. Only the first bounce gets it, so
+  it does not add up, and the radiance caches do not hold it. A mirror shows the surfaces behind it in this light, and
+  smoke and blended surfaces get the mean of the six sides. Fog does not weaken it.</li>
+<li><code>rtx.skyProvider.visibleToCamera</code> off: a camera ray that leaves the scene, directly or in a mirror, glass or water,
+  sees black, or the backdrop's colors (<a href="#the-look-of-the-visible-sky">below</a>), instead of the sky, its clouds and its
+  air. The sky still lights the room through windows and gaps.</li>
+<li><code>rtx.skyProvider.belowHorizonLight</code> (0 to 1) scales the sky's radiance below the horizon, faded in over the first 6
+  degrees. Outdoors that part stands for the light of the ground. In a room it comes in through the gaps between floor and
+  walls and lights the foot of the walls.</li>
+</ul>
+<p>The two <code>rtx.skyProvider</code> settings act on the sky of <code>rtx.skyMode</code> 1 (NUMOS), not on a dome light or a rasterized sky.</p>
+<h2 id="the-look-of-the-visible-sky">The look of the visible sky<a class="headerlink" href="#the-look-of-the-visible-sky" title="Permanent link">&para;</a></h2>
+<p>A real sky at dusk is many times brighter than the land under it, long before dawn it is black, and its colors are not
+those a game paints. These settings change the picture of the sky only: the sky the camera sees, its clouds, the haze,
+and their reflection in water and mirrors. The light on the scene, the sun and the moons stay as they are. All are off
+by default, and a host sets them by the hour and the weather. They act on the sky of <code>rtx.skyMode</code> 1 (NUMOS).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.displayGain</code></td>
+<td style="text-align: left;">Red, green and blue factors on the visible sky, its clouds and the haze, before the limit.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.displayLimit</code></td>
+<td style="text-align: left;">About the brightest the sky gets in the exposed picture, before tone mapping. The strongest channel counts, with a soft bend, so clouds keep their shading. Haze in front of a surface takes the same limit under the v3 haze. 0 = none.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.displayLimitContrast</code></td>
+<td style="text-align: left;">How much light and shade a sky far above the limit keeps, as a power from 0.25 (nearly even) to 0.9. A sky four times over the limit is as bright at every value.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.displayLimitThinHaze</code></td>
+<td style="text-align: left;">How much thin haze takes the limit by its own share of the picture, 0 to 1. At 0 only haze that is itself over the limit gets darker.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.displayFloor</code></td>
+<td style="text-align: left;">The least the sky shows in the exposed picture, as a color. Clouds, stars and glows still stand out from it.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.paletteAmount</code>, <code>palette*</code></td>
+<td style="text-align: left;">A game's own colors for the sky straight up, 18 degrees up and at the horizon, for its clouds and for the haze. Only the hue changes, the shapes and the brightness stay. <code>paletteCloudLimit</code> gives closed clouds a limit of their own next to the sky's.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.visibleToCamera</code> off, <code>backdrop*</code></td>
+<td style="text-align: left;">Three display colors in place of the sky, for worlds whose sky is not an earthly one. <code>backdropDisplayLevel</code> is the brightness of their white in the exposed picture. From <code>backdropLayerDistanceMeters</code> on, blended surfaces that glow belong to the backdrop and show in their display colors at any exposure.</td>
+</tr>
+</tbody>
+</table>
+<p>The limit, the floor and the backdrop follow the exposure of the frame before, so they sit at a level of the picture.</p>
+<h2 id="fog-a-game-paints-itself">Fog a game paints itself<a class="headerlink" href="#fog-a-game-paints-itself" title="Permanent link">&para;</a></h2>
+<p>Physical haze needs light, and it leaves mountains a few kilometers away nearly clear. Games paint both differently. These
+settings lie on top of the haze, are off by default, and change nothing but the picture.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.farVeilMax</code>, <code>farVeilMeters</code></td>
+<td style="text-align: left;">A veil over land far away in the color of the air there, by the distance alone. At <code>farVeilMeters</code> it has 63 % of its strength, at a tenth of that 3 %. It takes the limit and the floor of the visible sky, so far land fades into the sky beside it. Needs the v3 haze.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.farVeilNearColor</code>, <code>farVeilFarColor</code></td>
+<td style="text-align: left;">The colors of its thin and its thick part, next to the color of the air. Below 1, land keeps its outline in front of a bright sky.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.farVeilAirColor</code></td>
+<td style="text-align: left;">The color of the air in the game's own picture, which the two colors above then stand next to. Its strongest channel says how much of it the veil takes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.hazeDisplayBlend</code></td>
+<td style="text-align: left;">How far the haze over surfaces blends as in a game that lays its fog over the finished picture: thin haze lifts what lies in the shade much less.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.glowFogMax</code>, <code>glowFog*</code></td>
+<td style="text-align: left;">A fog that shines by itself, for a cave with glowing mist and other places whose air glows without a light. It has a display color for its thin and its thick part, a start, an end and a power, all in the way games describe their fog.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rtx.skyProvider.layerFogMax</code>, <code>layerFog*</code></td>
+<td style="text-align: left;">The game's own distance fog on glowing see-through effects far away, such as clouds on a mountain, where the integration has mixed that fog into their color. Before the sky the fog's part of the effect takes the light of the sky behind it. Before a surface the effect hides the glowing fog behind it, which otherwise lies on it a second time. It has a start, an end and a power like the fog that shines, and leaves effects near the camera alone.</td>
+</tr>
+</tbody>
+</table>
+<p>The fog that shines by itself keeps its brightness in the exposed picture, and auto exposure takes it off the surfaces
+before it measures them. It lights nothing, and a camera under water sees none of it.</p>
 <h2 id="the-games-original-sky-__skyoriginallight-__skyoriginalfog-__skyoriginalstops-__skyoriginalexposurebias">The game's original sky: <code>__sky.originalLight</code>, <code>__sky.originalFog</code>, <code>__sky.originalStops</code>, <code>__sky.originalExposureBias</code><a class="headerlink" href="#the-games-original-sky-__skyoriginallight-__skyoriginalfog-__skyoriginalstops-__skyoriginalexposurebias" title="Permanent link">&para;</a></h2>
 <p>With <code>rtx.skyMode</code> 0 the picture shows the sky, clouds and weather the game draws. That picture lights the scene as a
 sky does, but it has no sun or moon of its own. A game reports them through <code>SetGameValue</code>. The keys are read only in
