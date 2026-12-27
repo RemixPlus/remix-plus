@@ -4301,6 +4301,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#remixapi_getloadingmodcount-named-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_GetLoadingModCount (named export)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#remixapi_getmemoryreport-named-export-120" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6767,6 +6778,17 @@
     <span class="md-ellipsis">
       
         GetVramStats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_getloadingmodcount-named-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_GetLoadingModCount (named export)
       
     </span>
   </a>
@@ -9928,6 +9950,19 @@ allocation from <code>VK_EXT_memory_budget</code>. Includes
 texture cache growth is in plugin uploads or fork-side streaming.</p>
 <p>Through the bridge the call waits for the server, and the numbers are those of
 the server's process. Do not call it every frame.</p>
+<h3 id="remixapi_getloadingmodcount-named-export"><code>remixapi_GetLoadingModCount</code> (named export)<a class="headerlink" href="#remixapi_getloadingmodcount-named-export" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">remixapi_GetLoadingModCount</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</code></pre></div>
+<p>Returns how many Remix mods are being loaded, or loaded again after one of their files changed. Mods load in the
+background while frames go on, so a host can keep its loading screen up until the count is 0.</p>
+<ul>
+<li>Any thread may call it, and it never waits.</li>
+<li>Keep presenting while you wait: the runtime takes a finished mod over at the end of a frame.</li>
+<li>A changed file is seen some frames after it was written, and the count is 0 until then. A host that writes a mod's
+  file waits for the count to rise first, with a time limit.</li>
+<li>Give the whole wait a time limit too.</li>
+<li>Look it up by name (<code>GetProcAddress</code>). Older runtimes and the 32-bit bridge client do not export it.</li>
+</ul>
 <h3 id="remixapi_getmemoryreport-named-export-120"><code>remixapi_GetMemoryReport</code> (named export, 1.20)<a class="headerlink" href="#remixapi_getmemoryreport-named-export-120" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">remixapi_ErrorCode</span><span class="w"> </span><span class="nf">remixapi_GetMemoryReport</span><span class="p">(</span><span class="n">remixapi_MemoryReport</span><span class="o">*</span><span class="w"> </span><span class="n">out_report</span><span class="p">);</span>
 </code></pre></div>

@@ -4982,6 +4982,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-host-can-ask-whether-remix-mods-are-still-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A host can ask whether Remix mods are still loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#option-changes-take-effect-in-frames-that-are-not-ray-traced" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14500,6 +14511,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-host-can-ask-whether-remix-mods-are-still-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A host can ask whether Remix mods are still loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#option-changes-take-effect-in-frames-that-are-not-ray-traced" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23920,6 +23942,12 @@
 <h3 id="replacement-switches-work-on-objects-that-are-already-in-the-scene">Replacement switches work on objects that are already in the scene<a class="headerlink" href="#replacement-switches-work-on-objects-that-are-already-in-the-scene" title="Permanent link">&para;</a></h3>
 <p>Turning enhanced assets, meshes, materials or lights off or on (<code>rtx.enableReplacementAssets</code>, <code>rtx.enableReplacementMeshes</code>, <code>rtx.enableReplacementMaterials</code>, <code>rtx.enableReplacementLights</code>) did nothing to the objects the scene keeps between frames, such as most of what a Remix API host draws. They went on showing what they were built with. A change of one of these switches now builds them again.
 - Commits: the commit that adds this entry.</p>
+<h3 id="a-host-can-ask-whether-remix-mods-are-still-loading">A host can ask whether Remix mods are still loading<a class="headerlink" href="#a-host-can-ask-whether-remix-mods-are-still-loading" title="Permanent link">&para;</a></h3>
+<p>Mods load in the background while frames go on, so a game that loads quickly started playing before its replacements were there. A host can now keep its loading screen up until they are loaded.
+- Options: none.
+- API: the named export <code>remixapi_GetLoadingModCount</code>. No interface change. The 32-bit bridge does not forward it.
+- Commits: the commit that adds this entry.
+- Docs: <a href="../RemixApi/">RemixApi.md</a></p>
 <h3 id="option-changes-take-effect-in-frames-that-are-not-ray-traced">Option changes take effect in frames that are not ray traced<a class="headerlink" href="#option-changes-take-effect-in-frames-that-are-not-ray-traced" title="Permanent link">&para;</a></h3>
 <p>With an API host, option changes were only applied in ray traced frames. At a main menu the Remix menu's hotkey therefore seemed dead, and the menu opened by itself in the next world. Frames without ray tracing apply them now, too.
 - Options: none.

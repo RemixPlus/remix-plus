@@ -3669,6 +3669,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3691,7 +3702,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -3768,7 +3779,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added_1" class="md-nav__link">
+  <a href="#added_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -3796,7 +3807,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_2" class="md-nav__link">
+  <a href="#added_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -3835,7 +3846,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_3" class="md-nav__link">
+  <a href="#added_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -3896,7 +3907,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_4" class="md-nav__link">
+  <a href="#added_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -3924,7 +3935,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_5" class="md-nav__link">
+  <a href="#added_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -3985,7 +3996,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_6" class="md-nav__link">
+  <a href="#added_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -5229,6 +5240,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5251,7 +5273,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -5328,7 +5350,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added_1" class="md-nav__link">
+  <a href="#added_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -5356,7 +5378,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_2" class="md-nav__link">
+  <a href="#added_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -5395,7 +5417,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_3" class="md-nav__link">
+  <a href="#added_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -5456,7 +5478,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_4" class="md-nav__link">
+  <a href="#added_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -5484,7 +5506,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_5" class="md-nav__link">
+  <a href="#added_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -5545,7 +5567,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_6" class="md-nav__link">
+  <a href="#added_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -5624,6 +5646,12 @@
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li>2026-12-25: the named export <code>remixapi_GetLoadingModCount</code> returns how many Remix mods are
+  being loaded, or loaded again after a file change. Any thread may call it. No interface or
+  version change, and the 32-bit bridge does not forward it.</li>
+</ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>2026-12-23: every API function returns <code>REMIXAPI_ERROR_CODE_GENERAL_FAILURE</code> when it
@@ -5724,7 +5752,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   <code>key=base</code> entry leaves a key that the shown weather preset overrides on a <code>v3.</code> line.
   No interface change. See <code>docs/RemixSkyAPI.md</code>.</li>
 </ul>
-<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>2026-12-25: <code>__sky.originalLight</code>, <code>__sky.originalFog</code>, <code>__sky.originalStops</code> and
   <code>__sky.originalExposureBias</code> (<code>SetGameValue</code>). With <code>rtx.skyMode</code> 0 they give the game's
@@ -6307,7 +6335,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   usage minus the free space inside the runtime's memory chunks.
   <code>requestHostRelease</code> is set from level 2 (High) by default.</li>
 </ul>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>2026-11-03: <code>remixapi_InstanceInfoDecalOrderEXT</code>
   (<code>REMIXAPI_STRUCT_TYPE_INSTANCE_INFO_DECAL_ORDER_EXT</code> = 0x4E560007), chained on
@@ -6397,7 +6425,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 bytes on x64, 92 -&gt; 108 on x86). The runtime and the bridge client read those
 fields only from callers reporting API version <code>0.1000.1</code> or newer; binaries
 built against <code>0.1000.0</code> keep working and receive upstream's defaults.</p>
-<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>remixapi_MaterialInfoOpaqueEXT.enableDlssControlMask (inherited from upstream 0.6.5)</li>
 <li>remixapi_MaterialInfoOpaqueEXT.dlssControlMaskIntensity (inherited from upstream 0.6.5)</li>
@@ -6415,7 +6443,7 @@ breaking while MAJOR is 0, this version makes the runtime reject binaries built
 against stock Remix <code>0.6.x</code> or against older Remix Plus <code>0.6.x</code> — the
 <code>remixapi_Interface</code> layout and <code>remixapi_InstanceCategoryBit</code> ABI differ
 between them. Rebuild plugins/hosts against this header.</p>
-<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>REMIXAPI_INSTANCE_CATEGORY_BIT_SMOOTH_NORMALS</code> (bit 24) — the upstream name
   for the category previously exposed (under the fork) only as <code>LEGACY_EMISSIVE</code>.
@@ -6458,7 +6486,7 @@ between them. Rebuild plugins/hosts against this header.</p>
   <code>0.1000.0</code> version line is unaffected.</li>
 </ul>
 <h2 id="065">[0.6.5]<a class="headerlink" href="#065" title="Permanent link">&para;</a></h2>
-<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
+<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>remixapi_MaterialInfoOpaqueEXT.enableDlssControlMask</li>
 <li>remixapi_MaterialInfoOpaqueEXT.dlssControlMaskIntensity</li>
@@ -6466,7 +6494,7 @@ between them. Rebuild plugins/hosts against this header.</p>
 <li>remixapi_MaterialInfoOpaqueEXT.dlssControlMaskStructuralStrength</li>
 </ul>
 <h2 id="042">[0.4.2]<a class="headerlink" href="#042" title="Permanent link">&para;</a></h2>
-<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
+<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>MaterialInfoOpaqueEXT.displaceOut</li>
 </ul>
@@ -6477,7 +6505,7 @@ between them. Rebuild plugins/hosts against this header.</p>
 <h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
 <h3 id="removed_2">Removed<a class="headerlink" href="#removed_2" title="Permanent link">&para;</a></h3>
 <h2 id="043">[0.4.3]<a class="headerlink" href="#043" title="Permanent link">&para;</a></h2>
-<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
+<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li>remixapi_MaterialInfoOpaqueSubsurfaceEXT.subsurfaceDiffusionProfile</li>
 <li>remixapi_MaterialInfoOpaqueSubsurfaceEXT.subsurfaceRadius</li>
