@@ -3942,6 +3942,7 @@ namespace dxvk {
         RemixGui::Checkbox("Virtual Instances", &RtxOptions::ViewModel::enableVirtualInstancesObject());
         RemixGui::Checkbox("Perspective Correction", &RtxOptions::ViewModel::perspectiveCorrectionObject());
         RemixGui::DragFloat("Scale", &RtxOptions::ViewModel::scaleObject(), 0.01f, 0.01f, 2.0f);
+        RemixGui::Checkbox("Build Relative to the Camera", &RtxOptions::ViewModel::cameraRelativeObject());
         RemixGui::Checkbox("Gate Stale Previous Positions", &RtxOptions::ViewModel::gatePreviousPositionsObject());
         RemixGui::Checkbox("Pass See-Through Layers Quickly", &RtxOptions::ViewModel::passSeeThroughLayersObject());
         RemixGui::DragFloat("Minimum Light Distance", &RtxOptions::ViewModel::minLightDistanceObject(), 1.0f, 0.0f, 10000.0f);

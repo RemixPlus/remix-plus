@@ -481,6 +481,10 @@ namespace dxvk {
                        args.onChangeCallback = &enableOnChange);
       RTX_OPTION("rtx.viewModel", float, rangeMeters, 1.0f, "[meters] Max distance at which to find a portal for view model virtual instances. If rtx.viewModel.separateRays is true, this is also max length of view model rays.");
       RTX_OPTION("rtx.viewModel", float, scale, 1.0f, "Scale for view models. Minimize to prevent clipping.");
+      RTX_OPTION("rtx.viewModel", bool, cameraRelative, false,
+                 "Builds scaled-down view models relative to the camera instead of in world coordinates. Turn it on when the "
+                 "surfaces of the held weapon or the hands flicker through each other while rtx.viewModel.scale is small and "
+                 "the camera is far from the world's origin. It has no effect at a scale of 1.");
       RTX_OPTION("rtx.viewModel", bool, enableVirtualInstances, true, "If true, virtual instances are created to render the view models behind a portal.");
       RTX_OPTION("rtx.viewModel", bool, perspectiveCorrection, true, "If true, apply correction to view models (e.g. different FOV is used for view models).");
       RTX_OPTION("rtx.viewModel", bool, gatePreviousPositions, false,

@@ -1961,10 +1961,15 @@ namespace dxvk {
       const bool promoteDeforming = promotableGeometry && blasEntry->deforming;
       const bool promoteModel = promotableGeometry && blasEntry->sharedModel;
       m_hasSharedModels = m_hasSharedModels || promoteModel;
-      const bool promoteToOwnBlas = promoteMoved || promoteToggled || promoteChronic || promoteDeforming || promoteModel;
+      // View models are merged relative to the camera (rtx.viewModel.cameraRelative). One scaled down in front of the camera
+      // spans only millimeters, so rounding its parts to world coordinates moves their surfaces through each other.
+      const RtInstance::CameraRelativePlacement* pCameraRelative = instance->getCameraRelativePlacement(currentFrame);
+      const bool promoteToOwnBlas = pCameraRelative == nullptr &&
+        (promoteMoved || promoteToggled || promoteChronic || promoteDeforming || promoteModel);
 
       const bool forceMergedBlas = !promoteToOwnBlas &&
-                                   (blasEntry->buildGeometries.size() > 1 ||                                       // Currently we use multiple build geometries for particle billboards, which we prefer to merge into large BLAS
+                                   (pCameraRelative != nullptr ||
+                                    blasEntry->buildGeometries.size() > 1 ||                                       // Currently we use multiple build geometries for particle billboards, which we prefer to merge into large BLAS
                                     (!optMinimizeBlasMerging && blasPrims < minPrimsInDynamicBLAS && !shareSmallBlas) ||   // Avoid creating lots of small dynamic BLAS
                                     optForceMergeAllMeshes) &&                                          // Setting to force all meshes into the merged BLAS
                                       instance->surface.instancesToObject == nullptr;                              // Never merge point instancer geometry
@@ -2041,7 +2046,7 @@ namespace dxvk {
         // Calculate the device address for the current instance's transform and write the transform data
         // TODO: only do this for non-identity transforms
         VkDeviceAddress transformDeviceAddress = m_transformBuffer->getDeviceAddress() + instanceTransforms.size() * sizeof(VkTransformMatrixKHR);
-        instanceTransforms.push_back(instance->getVkInstance().transform);
+        instanceTransforms.push_back(pCameraRelative != nullptr ? pCameraRelative->transform : instance->getVkInstance().transform);
         // The address goes into the bucket's copies of the geometry (tryAddInstance), never into the
         // BlasEntry's buildGeometries, which every instance of the mesh shares.
 
@@ -2069,7 +2074,8 @@ namespace dxvk {
           && (blasEntry->input.getSkinningState().numBones != 0 || blasGeometryChanged || changedRecently);
         // rtx.mergedBucketCellSize: without it, buckets take instances in table order from the whole
         // world, so the merged BLASes overlap and the TLAS cannot cull them.
-        bucketKey.spatialCell = mergedBucketCellOf(*instance, optMergedBucketCellSize, m_originShift);
+        // Camera-relative view models share buckets only with each other.
+        bucketKey.spatialCell = pCameraRelative != nullptr ? UINT32_MAX : mergedBucketCellOf(*instance, optMergedBucketCellSize, m_originShift);
 
         if (!wasInCachedBucket) {
           m_buildStats.addedInstances++;
@@ -2161,6 +2167,10 @@ namespace dxvk {
           bucket = newBucket.get();
           bucketMap[pending.key] = newBucket.get();
           blasBuckets.push_back(std::move(newBucket));
+        }
+        // Every member of a view model bucket is relative to the same point, and is routed again in every frame.
+        if (const RtInstance::CameraRelativePlacement* pCameraRelative = instance->getCameraRelativePlacement(currentFrame)) {
+          bucket->origin = pCameraRelative->origin;
         }
         const uint32_t created = instance->getFrameCreated();
         if (created != kInvalidFrameIndex && created <= currentFrame) {
@@ -2900,7 +2910,7 @@ namespace dxvk {
         cached.noFold = bucket->clusterNoFold;
         cached.builtFrame = currentFrame;
         for (uint32_t a = 0; a < 3; ++a) {
-          cached.bakeShift[a] = m_originShift[a];
+          cached.bakeShift[a] = m_originShift[a] - double(bucket->origin[a]);
         }
 
         // Capture the assigned BLAS (stored on bucket by createBlasBuffersAndInstances). It is
@@ -3838,7 +3848,8 @@ namespace dxvk {
           hashData.boneHash = blasEntry->modifiedGeometryData.lastBoneHash;
           hashData.shaderHash = blasEntry->input.getGeometryData().worldSpacePositions
             ? geoHashes[HashComponents::VertexShader] : kEmptyHash;
-          hashData.transform = inst->getVkInstance().transform;
+          const RtInstance::CameraRelativePlacement* pCameraRelative = inst->getCameraRelativePlacement(m_device->getCurrentFrameId());
+          hashData.transform = pCameraRelative != nullptr ? pCameraRelative->transform : inst->getVkInstance().transform;
           hashData.primitiveCount = bucket->primitiveCounts[gi];
         }
 
@@ -3990,6 +4001,9 @@ namespace dxvk {
         (bucket->customIndexFlags & ~uint32_t(CUSTOM_INDEX_SURFACE_MASK)) |
         (bucket->reorderedSurfacesOffset & uint32_t(CUSTOM_INDEX_SURFACE_MASK));
       memcpy(static_cast<void*>(&instance.transform.matrix[0][0]), &identityTransform[0][0], sizeof(VkTransformMatrixKHR));
+      for (uint32_t a = 0; a < 3; ++a) {
+        instance.transform.matrix[a][3] = bucket->origin[a];
+      }
 
       if (bucket->usesUnorderedApproximations && separateUnordered) {
         m_mergedInstances[Tlas::Unordered].push_back(instance);
