@@ -210,7 +210,9 @@ configuration turns one on. On other GPUs the alpha distance below is on by defa
   from both, and never closer to the bounce vertex than the distance. Each test is one comparison against a
   constant, with no new state, buffer or shader variant. Near foliage keeps its alpha test, so contact light
   through leaves and fences stays, and distant foliage stops rays at its first leaf. On NVIDIA GPUs the option has
-  no effect. The [SceneStats] line shows `indirectAlphaOpaqueFrom=` (meters, `-` while no hit is solid).
+  no effect without `rtx.ptPerformance.indirectAlphaOpaqueOnNvidia`. With `rtx.ptPerformance.indirectAlphaCoverage`
+  below 1, a secondary NEE shadow ray is blocked by such a surface with that probability (a hash of the ray, the surface
+  and the triangle), and the resolve keeps the alpha test. The [SceneStats] line shows `indirectAlphaOpaqueFrom=` (meters, `-` while no hit is solid).
 - `rtx.ptPerformance.indirectSimpleShading` sets `SECONDARY_RAY_FLAG_SIMPLE_SHADING`. Opaque surfaces at indirect and SHARC
   update hits are shaded by `resolveSimplifySecondaryHit`: no normal, tangent, roughness, metallic or displacement
   map, and textures read `rtx.ptPerformance.secondaryMipBias` (default 2) mips coarser. It is off by default because surfaces whose

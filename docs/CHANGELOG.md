@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### Foliage that is solid to indirect rays can keep the light that falls through it
+`rtx.ptPerformance.indirectAlphaOpaqueDistance` saves the alpha tests of distant foliage, but a solid canopy also blocks the light under it. A coverage below 1 lets that share of the secondary shadow rays through at random, still without reading a texture. The distance can now be used on NVIDIA GPUs too.
+- Options: added `rtx.ptPerformance.indirectAlphaCoverage` (default 1, no change) and `rtx.ptPerformance.indirectAlphaOpaqueOnNvidia` (default off).
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
