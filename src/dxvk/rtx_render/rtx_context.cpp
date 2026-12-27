@@ -1045,8 +1045,6 @@ namespace dxvk {
         // Debug view
         dispatchDebugView(srcImage, rtOutput, captureScreenImage);
 
-        dispatchFrameInterpolation(srcImage);
-
         // Blit to the game target
         {
           ScopedGpuProfileZone(this, "Blit to Game");
@@ -1056,6 +1054,10 @@ namespace dxvk {
           assert(srcImage->info().extent == targetImage->info().extent);
           blitImageHelper(this, srcImage, targetImage, VkFilter::VK_FILTER_NEAREST);
         }
+
+        // After the blit: the image without a HUD has to be what the game draws its HUD over, pixel for pixel. The
+        // Remix output can be a row smaller than the game target, and then the blit above scales it.
+        dispatchFrameInterpolation(targetImage);
 
         // Thumbnails are of the frame without the game's interface, which is drawn after this.
         m_common->metaScreenshot().captureThumbnail(this, targetImage);

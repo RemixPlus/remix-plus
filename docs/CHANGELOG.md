@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### FSR frame generation no longer takes a resampled scene for the HUD
+FSR frame generation repeats the real frame wherever the presented image differs from the Remix output. A game that scales the image by a pixel, or rounds it differently, made it repeat nearly the whole frame. Such small differences now count as scene. Two new options present without tearing, and pause generation while real frames alone reach the display's refresh rate.
+- Options: added `rtx.fsrfg.tearFree` and `rtx.fsrfg.skipAtRefreshRate`, both off by default.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
