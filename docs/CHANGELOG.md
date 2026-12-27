@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### The pipeline cache is saved in virtual folders
+A virtual file system, such as that of Mod Organizer 2, can refuse to replace a file by a rename. The pipeline cache was then never saved, and every start compiled its shaders again. The runtime now copies over the old file when the rename fails, and logs both errors if that fails too.
+- Options: none.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
