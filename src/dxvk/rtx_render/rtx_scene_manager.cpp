@@ -1301,7 +1301,8 @@ namespace dxvk {
       returnGeometryToVideoMemory(ctx);
     }
     vram_budget::processReleasedImports(ctx.ptr());
-    m_device->getCommon()->getTextureManager().releaseAppTextures(ctx.ptr());
+    m_device->getCommon()->getTextureManager().releaseAppTextures(
+      ctx.ptr(), m_clearedForLevelUnload ? 0 : RtxTextureManager::kAppReleaseDelayFrames);
     vram_budget::noteMaterialTexturesRefreshed(m_pReplacer->applyTextureRefreshes());
 
     logAccelMemoryBreakdown();
@@ -7028,6 +7029,38 @@ namespace dxvk {
     if (ifTrue_andThenSetFalse(m_clearRequested)) {
       clear(ctx, /* needWfi = */ ctx != nullptr);
     }
+  }
+
+  void SceneManager::clearOnLevelUnload(const Rc<DxvkContext>& ctx, bool raytracedThisFrame) {
+    if (raytracedThisFrame) {
+      m_framesWithoutRaytracing = 0;
+      m_clearedForLevelUnload = false;
+      return;
+    }
+    // A single frame without ray tracing is no loading screen.
+    constexpr uint32_t kMinFramesWithoutRaytracing = 2;
+    m_framesWithoutRaytracing = std::min(m_framesWithoutRaytracing + 1, kMinFramesWithoutRaytracing);
+    if (m_clearedForLevelUnload || m_framesWithoutRaytracing < kMinFramesWithoutRaytracing ||
+        !clearSceneOnLevelUnload()) {
+      return;
+    }
+
+    RtxTextureManager& textureManager = m_device->getCommon()->getTextureManager();
+    const VkDeviceSize pendingBytes = textureManager.pendingAppReleaseBytes();
+    if (pendingBytes < (VkDeviceSize(std::max(levelUnloadMinReleasedMiB(), 1)) << 20)) {
+      return;
+    }
+
+    const auto start = std::chrono::steady_clock::now();
+    clear(ctx, /* needWfi = */ true);
+    // The clear waited for the GPU, and nothing was drawn since.
+    m_bindlessResourceManager.releaseTextureDescriptors();
+    m_clearedForLevelUnload = true;
+    textureManager.releaseAppTextures(ctx.ptr(), 0);
+    Logger::info(str::format("[LevelUnload] scene cleared on frame ", m_device->getCurrentFrameId(), ": the game released ",
+                             pendingBytes >> 20, " MiB of textures the scene held, ", textureManager.pendingAppReleaseBytes() >> 20,
+                             " MiB left, took ",
+                             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count(), " ms"));
   }
 
   void SceneManager::manageTextureVram() {

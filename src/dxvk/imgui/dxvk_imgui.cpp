@@ -5866,6 +5866,10 @@ namespace dxvk {
         showAllocatorChunks();
         ImGui::TreePop();
       }
+      RemixGui::Checkbox("Clear the Scene When a Level Unloads", &SceneManager::clearSceneOnLevelUnloadObject());
+      ImGui::BeginDisabled(!SceneManager::clearSceneOnLevelUnload());
+      RemixGui::DragInt("Released Textures of a Level Unload (MiB)", &SceneManager::levelUnloadMinReleasedMiBObject(), 16.f, 1, 65536);
+      ImGui::EndDisabled();
       RemixGui::Checkbox("Enable VRAM Budget", &VramBudget::enableObject());
       ImGui::BeginDisabled(!VramBudget::enable());
       RemixGui::Checkbox("Keep What Is Only Out of View", &OutOfViewMemory::keepOutOfViewObject());

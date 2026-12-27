@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### The old level can leave video memory before the new one loads
+The scene kept the textures and geometry of the last level until the first ray traced frames of the next one, so both were in memory while it loaded. With the new option the scene is cleared once, in the loading screen, after the game has released the old level's textures.
+- Options: added `rtx.clearSceneOnLevelUnload` (default off) and `rtx.levelUnloadMinReleasedMiB` (default 256).
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
