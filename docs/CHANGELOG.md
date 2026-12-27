@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### A game that closes is no longer kept running by Reflex
+While a tool collects PC latency stats, Reflex looks for its ping messages on the game's thread. Windows also hands out the message to quit there, and it was thrown away, so the game's process could stay open after its window had closed. The message is posted again now.
+- Options: none.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
