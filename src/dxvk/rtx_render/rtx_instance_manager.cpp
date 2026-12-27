@@ -1287,7 +1287,8 @@ namespace dxvk {
             tmpMaterialData.getOpaqueMaterialData().setEnableEmission(true);
             tmpMaterialData.getOpaqueMaterialData().setEmissiveIntensity(RtxOptions::worldSpaceUiEmissiveIntensity());
             tmpMaterialData.getOpaqueMaterialData().setEmissiveColorTexture(tmpMaterialData.getOpaqueMaterialData().getAlbedoOpacityTexture());
-          } else if (currentInstance.surface.alphaState.emissiveBlend && RtxOptions::enableEmissiveBlendEmissiveOverride() && useLegacyAlphaState) {
+          } else if (currentInstance.surface.alphaState.emissiveBlend && RtxOptions::enableEmissiveBlendEmissiveOverride() && useLegacyAlphaState &&
+                     !materialData->getOpaqueMaterialData().isEmissionAuthored(kAuthoredEnableEmission)) {
             // Here we need to do deep copy and patch the material
             tmpMaterialData = *materialData;
             tmpMaterialData.markInstancePatched();
@@ -1301,13 +1302,16 @@ namespace dxvk {
               overrideIntensity *= tmpMaterialData.getOpaqueMaterialData().getEmissiveIntensity();
             }
             tmpMaterialData.getOpaqueMaterialData().setEnableEmission(true);
-            tmpMaterialData.getOpaqueMaterialData().setEmissiveIntensity(overrideIntensity);
+            // What a replacement authors stays. One that authors whether to emit at all does not get here.
+            if (!tmpMaterialData.getOpaqueMaterialData().isEmissionAuthored(kAuthoredEmissiveIntensity)) {
+              tmpMaterialData.getOpaqueMaterialData().setEmissiveIntensity(overrideIntensity);
+            }
             // A draw whose shader tints its texture brings the tinted one (D3D9Rtx::applyAddedColour).
             // A replacement of its material does not hold that one.
             const LegacyMaterialData& legacyMaterial = drawCall.getMaterialData();
             const bool tinted = legacyMaterial.hasShaderEmission && legacyMaterial.emissiveTexture.isValid() &&
               tmpMaterialData.getOpaqueMaterialData().getEmissiveColorTexture().getUniqueKey() == legacyMaterial.emissiveTexture.getUniqueKey();
-            if (!tinted) {
+            if (!tinted && !tmpMaterialData.getOpaqueMaterialData().isEmissionAuthored(kAuthoredEmissiveTexture | kAuthoredEmissiveColor)) {
               tmpMaterialData.getOpaqueMaterialData().setEmissiveColorTexture(tmpMaterialData.getOpaqueMaterialData().getAlbedoOpacityTexture());
             }
           }

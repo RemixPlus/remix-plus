@@ -338,6 +338,14 @@ constexpr size_t kMaxMaterialParams = 128;
       k_##name,
 
 
+// The emission inputs a USD material authors itself. A replacement takes the others from the game's material.
+enum AuthoredEmission : uint8_t {
+  kAuthoredEnableEmission = 1 << 0,
+  kAuthoredEmissiveIntensity = 1 << 1,
+  kAuthoredEmissiveTexture = 1 << 2,
+  kAuthoredEmissiveColor = 1 << 3,
+};
+
 #define REMIX_MATERIAL(name, X_CONSTANTS, X_TEXTURES, X_PARAMS, LAYERS)                              \
 struct name##Data {                                                                                  \
   /* Instantiates a material with all parameters set to default values */                            \
@@ -365,6 +373,11 @@ struct name##Data {                                                             
     X_TEXTURES(WRITE_TEXTURE_DESERIALIZER)                                                           \
     target.m_layers = LAYERS::deserialize(getTexture, shader);                                       \
     target.sanitizeData();                                                                           \
+    target.m_authoredEmission = static_cast<uint8_t>(                                                \
+      (shader.HasAttribute(pxr::TfToken("inputs:enable_emission")) ? kAuthoredEnableEmission : 0) |  \
+      (shader.HasAttribute(pxr::TfToken("inputs:emissive_intensity")) ? kAuthoredEmissiveIntensity : 0) |\
+      (shader.HasAttribute(pxr::TfToken("inputs:emissive_mask_texture")) ? kAuthoredEmissiveTexture : 0) |\
+      (shader.HasAttribute(pxr::TfToken("inputs:emissive_color_constant")) ? kAuthoredEmissiveColor : 0));\
     /* Note: Called after data is sanitized to have the hashed value reflect the adjusted values. */ \
     target.updateCachedHash();                                                                       \
     return target;                                                                                   \
@@ -418,6 +431,11 @@ struct name##Data {                                                             
     m_ignoreAlphaChannelOverride = ignoreAlphaChannel;                                               \
   }                                                                                                  \
                                                                                                      \
+  /* Whether the USD of this material authors any of the given AuthoredEmission inputs. */           \
+  bool isEmissionAuthored(const uint8_t inputs) const {                                              \
+    return (m_authoredEmission & inputs) != 0;                                                       \
+  }                                                                                                  \
+                                                                                                     \
   const bool getIgnoreAlphaChannel() const {                                                         \
     return m_ignoreAlphaChannelOverride;                                                             \
   }                                                                                                  \
@@ -453,6 +471,10 @@ private:                                                                        
     if (m_layers.isSet()) {                                                                          \
       h = m_layers.hash(h);                                                                          \
     }                                                                                                \
+    /* "Off" and "not authored" have the same values but not the same effect on a draw that glows. */\
+    if (m_authoredEmission != 0) {                                                                   \
+      h = XXH64(&m_authoredEmission, sizeof(m_authoredEmission), h);                                 \
+    }                                                                                                \
     m_cachedHash = h;                                                                                \
   }                                                                                                  \
                                                                                                      \
@@ -467,6 +489,7 @@ private:                                                                        
   XXH64_hash_t m_cachedHash { 0 };                                                                   \
   Rc<DxvkSampler> m_samplerOverride = nullptr;                                                       \
   bool m_ignoreAlphaChannelOverride = false;                                                         \
+  uint8_t m_authoredEmission = 0;                                                                    \
   bool m_editing = false;                                                                            \
 };
 
