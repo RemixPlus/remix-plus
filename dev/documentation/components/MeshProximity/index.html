@@ -4916,7 +4916,7 @@
 
 
 <h1 id="mesh-proximity">Mesh Proximity<a class="headerlink" href="#mesh-proximity" title="Permanent link">&para;</a></h1>
-<p>Measures how far a point is from a mesh's bounding box. This can be used to determine if the camera is close to a mesh, or inside of a room.<br/><br/>Calculates the signed distance from a world position to a mesh's bounding box. Positive values indicate the point is outside the bounding box, negative values indicate it's inside.<br/><br/>Note that the output is in object space, so if the mesh is scaled, the distance may not correspond to world units.</p>
+<p>Measures how far a point is from a mesh's bounding box. This can be used to determine if the camera is close to a mesh, or inside of a room.<br/><br/>Calculates the signed distance from a world position to a mesh's bounding box. Positive values indicate the point is outside the bounding box, negative values indicate it's inside.<br/><br/>Note that the output is in object space, so if the mesh is scaled, the distance may not correspond to world units.<br/><br/>To use an invisible box as a trigger volume, put the box mesh in the same replacement as the graph and set its `remix_category:hidden` attribute to true. The mesh will not render, but it can still be selected as the `Target`. A mesh in a different replacement cannot be targeted.</p>
 <h2 id="component-information">Component Information<a class="headerlink" href="#component-information" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Name:</strong> <code>MeshProximity</code></li>
@@ -4980,7 +4980,7 @@
 </tbody>
 </table>
 <h3 id="target">Target<a class="headerlink" href="#target" title="Permanent link">&para;</a></h3>
-<p>The mesh prim to get bounding box from. Must be a UsdGeomMesh prim (the actual geometry).</p>
+<p>The mesh prim to get bounding box from. Must be a UsdGeomMesh prim (the actual geometry). The prim must be part of the same replacement as the graph. An ignored mesh is not a valid target. A hidden mesh is not rendered, but it is still a valid target. Hide a mesh with the `remix_category:hidden` attribute or the `Hide Texture Instance` texture category.</p>
 <h3 id="world-position">World Position<a class="headerlink" href="#world-position" title="Permanent link">&para;</a></h3>
 <p>The world space position to test against the mesh bounding box. This is often the `Position` output from the `Camera` component, if checking how close the camera is to the mesh.</p>
 <h3 id="inactive-distance">Inactive Distance<a class="headerlink" href="#inactive-distance" title="Permanent link">&para;</a></h3>

@@ -4954,7 +4954,7 @@
 <h3 id="ray-direction">Ray Direction<a class="headerlink" href="#ray-direction" title="Permanent link">&para;</a></h3>
 <p>The direction of the ray in world space. Should be normalized.</p>
 <h3 id="target">Target<a class="headerlink" href="#target" title="Permanent link">&para;</a></h3>
-<p>The mesh prim to test intersection against. Must be a mesh prim.</p>
+<p>The mesh prim to test intersection against. Must be a mesh prim. The prim must be part of the same replacement as the graph. An ignored mesh is not a valid target. A hidden mesh is not rendered, but it is still a valid target. Hide a mesh with the `remix_category:hidden` attribute or the `Hide Texture Instance` texture category.</p>
 <h3 id="intersection-type">Intersection Type<a class="headerlink" href="#intersection-type" title="Permanent link">&para;</a></h3>
 <p>The type of intersection test to perform.</p>
 <p>Underlying Type: <code>Enum</code></p>

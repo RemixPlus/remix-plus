@@ -4579,6 +4579,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#open-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open ports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pass-1-2026-10-03-b474e56b0324aba8f8-15-commits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4967,6 +4978,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#open-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open ports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pass-1-2026-10-03-b474e56b0324aba8f8-15-commits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5128,9 +5150,77 @@
 <p>How to review:
 1. <code>git fetch upstream</code>, then <code>git log &lt;last-reviewed&gt;..upstream/main</code>.
 2. Give every commit one row with a verdict and a one-line reason: <strong>take</strong> (port it), <strong>skip</strong>, or <strong>maybe</strong> (decide later, say what would decide it).
-3. Port each take on its own branch, one feature at a time, after the license check. Fill in the port commit when it lands.
+3. Port each take on its own branch, one feature at a time, after the license check. Add it to "Open ports" below, and fill in the port commit when it lands. A <strong>take</strong> without a state is only right while its pass is running: afterwards a row says <strong>taken</strong> with the commit or the pull request, <strong>in work</strong> with the branch, or <strong>open</strong>. For a commit with several fixes, name each part that is left out.
 4. Add a section per review: the date, the commit range, and the table. End the file with the next last-reviewed commit.</p>
 <p>Pass 1 used <strong>idea</strong> for what is now <strong>maybe</strong>, and its takes were cherry-picked with <code>-x</code>.</p>
+<h2 id="open-ports">Open ports<a class="headerlink" href="#open-ports" title="Permanent link">&para;</a></h2>
+<p>What is taken or worth taking and not on dev yet. A pull request that lands moves its line out of here and fills in its row below.</p>
+<table>
+<thead>
+<tr>
+<th>Upstream</th>
+<th>What</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4046a839b60</code>, <code>113461bae0d</code>, <code>ab919f7e5c2</code>, <code>78c26b74505</code>, <code>8533ecde818</code>, <code>5d6e1408687</code></td>
+<td>Motion far from the world's zero point</td>
+<td><code>fix/20261227-motion-far-from-zero</code></td>
+</tr>
+<tr>
+<td><code>f664a3e9fc8</code>, second half</td>
+<td>Old picture buffers are freed before the new ones are made</td>
+<td><code>fix/20261227-free-before-resize</code></td>
+</tr>
+<tr>
+<td><code>b5376509ad9</code>, <code>d4181f42f38</code> in parts</td>
+<td>Clean exit</td>
+<td><code>fix/20261227-clean-exit</code></td>
+</tr>
+<tr>
+<td><code>0fd0dec77ef</code></td>
+<td>Shader variants that were not built ahead</td>
+<td><code>perf/20261227-prebuilt-shader-variants</code></td>
+</tr>
+<tr>
+<td><code>c0302866b6b</code>, the rest</td>
+<td>Frame generation where nothing was drawn</td>
+<td><code>fix/20261227-frame-generation-empty-pixels</code></td>
+</tr>
+<tr>
+<td><code>ca4d79cac</code>, <code>6d1b3eab3</code>, <code>82927c101</code> in parts</td>
+<td>Decals on glass and mirrors</td>
+<td><code>fix/20261227-decals-on-glass</code></td>
+</tr>
+<tr>
+<td><code>2b67b9fed38</code></td>
+<td>Texture streaming by size on screen</td>
+<td><code>perf/20261227-texture-streaming</code></td>
+</tr>
+<tr>
+<td><code>cd297ca79e7</code></td>
+<td>Foliage shimmer with the radiance caches</td>
+<td>open, later</td>
+</tr>
+<tr>
+<td><code>30ba63b461f</code>, then <code>7027894bea3</code> with the rest of <code>1971a97e4df</code></td>
+<td>Replacement meshes in the ray tracing structures</td>
+<td>open, later. Measure our own options first</td>
+</tr>
+<tr>
+<td><code>cc6360063b9</code>, leftover</td>
+<td>Culled copies of instanced meshes point at no mesh</td>
+<td>open, later</td>
+</tr>
+<tr>
+<td><code>702890be460</code></td>
+<td>Nsight and debug shader fixes</td>
+<td>open, later</td>
+</tr>
+</tbody>
+</table>
 <h2 id="pass-1-2026-10-03-b474e56b0324aba8f8-15-commits">Pass 1: 2026-10-03, <code>b474e56b0..324aba8f8</code> (15 commits)<a class="headerlink" href="#pass-1-2026-10-03-b474e56b0324aba8f8-15-commits" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5266,7 +5356,7 @@
 <li>Last reviewed: <code>324aba8f8</code> (2026-10-02). <code>324aba8f8..029602f83</code> is 51 commits, not yet reviewed, apart from the three SHaRC commits above.</li>
 </ul>
 <h2 id="pass-2-2026-10-29-324aba8f80ba9973fd-51-commits">Pass 2: 2026-10-29, <code>324aba8f8..0ba9973fd</code> (51 commits)<a class="headerlink" href="#pass-2-2026-10-29-324aba8f80ba9973fd-51-commits" title="Permanent link">&para;</a></h2>
-<p>Ports land on four branches: fix/20261029-upstream-small-fixes, fix/20261029-upstream-rtxdi-best-light, fix/20261029-upstream-sparse-fixes and fix/20261029-upstream-crash-fixes. feat/20261029-upstream-sparse-autorate changes the sparse rendering rates and waits for a decision.</p>
+<p>The ports named here came to dev in one commit, <code>e67adb15819</code>. They were made on four branches: fix/20261029-upstream-small-fixes, fix/20261029-upstream-rtxdi-best-light, fix/20261029-upstream-sparse-fixes and fix/20261029-upstream-crash-fixes. feat/20261029-upstream-sparse-autorate changes the sparse rendering rates and waits for a decision.</p>
 <table>
 <thead>
 <tr>
@@ -5289,15 +5379,15 @@
 <td><code>c4165bc3b</code></td>
 <td>10-05</td>
 <td>Several improvements, optimizations and fixes</td>
-<td>partly taken</td>
-<td>The alpha blend 1/rate brightness fix is on fix/20261029-upstream-sparse-fixes. Maybe: the single-launch PSR resolve and the split Integrate NEE variants, which collide with our G-buffer split.</td>
+<td>taken in parts → <code>e67adb15819</code>, <code>fix/20261227-upstream-small-fixes</code></td>
+<td>The alpha blend 1/rate brightness fix, and later the query path data of the neural radiance cache, which kept its size after a resolution change. Maybe: the single-launch PSR resolve and the split Integrate NEE variants, which collide with our G-buffer split.</td>
 </tr>
 <tr>
 <td><code>ca4d79cac</code></td>
 <td>10-06</td>
 <td>Sparse rendering: compact G-buffer</td>
 <td>skip</td>
-<td>We compact with our own active pixel list.</td>
+<td>We compact with our own active pixel list. Its decals on glass and mirrors: see <code>6d1b3eab3</code>.</td>
 </tr>
 <tr>
 <td><code>d34850313</code></td>
@@ -5317,7 +5407,7 @@
 <td><code>4b31eac40</code></td>
 <td>10-07</td>
 <td>Credits: Pal Mezei</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-small-fixes.</td>
 </tr>
 <tr>
@@ -5352,7 +5442,7 @@
 <td><code>e675d2ef5</code></td>
 <td>10-12</td>
 <td>Drag speed after Alt+Tab</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-small-fixes.</td>
 </tr>
 <tr>
@@ -5366,7 +5456,7 @@
 <td><code>0618cab63</code></td>
 <td>10-12</td>
 <td>RTXDI spatial reuse per-pixel offsets</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-rtxdi-best-light.</td>
 </tr>
 <tr>
@@ -5380,7 +5470,7 @@
 <td><code>e14940d58</code></td>
 <td>10-13</td>
 <td>Sparse rendering auto parametrization</td>
-<td>take, split</td>
+<td>taken in parts → <code>e67adb15819</code></td>
 <td>Fixes on fix/20261029-upstream-sparse-fixes; the rate scaling and the sparse-aware alpha search on feat/20261029-upstream-sparse-autorate (user decision). Its edit of RtxdiApplicationBridge.slangh (NVIDIA notice) is redone as a wrapper in rtxdi_application_bridge_ext.slangh. The sky probe option is not taken.</td>
 </tr>
 <tr>
@@ -5395,7 +5485,7 @@
 <td>10-13</td>
 <td>Shader optimization pass</td>
 <td>partly taken</td>
-<td>The alpha blend part with the composite work (<code>8818ea230</code>). Maybe: the rest (NRC resolve, integrate indirect, skinning).</td>
+<td>The alpha blend part with the composite work (<code>8818ea230</code>). Maybe: the rest (NRC resolve, integrate indirect, skinning). The early return of subsurface rays that miss: taken → <code>fix/20261227-upstream-small-fixes</code>.</td>
 </tr>
 <tr>
 <td><code>8459d80f6</code></td>
@@ -5457,7 +5547,7 @@
 <td><code>b205e8799</code></td>
 <td>10-15</td>
 <td>Particle spawn normal normalization</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-small-fixes.</td>
 </tr>
 <tr>
@@ -5471,7 +5561,7 @@
 <td><code>3af4a39b7</code></td>
 <td>10-16</td>
 <td>Sparse volumetrics on primary hits off by default</td>
-<td>take, decision</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>Default flip on feat/20261029-upstream-sparse-autorate.</td>
 </tr>
 <tr>
@@ -5520,7 +5610,7 @@
 <td><code>c8a654180</code></td>
 <td>10-21</td>
 <td>Secret replacements after merges</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-small-fixes.</td>
 </tr>
 <tr>
@@ -5548,7 +5638,7 @@
 <td><code>da9aeaa35</code></td>
 <td>10-20</td>
 <td>SetConfigVariable option mutex</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-small-fixes, with its credits line.</td>
 </tr>
 <tr>
@@ -5583,7 +5673,7 @@
 <td><code>c57f4644c</code></td>
 <td>10-27</td>
 <td>RTXDI best light fixes, RTXDI pin 639c99f</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-rtxdi-best-light. The SDK stays unmodified; the jitter option is not added.</td>
 </tr>
 <tr>
@@ -5618,22 +5708,22 @@
 <td><code>ca69e0453</code></td>
 <td>10-28</td>
 <td>Eyes under the free camera</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-small-fixes.</td>
 </tr>
 <tr>
 <td><code>0384d427d</code></td>
 <td>10-28</td>
 <td>Painkiller crash fixes</td>
-<td>take</td>
+<td>taken → <code>e67adb15819</code></td>
 <td>fix/20261029-upstream-crash-fixes, without the bone staging change, which our D3D9 path already covers.</td>
 </tr>
 <tr>
 <td><code>6d1b3eab3</code></td>
 <td>10-28</td>
 <td>First-hit decals before cached inline PSR</td>
-<td>skip</td>
-<td>Builds on upstream's first-hit decal resolve before inline PSR (<code>geometryResolverResolveDecalBeforePSR</code>), which our G-buffer does not have.</td>
+<td>in work</td>
+<td>Builds on upstream's first-hit decal resolve before inline PSR, which our G-buffer does not have. Whether decals on glass and mirrors are lost here is looked at on <code>fix/20261227-decals-on-glass</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -5703,8 +5793,8 @@
 <td><code>82927c101</code></td>
 <td>11-03</td>
 <td>Decals with PSR and ray-traced render targets</td>
-<td>skip</td>
-<td>Builds on upstream's first-hit decal resolve, which our G-buffer does not have.</td>
+<td>in work</td>
+<td>Builds on upstream's first-hit decal resolve before inline PSR, which our G-buffer does not have. Whether decals on glass and mirrors are lost here is looked at on <code>fix/20261227-decals-on-glass</code>.</td>
 </tr>
 <tr>
 <td><code>5331681a2</code></td>
@@ -5836,8 +5926,8 @@
 <td><code>62f5d63a5</code></td>
 <td>11-09</td>
 <td>Bridge launch argument checks</td>
-<td>have equivalent</td>
-<td>Our server already checks them.</td>
+<td>taken → <code>fix/20261227-upstream-small-fixes</code></td>
+<td>Our server only had a debug assert and then read the argument, and an incomplete id was accepted.</td>
 </tr>
 <tr>
 <td><code>4af259dfa</code></td>
@@ -6061,8 +6151,8 @@
 <td><code>c0302866b6b</code></td>
 <td>12-09</td>
 <td>Frame generation artifacts (DLFG)</td>
-<td>take</td>
-<td>DLFG ships here. Touches the G-buffer bindings and motion output, about 1 day.</td>
+<td>in parts: taken → <code>fix/20261227-upstream-small-fixes</code>, rest in work → <code>fix/20261227-frame-generation-empty-pixels</code></td>
+<td>DLFG ships here. Taken first: the loop over generated frames stops at a failed acquire. The rest touches the G-buffer bindings and the motion output.</td>
 </tr>
 <tr>
 <td><code>59b29bd4763</code></td>
@@ -6096,49 +6186,49 @@
 <td><code>5d6e1408687</code></td>
 <td>12-08</td>
 <td>GPU camera test on main, goldens</td>
-<td>take</td>
+<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
 <td>With <code>4046a839b60</code> (its test).</td>
 </tr>
 <tr>
 <td><code>8533ecde818</code></td>
 <td>12-04</td>
 <td>GPU test for primary hit reprojection and linear view Z</td>
-<td>take</td>
+<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
 <td>With <code>4046a839b60</code> (its test).</td>
 </tr>
 <tr>
 <td><code>effdcd19ef8</code></td>
 <td>12-08</td>
 <td>Auto preset uses the GPU Vulkan renders on</td>
-<td>take</td>
-<td>Hybrid laptops get the iGPU's preset. Upstream moved the logic to <code>rtx_gpu_profile.*</code>, which we lack; port the selection only. Half a day.</td>
+<td>taken → <code>fix/20261227-upstream-small-fixes</code></td>
+<td>Hybrid laptops and PCs with two cards got the preset of the first card. Upstream moved the logic to <code>rtx_gpu_profile.*</code>, which we lack; only the selection is ported.</td>
 </tr>
 <tr>
 <td><code>78c26b74505</code></td>
 <td>12-03</td>
 <td>NRD linear view Z in translated world space, reset after skipped frames</td>
-<td>take</td>
+<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
 <td>Large open worlds far from the origin. With <code>4046a839b60</code>.</td>
 </tr>
 <tr>
 <td><code>ab919f7e5c2</code></td>
 <td>11-30</td>
 <td>NRD view matrices relative to the camera</td>
-<td>take</td>
+<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
 <td>fp32 camera delta error far from the origin. Small. With <code>4046a839b60</code>.</td>
 </tr>
 <tr>
 <td><code>113461bae0d</code></td>
 <td>12-07</td>
 <td>Two-sum comment</td>
-<td>take</td>
+<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
 <td>With <code>4046a839b60</code>.</td>
 </tr>
 <tr>
 <td><code>4046a839b60</code></td>
 <td>12-02</td>
 <td>Motion vectors in translated world space</td>
-<td>take</td>
+<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
 <td>False motion near the eye far from the world origin. Check against our <code>rtx.worldOrigin</code> rebase. Group of 6 commits, 1-2 days.</td>
 </tr>
 <tr>
@@ -6180,15 +6270,15 @@
 <td><code>3cecc1c672c</code></td>
 <td>12-07</td>
 <td>Docs for targeting invisible meshes</td>
-<td>take</td>
+<td>taken → <code>fix/20261227-upstream-small-fixes</code></td>
 <td>Docs and .ogn text for four components we have. Trivial.</td>
 </tr>
 <tr>
 <td><code>702890be460</code></td>
 <td>12-07</td>
 <td>Nsight Graphics capture fixes, debug shader compilation</td>
-<td>take</td>
-<td>Dev tooling. Meson and <code>compile_shaders.py</code> conflicts likely. Half a day.</td>
+<td>open</td>
+<td>Dev tooling. Meson and <code>compile_shaders.py</code> conflicts likely. Half a day. Two parts help players a little: a check before Reflex is switched on, and freeing a second copy of the shader code.</td>
 </tr>
 <tr>
 <td><code>07bdf667b7d</code></td>
@@ -6285,7 +6375,7 @@
 <td><code>0fd0dec77ef</code></td>
 <td>12-03</td>
 <td>G-buffer compile hitches missed by prewarming</td>
-<td>take</td>
+<td>in work → <code>perf/20261227-prebuilt-shader-variants</code></td>
 <td>Hitches. Our shader variants differ, so about 1 day.</td>
 </tr>
 <tr>
@@ -6587,7 +6677,7 @@
 - Hitches and crashes: <code>0fd0dec77ef</code>, <code>5367af62e4c</code>, <code>7ee7768344d</code>. 1.5 days.
 - Tools and docs: <code>effdcd19ef8</code>, <code>702890be460</code>, <code>3cecc1c672c</code>. 1 day.</p>
 <h2 id="pass-5-2026-12-22-ac8b95871a437ee8c7-34-commits">Pass 5: 2026-12-22, <code>ac8b95871..a437ee8c7</code> (34 commits)<a class="headerlink" href="#pass-5-2026-12-22-ac8b95871a437ee8c7-34-commits" title="Permanent link">&para;</a></h2>
-<p>The branches named here are pull requests of their own. "In parts" means that the rest does not apply here or waits for the reason given.</p>
+<p>The branches named here are pull requests of their own. PR #140, #147, #153 to #157, #160 and #162 are on dev: they came in with PR #211. "In parts" means that the rest does not apply here or waits for the reason given.</p>
 <table>
 <thead>
 <tr>
@@ -6701,7 +6791,7 @@
 <td><code>30ba63b461f</code></td>
 <td>12-10</td>
 <td>Replacement mesh BLAS instancing, one BLAS per set of geometry flags</td>
-<td>take in parts</td>
+<td>open, in parts</td>
 <td>New to us: own BLAS for every replacement mesh, per-flag BLASes, static at once. We share the BLASes of repeated meshes from 1000 triangles up. Measure our own options first. Reading it exposed wrong solid and cutout flags in our shared BLASes, fixed in PR #157.</td>
 </tr>
 <tr>
@@ -6715,15 +6805,15 @@
 <td><code>1971a97e4df</code></td>
 <td>12-11</td>
 <td>Deferred initialization of replacement data</td>
-<td>take in parts</td>
-<td>The shorter load covers only baked USDG meshes, which we cannot read. Take the shared video memory copy and the safe RTX IO release. The rest waits for USDG (<code>62c1a5452</code>).</td>
+<td>in parts: taken → <code>fix/20261227-upstream-small-fixes</code>, rest open</td>
+<td>The shorter load covers only baked USDG meshes, which we cannot read. Taken: RTX IO waits for its reads before the release. Its list of held images is not needed, the texture manager's waiting list holds them. Open: the shared video memory copy. The rest waits for USDG (<code>62c1a5452</code>).</td>
 </tr>
 <tr>
 <td><code>f664a3e9fc8</code></td>
 <td>12-11</td>
 <td>Video memory stability on resolution and DLSS changes</td>
-<td>first half taken → PR #154</td>
-<td>We switch the upscaler instead of lowering the DLSS quality mode. The second half, freeing the old render targets before a resize, follows PR #140.</td>
+<td>first half taken → PR #154, second half in work → <code>fix/20261227-free-before-resize</code></td>
+<td>We switch the upscaler instead of lowering the DLSS quality mode. The second half frees the old render targets before a resize.</td>
 </tr>
 <tr>
 <td><code>9db40d7d136</code></td>
@@ -6736,15 +6826,15 @@
 <td><code>7027894bea3</code></td>
 <td>12-15</td>
 <td>First BLAS builds of replacements spread over frames</td>
-<td>take in parts</td>
+<td>open, in parts</td>
 <td>The planner and the admission step, without the GeometryInitializer it is built on. After <code>30ba63b461f</code>. Off by default under our rules.</td>
 </tr>
 <tr>
 <td><code>d4181f42f38</code></td>
 <td>12-15</td>
 <td>Stable device unit tests</td>
-<td>take in parts</td>
-<td>Take <code>RtxTextureManager::onDestroy</code>, which breaks a reference cycle we have. Our unit tests create no device, so the test guard has no user yet.</td>
+<td>in parts: in work → <code>fix/20261227-clean-exit</code></td>
+<td>Only <code>RtxTextureManager::onDestroy</code>, which breaks a reference cycle we have. Our unit tests create no device, so the test guard has no user yet.</td>
 </tr>
 <tr>
 <td><code>0a20353fc41</code></td>
@@ -6771,7 +6861,7 @@
 <td><code>b5376509ad9</code></td>
 <td>12-16</td>
 <td>Clean exit</td>
-<td>take</td>
+<td>in work → <code>fix/20261227-clean-exit</code></td>
 <td>We leak the whole device at every shutdown.</td>
 </tr>
 <tr>
@@ -6806,8 +6896,8 @@
 <td><code>c9ec19027e9</code></td>
 <td>12-10</td>
 <td>Remix API 0.7.1: config layer functions</td>
-<td>take in parts</td>
-<td>We have a richer version (<code>CreateConfigLayer</code>, <code>SetConfigLayerBlends</code>, <code>DestroyConfigLayer</code>), and its side fixes. Missing: the bridge does not forward them.</td>
+<td>taken in parts → PR #211</td>
+<td>We have a richer version (<code>CreateConfigLayer</code>, <code>SetConfigLayerBlends</code>, <code>DestroyConfigLayer</code>), and its side fixes. The bridge forwards them now (<code>bridge/src/util/util_commands.h</code>).</td>
 </tr>
 <tr>
 <td><code>0b6956b5d3e</code></td>
@@ -6821,7 +6911,7 @@
 <td>12-15</td>
 <td>Update memory texture regions in batches</td>
 <td>skip</td>
-<td>Our <code>UpdateTexture</code> (<code>public/include/remix/remix_c.h:1684</code>, <code>rtx_remix_api.cpp:5298</code>) also handles partial mips and re-bakes opacity micromaps. Only the bridge gap remains, see <code>c9ec19027e9</code>.</td>
+<td>Our <code>UpdateTexture</code> (<code>public/include/remix/remix_c.h:1684</code>, <code>rtx_remix_api.cpp:5298</code>) also handles partial mips and re-bakes opacity micromaps. The bridge forwards it as well.</td>
 </tr>
 <tr>
 <td><code>728699bcba5</code></td>
@@ -6897,7 +6987,7 @@
 <td><code>2b67b9fed38</code></td>
 <td>12-03</td>
 <td>Texture streaming heuristics by pixel count</td>
-<td>take</td>
+<td>in work → <code>perf/20261227-texture-streaming</code></td>
 <td>Better than our drop to the smallest mips. A project of its own.</td>
 </tr>
 <tr>
@@ -6932,8 +7022,8 @@
 <td><code>cc6360063b9</code></td>
 <td>12-04</td>
 <td>Point instancer transforms stay on the GPU</td>
-<td>take in parts</td>
-<td>We have the uploads solved. Left over: culled instances still point at a real BLAS.</td>
+<td>open, in parts</td>
+<td>We have the uploads solved. Left over: culled instances still point at a real BLAS. <code>point_instancer_culling.comp.slang</code>.</td>
 </tr>
 <tr>
 <td><code>3f75d648b</code></td>
@@ -6946,8 +7036,8 @@
 <td><code>59e78479d</code></td>
 <td>10-30</td>
 <td>Skinned frozen poses and crowd motion vectors</td>
-<td>skip for good</td>
-<td>Fixes the old D3D9 path, which we removed (<code>docs/CHANGELOG.md:2717-2725</code>).</td>
+<td>maybe</td>
+<td>The fix is for the old D3D9 path, which we removed. The new path has no setting for games whose bones are already in world space, so the feature is still missing. Port when such a game comes up.</td>
 </tr>
 <tr>
 <td><code>d3327ae0c</code></td>
@@ -7107,8 +7197,8 @@
 <td><code>483d1d65a78</code></td>
 <td>12-01</td>
 <td>Single-bone skinning baked into static instances</td>
-<td>still maybe</td>
-<td>CPU and GPU time for skinned replacements. 16 files that collide with our instance tracking. Measure on a mod that uses them.</td>
+<td>in parts: taken → <code>fix/20261227-upstream-small-fixes</code>, rest maybe</td>
+<td>CPU and GPU time for skinned replacements. 16 files that collide with our instance tracking. Measure on a mod that uses them. Taken: a package read checks what it got, and reads of one package take turns.</td>
 </tr>
 <tr>
 <td><code>cd297ca79e7</code></td>
@@ -7324,7 +7414,7 @@
 <td><code>74674a8a49d</code></td>
 <td>12-22</td>
 <td>Position of the first-use guide</td>
-<td>take</td>
+<td>taken → <code>f836dddbcfd</code></td>
 <td>Small. <code>rtx.gui.firstUseGuideAnchor</code>, so that the guide does not cover a start-up logo.</td>
 </tr>
 </tbody>
