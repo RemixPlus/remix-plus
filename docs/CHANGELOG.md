@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### A scaled-down view model can stop flickering
+With a small `rtx.viewModel.scale` the held weapon spans millimeters in front of the camera. Far from the world's origin its surfaces were rounded through each other and flickered. The new option builds view models relative to the camera.
+- Options: added `rtx.viewModel.cameraRelative`, off by default.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
