@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### A replaced material keeps the glow of the game's material
+A replacement that only changes textures turned a lamp or a screen dark, because it says nothing about emission. The game's emission now stays until the replacement sets the emission itself. In turn, the glow that Remix gives to additive draws no longer overrides emission values that a replacement sets.
+- Options: none.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.

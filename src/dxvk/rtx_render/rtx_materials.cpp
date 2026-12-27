@@ -327,7 +327,7 @@ template<> OpaqueMaterialData LegacyMaterialData::as() const {
       opaqueMat.setSpecularMetalStrength(specularMetalStrength);
     }
   }
-  if ((emissiveTexture.isValid() || hasShaderEmission) && emissiveIntensity > 0.f) {
+  if (emitsLight()) {
     opaqueMat.setEmissiveColorTexture(emissiveTexture);
     opaqueMat.setEnableEmission(true);
     opaqueMat.setEmissiveIntensity(emissiveIntensity);

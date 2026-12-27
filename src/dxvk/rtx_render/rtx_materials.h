@@ -3302,6 +3302,12 @@ struct LegacyMaterialData {
 
   Vector3 shaderEmissionColor = Vector3(1.f);
   bool hasShaderEmission = false;
+
+  // Whether the game's draw gives off light of its own.
+  bool emitsLight() const {
+    return (emissiveTexture.isValid() || hasShaderEmission) && emissiveIntensity > 0.f;
+  }
+
   // The surface is a particle that also takes the sky's light, as a material with the sky-lit particle flag does.
   bool skyLitParticle = false;
   // The surface is a mirror: smooth, metallic and almost white, whatever the legacy material defaults are.
@@ -3634,6 +3640,19 @@ public:
       if constexpr (std::is_same_v<T, OpaqueMaterialData>) {
         OpaqueMaterialData tmp;
         tmp.getAlbedoOpacityTexture() = input.getColorTexture();
+        // A replacement that says nothing about emission keeps the glow of the game's material. One that turns emission
+        // on or off decides alone. merge() leaves every input the replacement authors as it is.
+        if (input.emitsLight() && !mat.isEmissionAuthored(kAuthoredEnableEmission)) {
+          tmp.getEnableEmission() = true;
+          tmp.getEmissiveIntensity() = input.emissiveIntensity;
+          if (input.hasShaderEmission) {
+            tmp.getEmissiveColorConstant() = input.shaderEmissionColor;
+          }
+          // The texture would hide a color that the replacement authors.
+          if (!mat.isEmissionAuthored(kAuthoredEmissiveColor)) {
+            tmp.getEmissiveColorTexture() = input.emissiveTexture;
+          }
+        }
         if (auto s = input.getSampler().ptr()) {
           tmp.getFilterMode() = lss::Mdl::Filter::vkToMdl(s->info().magFilter);
           tmp.getWrapModeU() = lss::Mdl::WrapMode::vkToMdl(s->info().addressModeU);
