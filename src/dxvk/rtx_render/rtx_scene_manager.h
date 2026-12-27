@@ -470,6 +470,15 @@ public:
   // Clears the scene after flushing the context and waiting for the GPU, if a clear was requested.
   // The context may be null only before anything has been rendered, and then the clear does not wait.
   void clearIfRequested(const Rc<DxvkContext>& ctx);
+  RTX_OPTION("rtx", bool, clearSceneOnLevelUnload, false,
+             "Clears the scene once when the game unloads a level, so that the old level's textures and geometry leave"
+             " video memory before the new level loads instead of after its first ray traced frames. A level unload is"
+             " a run of frames without ray tracing in which the game has released at least"
+             " rtx.levelUnloadMinReleasedMiB of textures that the scene still holds.");
+  RTX_OPTION("rtx", int32_t, levelUnloadMinReleasedMiB, 256,
+             "The amount of released game textures, in MiB, that rtx.clearSceneOnLevelUnload takes for a level unload.");
+  // CS thread, at the end of every frame (rtx.clearSceneOnLevelUnload).
+  void clearOnLevelUnload(const Rc<DxvkContext>& ctx, bool raytracedThisFrame);
   // Unbinds the resources released by a clear() that had no context, such as the one during initialization.
   void releaseClearedBindings(DxvkContext& ctx) { m_accelManager.releaseClearedBindings(ctx); }
   // Clears only the ReplacementInstances whose buckets changed; unchanged RIs keep their
@@ -996,6 +1005,9 @@ private:
   std::atomic_bool m_forceFreeTextureMemory = false;
   std::atomic_bool m_forceFreeUnusedDxvkAllocatorChunks = false;
   std::atomic_bool m_clearRequested = false;
+  // clearOnLevelUnload: frames since the last ray traced one, and whether the scene was cleared in that time.
+  uint32_t m_framesWithoutRaytracing = 0;
+  bool m_clearedForLevelUnload = false;
 
   uint32_t m_thinOpaqueCount = 0;
   uint32_t m_sssCount = 0;

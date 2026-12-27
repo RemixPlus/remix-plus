@@ -1134,6 +1134,7 @@ namespace dxvk {
     RtxOptionManager::applyPendingValues(m_device.ptr(), /* forceOnChange */ false);
     // Clears before the next frame, so that it does not render the old scene with the new options.
     getSceneManager().clearIfRequested(this);
+    getSceneManager().clearOnLevelUnload(this, raytracedThisFrame);
     // The initializer's clear has no context, so release the bindings to its resources here.
     getSceneManager().releaseClearedBindings(*this);
 
