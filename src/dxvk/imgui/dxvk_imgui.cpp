@@ -1515,6 +1515,10 @@ namespace dxvk {
     const bool menuHolds = RtxOptions::blockInputToGameInUI() &&
                            (RtxOptions::showUI() != UIType::None || freeCamera.isWindowOpen());
     const bool holds = m_prewarmScreenActive || menuHolds || freeCamera.holdsGameInput();
+    if (m_overlayWin.ptr() != nullptr) {
+      m_overlayWin->setMouseWanted(m_prewarmScreenActive || RtxOptions::showUI() != UIType::None || freeCamera.isWindowOpen() ||
+                                   freeCamera.holdsGameInput());
+    }
     if (m_holdsGameInput.exchange(holds, std::memory_order_relaxed) != holds) {
       // The bridge client holds back the game's keyboard and mouse input while the UI is active.
       BridgeMessageChannel::get().send("UWM_REMIX_UIACTIVE_MSG", holds ? 1 : 0, 0);
