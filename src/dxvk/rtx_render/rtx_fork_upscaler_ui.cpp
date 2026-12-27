@@ -198,6 +198,8 @@ namespace dxvk {
         RemixGui::SetTooltipToLastRow(
           "Interpolates the HUD with the scene instead of drawing the current HUD over the generated frame. "
           "Turn this on when generated frames look like repeats of the real frame.");
+        RemixGui::Checkbox("Present Without Tearing", &DxvkFSRFrameGen::tearFreeObject());
+        RemixGui::Checkbox("Pause at the Display's Refresh Rate", &DxvkFSRFrameGen::skipAtRefreshRateObject());
         if (developer) {
           RemixGui::Checkbox("Frame Generation Debug Overlay", &DxvkFSRFrameGen::debugOverlayObject());
           RemixGui::SetTooltipToLastRow(

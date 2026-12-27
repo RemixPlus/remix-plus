@@ -712,6 +712,11 @@ namespace dxvk {
 
     m_vsync     = vsync;
 
+    // A change of rtx.fsrfg.tearFree, or of frame generation, selects another present mode.
+    const bool tearFreeFrameGen = m_context->isFSRFGEnabled() && DxvkFSRFrameGen::tearFree();
+    m_dirty    |= tearFreeFrameGen != m_tearFreeFrameGen;
+    m_tearFreeFrameGen = tearFreeFrameGen;
+
     m_lastDialog = m_dialog;
 
     try {
@@ -1230,6 +1235,9 @@ namespace dxvk {
     const uint32_t cpCount = !isIdentity && !m_presentParams.Windowed ? NumControlPoints : 0;
     m_blitter->setGammaRamp(cpCount, cpCount != 0 ? cp.data() : nullptr);
     m_device->getCommon()->metaSRGBDither().setGameGammaRamp(cpCount, cpCount != 0 ? cp.data() : nullptr);
+    if (m_presentsScene) {
+      m_device->getCommon()->metaFSRFrameGen().setPresentGammaRamp(cpCount != 0);
+    }
   }
 
 
@@ -1343,6 +1351,12 @@ namespace dxvk {
     const perf::SpentScope spent { perf::Spent::Calls };
 
     ScopedCpuProfileZone();
+    // The last commands of the frame, so the game has drawn everything into the back buffer.
+    if (m_presentsScene) {
+      m_parent->EmitCs([cDevice = m_device, cBackBuffer = m_backBuffers[0]->GetImageView(false)](DxvkContext* ctx) {
+        cDevice->getCommon()->metaFSRFrameGen().refineHudLessColor(ctx, cBackBuffer);
+      });
+    }
     m_parent->Flush();
 
     // NV-DXVK start: Reflex integration
@@ -2100,9 +2114,13 @@ namespace dxvk {
         pDstModes[n++] = VK_PRESENT_MODE_FIFO_RELAXED_KHR;
       pDstModes[n++] = VK_PRESENT_MODE_FIFO_KHR;
     } else {
-      if (m_parent->GetOptions()->tearFree != Tristate::True)
+      const bool tearFreeFrameGen = m_context->isFSRFGEnabled() && DxvkFSRFrameGen::tearFree();
+      if (m_parent->GetOptions()->tearFree != Tristate::True && !tearFreeFrameGen)
         pDstModes[n++] = VK_PRESENT_MODE_IMMEDIATE_KHR;
       pDstModes[n++] = VK_PRESENT_MODE_MAILBOX_KHR;
+      // Without mailbox support, tearing is better than holding generated frames to the refresh rate.
+      if (tearFreeFrameGen)
+        pDstModes[n++] = VK_PRESENT_MODE_IMMEDIATE_KHR;
     }
 
     return n;
