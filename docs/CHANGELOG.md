@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### Games that unload `d3d9.dll` no longer crash
+Some games free the library when they release the device, or after a first look at what the graphics card can do. Threads of the runtime still run then, and their code was gone. The library now stays loaded until the process ends.
+- Options: none.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
