@@ -255,7 +255,7 @@ public:
   // and light matching. Remove external lights by calling light->markForGarbageCollection().
   RtLight* createExternallyTrackedLight(const RtLight& light);
   void updateExternallyTrackedLight(RtLight* light, const RtLight& newLight);
-  void addExternalLight(remixapi_LightHandle handle, const RtLight& rtlight);
+  void addExternalLight(remixapi_LightHandle handle, const RtLight& definition);
   void addExternalDomeLight(remixapi_LightHandle handle, const DomeLight& domeLight);
   void removeExternalLight(remixapi_LightHandle handle);
   void addExternalLightInstance(remixapi_LightHandle enabledLight);
@@ -313,6 +313,8 @@ private:
   void forgetExternalLight(remixapi_LightHandle handle);
   std::unordered_map<remixapi_LightHandle, ExternalLightReplacement> m_externalLightReplacements{};
   std::unordered_map<remixapi_LightHandle, AssetResolver::AssetKey> m_externalLightKeys{};
+  // The definitions of the lights with a radianceModulation. m_externalLights holds those lights with it applied.
+  std::unordered_map<remixapi_LightHandle, RtLight> m_steadyExternalLights{};
   // API lights whose definition or key changed since the last resolve.
   std::unordered_set<remixapi_LightHandle> m_changedExternalLights{};
   std::unordered_set<remixapi_LightHandle> m_loggedExternalLightReplacements{};

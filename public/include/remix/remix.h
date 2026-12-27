@@ -1266,6 +1266,19 @@ namespace remix {
     }
   };
 
+  // Chain on the LightInfo of a light that flickers or fades, see remixapi_LightInfoModulationEXT.
+  struct LightInfoModulationEXT : remixapi_LightInfoModulationEXT {
+    LightInfoModulationEXT() {
+      sType = REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT;
+      pNext = nullptr;
+      bodySize = 24;
+      revision = 1;
+      scale = { 1.0f, 1.0f, 1.0f };
+      reserved = 0;
+      STATIC_ASSERT_SIZEOF(remixapi_LightInfoModulationEXT, 40);
+    }
+  };
+
   struct LightInfoDomeEXT : remixapi_LightInfoDomeEXT {
     LightInfoDomeEXT() {
       sType = REMIXAPI_STRUCT_TYPE_LIGHT_INFO_DOME_EXT;

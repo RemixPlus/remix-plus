@@ -42,5 +42,13 @@ namespace dxvk {
     // Sets the falloff of a sphere light from the struct. Other light types store it and do not use it.
     // Returns false when a value is negative or not finite.
     bool applyFalloff(RtLight& light, const remixapi_LightInfoFalloffEXT& src);
+
+    // Returns the chain's remixapi_LightInfoModulationEXT.
+    // Returns nullptr when there is none or its body is too small for revision 1.
+    const remixapi_LightInfoModulationEXT* findModulation(const void* pNext);
+
+    // Sets the light's modulation from the struct.
+    // Returns false when a factor is negative or not finite.
+    bool applyModulation(RtLight& light, const remixapi_LightInfoModulationEXT& src);
   }
 }

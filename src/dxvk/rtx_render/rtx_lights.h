@@ -255,6 +255,10 @@ struct RtSphereLight {
     return m_radiance;
   }
 
+  void scaleRadiance(const Vector3& scale) {
+    m_radiance = m_radiance * scale;
+  }
+
   float getRadius() const {
     return m_radius;
   }
@@ -335,6 +339,10 @@ struct RtRectLight {
 
   Vector3 getRadiance() const {
     return m_radiance;
+  }
+
+  void scaleRadiance(const Vector3& scale) {
+    m_radiance = m_radiance * scale;
   }
 
   const RtLightShaping& getShaping() const {
@@ -421,6 +429,10 @@ struct RtDiskLight {
     return m_radiance;
   }
 
+  void scaleRadiance(const Vector3& scale) {
+    m_radiance = m_radiance * scale;
+  }
+
   const RtLightShaping& getShaping() const {
     return m_shaping;
   }
@@ -497,6 +509,10 @@ struct RtCylinderLight {
     return m_radiance;
   }
 
+  void scaleRadiance(const Vector3& scale) {
+    m_radiance = m_radiance * scale;
+  }
+
   float getVolumetricRadianceScale() const {
     return m_volumetricRadianceScale;
   }
@@ -549,6 +565,10 @@ struct RtDistantLight {
 
   Vector3 getRadiance() const {
     return m_radiance;
+  }
+
+  void scaleRadiance(const Vector3& scale) {
+    m_radiance = m_radiance * scale;
   }
 
   float getVolumetricRadianceScale() const {
@@ -645,6 +665,9 @@ struct RtLight {
   XXH64_hash_t getTransformedHash() const;
 
   Vector3 getRadiance() const;
+
+  // Changes the brightness and color without changing the light's hash.
+  void scaleRadiance(const Vector3& scale);
 
   RtLightType getType() const {
     return m_type;
@@ -839,6 +862,10 @@ struct RtLight {
   float indirectRadianceScale = 1.0f;
 
   static constexpr float kMaxIndirectRadianceScale = 65504.0f;
+
+  // What a flickering API light does right now (remixapi_LightInfoModulationEXT). LightManager applies it to the radiance
+  // of the light or of the lights that replace it, so the radiance here is that of the steady light.
+  Vector3 radianceModulation = Vector3(1.0f);
 
 private:
   // Type-specific Light Information

@@ -66,7 +66,7 @@
 // The runtime writes only the part of remixapi_Interface that the caller's
 // version knows. See docs/RemixApi-Migration.md, "Version and compatibility".
 #define REMIXAPI_VERSION_MAJOR 1
-#define REMIXAPI_VERSION_MINOR 22
+#define REMIXAPI_VERSION_MINOR 23
 #define REMIXAPI_VERSION_PATCH 0
 
 // The oldest version of the Remix Plus 1.x line. A caller that passes it loads on every 1.x runtime
@@ -210,6 +210,8 @@ extern "C" {
     // Added in 1.22. Flat structs.
     REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT              = 0x4E561010,
     REMIXAPI_STRUCT_TYPE_LIGHT_INFO_FALLOFF_EXT               = 0x4E561011,
+    // Added in 1.23. A flat struct.
+    REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT            = 0x4E561012,
     // NOTE: if adding a new struct, register it in 'rtx_remix_specialization.inl'
     //       and only extend this enum by appending, never adjust the order of these 
     //       as that will break backwards compatibility.
@@ -1386,6 +1388,23 @@ extern "C" {
     // of reach is not sampled either. 0 = no end. Finite, 0 or more.
     float               reach;
   } remixapi_LightInfoFalloffEXT;
+
+  // Chain on the remixapi_LightInfo of any analytical light (sphere, rect, disk, cylinder, distant or USD) that flickers
+  // or fades. The LightInfo then describes the steady light, which a replacement edits, and scale is what the light does
+  // right now: it multiplies the radiance of the light, or of the lights that replace it. So an edited light keeps its
+  // flicker. A light without the struct uses 1. Dome lights ignore it.
+  // Read by a runtime whose QueryStructSupport(REMIXAPI_FUNCTION_CREATE_LIGHT, ...) reports revision 1 or later;
+  // other runtimes ignore it. CreateLight, CreateLightBatched and UpdateLightDefinition read it; the 32-bit bridge does
+  // not carry it yet. A flat struct (docs/api-vnext-design.md, section 3.5). Added in 1.23.
+  typedef struct remixapi_LightInfoModulationEXT {
+    remixapi_StructType sType;         // REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT
+    void*               pNext;
+    uint32_t            bodySize;      // 24 for revision 1
+    uint32_t            revision;      // 1
+    // The factor on the red, green and blue radiance. Finite, 0 or more.
+    remixapi_Float3D    scale;
+    uint32_t            reserved;      // 0
+  } remixapi_LightInfoModulationEXT;
 
   typedef struct remixapi_LightInfoRectEXT {
     remixapi_StructType            sType;

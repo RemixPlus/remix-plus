@@ -1719,6 +1719,11 @@ namespace {
             return {};
           }
         }
+        if (const remixapi_LightInfoModulationEXT* modulation = remix_light::findModulation(info.pNext)) {
+          if (!remix_light::applyModulation(*light, *modulation)) {
+            return {};
+          }
+        }
       }
       return light;
     }
