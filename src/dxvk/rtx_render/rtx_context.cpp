@@ -2134,6 +2134,7 @@ namespace dxvk {
     }
     constants.secondaryRayFlags = secondaryRayFlags;
     constants.secondaryAlphaOpaqueDistance = secondaryAlphaOpaqueDistance;
+    constants.secondaryAlphaCoverage = std::clamp(PtPerformance::indirectAlphaCoverage(), 0.0f, 1.0f);
     constants.secondaryRayMaxDistance = secondaryRayMaxDistance > 0.0f
       ? secondaryRayMaxDistance * RtxOptions::getMeterToWorldUnitScale()
       : std::numeric_limits<float>::max();

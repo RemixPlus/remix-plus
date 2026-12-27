@@ -808,6 +808,10 @@ struct RaytraceArgs {
   vec3 skyShadeColor;
   float skyShadeAmount;
 
+  // rtx.ptPerformance.indirectAlphaCoverage. Below 1, the surfaces SECONDARY_RAY_FLAG_ALPHA_AS_OPAQUE makes solid block a
+  // secondary shadow ray with this probability, and stay alpha-tested for the indirect rays.
+  float secondaryAlphaCoverage;
+
   // NOTE: Add structs to the top section of RaytraceArgs, not the bottom.
   // NOTE: bool does not work in debug builds, use uint instead.
 };

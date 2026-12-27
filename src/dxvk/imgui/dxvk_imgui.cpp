@@ -5195,10 +5195,12 @@ namespace dxvk {
         RemixGui::Checkbox("Indirect Rays Treat Alpha-Tested as Opaque", &PtPerformance::indirectAlphaAsOpaqueObject());
         {
           const bool nvidiaGpu = m_device->adapter()->deviceProperties().vendorID == static_cast<uint32_t>(DxvkGpuVendor::Nvidia);
-          ImGui::BeginDisabled(PtPerformance::indirectAlphaAsOpaque() || nvidiaGpu);
+          ImGui::BeginDisabled(PtPerformance::indirectAlphaAsOpaque() || (nvidiaGpu && !PtPerformance::indirectAlphaOpaqueOnNvidia()));
           RemixGui::DragFloat("Indirect Alpha-Tested Opaque Beyond (m)", &PtPerformance::indirectAlphaOpaqueDistanceObject(), 0.1f, 0.0f, 100000.0f, "%.1f");
           ImGui::EndDisabled();
         }
+        RemixGui::Checkbox("Alpha-Tested Opaque Distance on NVIDIA GPUs", &PtPerformance::indirectAlphaOpaqueOnNvidiaObject());
+        RemixGui::DragFloat("Indirect Alpha-Tested Coverage", &PtPerformance::indirectAlphaCoverageObject(), 0.01f, 0.0f, 1.0f, "%.2f");
         RemixGui::Checkbox("Indirect Simple Shading", &PtPerformance::indirectSimpleShadingObject());
         ImGui::BeginDisabled(!PtPerformance::indirectSimpleShading());
         RemixGui::DragFloat("Indirect Mip Bias", &PtPerformance::secondaryMipBiasObject(), 0.1f, 0.0f, 6.0f, "%.1f");
