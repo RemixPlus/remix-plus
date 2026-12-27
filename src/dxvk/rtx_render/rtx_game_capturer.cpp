@@ -58,6 +58,8 @@
 #include <algorithm>
 #include <cstring>
 #include <filesystem>
+#include <optional>
+#include <unordered_set>
 
 #define BASE_DIR (util::RtxFileSys::path(util::RtxFileSys::Captures).string())
 
@@ -357,12 +359,12 @@ namespace dxvk {
   }
 
   void GameCapturer::captureLights() {
-    auto captureLight = [&](const RtLight& rtLight) {
+    auto captureLight = [&](const RtLight& rtLight, std::optional<XXH64_hash_t> key = std::nullopt) {
       assert(rtLight.getInitialHash() != 0);
       switch (rtLight.getType()) {
       default:
       case RtLightType::Sphere:
-        captureSphereLight(rtLight.getSphereLight());
+        captureSphereLight(rtLight.getSphereLight(), key.value_or(rtLight.getSphereLight().getHash()));
         break;
       case RtLightType::Rect:
         // Todo: Handle Rect lights
@@ -380,7 +382,7 @@ namespace dxvk {
         assert(false);
         break;
       case RtLightType::Distant:
-        captureDistantLight(rtLight.getDistantLight());
+        captureDistantLight(rtLight.getDistantLight(), key.value_or(rtLight.getDistantLight().getHash()));
         break;
       }
     };
@@ -391,10 +393,17 @@ namespace dxvk {
     for (auto&& pair : m_sceneManager.getLightManager().getExternallyTrackedLightTable()) {
       captureLight(pair.second);
     }
+    // Lights made with the Remix API are named by the key their replacements are looked up by. Lights that share a key
+    // share one replacement, so the first one stands for all of them.
+    std::unordered_set<XXH64_hash_t> capturedKeys;
+    m_sceneManager.getLightManager().visitExternalLights([&](XXH64_hash_t key, const RtLight& rtLight) {
+      if (capturedKeys.insert(key).second) {
+        captureLight(rtLight, key);
+      }
+    });
   }
 
-  void GameCapturer::captureSphereLight(const dxvk::RtSphereLight& rtLight) {
-    const auto hash = rtLight.getHash();
+  void GameCapturer::captureSphereLight(const dxvk::RtSphereLight& rtLight, const XXH64_hash_t hash) {
     pxr::GfRotation  rotation;
     rotation.SetIdentity();
     if (m_pCap->sphereLights.count(hash) == 0) {
@@ -427,8 +436,7 @@ namespace dxvk {
     sphereLight.finalTime = m_pCap->currentFrameNum;
   }
 
-  void GameCapturer::captureDistantLight(const RtDistantLight& rtLight) {
-    const auto hash = rtLight.getHash();
+  void GameCapturer::captureDistantLight(const RtDistantLight& rtLight, const XXH64_hash_t hash) {
     if (m_pCap->distantLights.count(hash) == 0) {
       const std::string name = dxvk::hashToString(hash);
       lss::DistantLight& distantLight = m_pCap->distantLights[hash];
@@ -1024,7 +1032,7 @@ namespace dxvk {
       // However, swap twice is the same as original order. So, we do XOR here make sure we only swap the winding order when 1 or 3 (odd number) of these 3 situations happen.
       const bool isChangingHandedness = (capCam.proj.bInv ^ (pMesh->lssData.isLhs ^ capCam.isLHS()));
       if (isChangingHandedness){
-        for (uint32_t i = 0; i < indices.size(); i+=3) {
+        for (size_t i = 0; i + 2 < indices.size(); i += 3) {
           std::swap(indices[i], indices[i + 2]);
         }
       }
@@ -1052,6 +1060,8 @@ namespace dxvk {
       const VkFormat texFmt = geomData.texcoordBuffer.vertexFormat();
       if (texFmt != VK_FORMAT_R32G32_SFLOAT && texFmt != VK_FORMAT_R32G32B32_SFLOAT && texFmt != VK_FORMAT_R32G32B32A32_SFLOAT) {
         Logger::err(str::format("[GameCapturer] Skipping texcoord capture for unsupported format: ", texFmt));
+        // The export waits for every buffer of the mesh.
+        pMesh->meshSync.numOutstandingDec();
         return;
       }
       // Prep helper vars
@@ -1333,6 +1343,8 @@ namespace dxvk {
     exportPrep.meta.bReduceMeshBuffers = true;
     exportPrep.meta.isZUp = RtxOptions::zUp();
     if (s_captureRemixConfigs) {
+      // This is the export thread; the game keeps changing options meanwhile.
+      std::lock_guard<RtxOptionMutex> lock(RtxOptionImpl::getUpdateMutex());
       for (auto& pair : RtxOptionImpl::getGlobalOptionMap()) {
         // This setting changes nothing but captures, so only a capture it changes names it.
         if (pair.second->getFullName() == meshesInOwnSpaceObject().getFullName() && !meshesInOwnSpace()) {
