@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### 64-bit games keep their mouse
+A process has one registration for raw mouse input. In games that load the runtime in their own process, the Remix menu's window took it at start, and games that read the mouse through raw input or DirectInput got none. The menu now takes the mouse only while it is open, and then gives it back. Nothing changes for games that use the bridge.
+- Options: none.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
