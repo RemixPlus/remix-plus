@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### Finding room in video memory sorts less
+Each allocation sorted all memory chunks by their free space, though one of the first nearly always has room. The order now comes from a heap, which gives the same chunks in the same order.
+- Options: none.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
