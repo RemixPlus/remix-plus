@@ -31,6 +31,11 @@ Entry format:
 
 ## 2026-12-27
 
+### Captures hold the lights a host made and the glow of game materials
+A capture left out every light made with the Remix API, so those could not be edited in the toolkit. It also left out that a game material gives off light, so a mod could not turn that off. Captures of some games also no longer hang on a texture coordinate format, or crash on a bone index outside the skeleton or an index count that is not a multiple of 3.
+- Options: none.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.

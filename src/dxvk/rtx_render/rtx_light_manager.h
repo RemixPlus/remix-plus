@@ -201,6 +201,13 @@ public:
 
   const std::unordered_map<XXH64_hash_t, RtLight>& getLightTable() const { return m_lights; }
   const std::unordered_map<uint64_t, RtLight>& getExternallyTrackedLightTable() const { return m_externallyTrackedLights; }
+  // Calls visit(key, light) for every light made with the Remix API, with the key its replacements are looked up by.
+  template<typename Visitor>
+  void visitExternalLights(Visitor&& visit) const {
+    for (const auto& [handle, light] : m_externalLights) {
+      visit(XXH64_hash_t(externalLightKey(handle)), light);
+    }
+  }
   const Rc<DxvkBuffer> getLightBuffer() const { return m_lightBuffer; }
   const Rc<DxvkBuffer> getPreviousLightBuffer() const { return m_previousLightBuffer.ptr() ? m_previousLightBuffer : m_lightBuffer; }
   const Rc<DxvkBuffer> getLightMappingBuffer() const { return m_lightMappingBuffer; }
