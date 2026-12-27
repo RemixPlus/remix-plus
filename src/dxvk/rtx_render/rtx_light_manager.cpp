@@ -1039,7 +1039,15 @@ namespace dxvk {
     fork_hooks::updateLightStaticSleep(light, newLight, m_device, externalId);
   }
 
-  void LightManager::addExternalLight(remixapi_LightHandle handle, const RtLight& rtlight) {
+  void LightManager::addExternalLight(remixapi_LightHandle handle, const RtLight& definition) {
+    RtLight rtlight = definition;
+    if (definition.radianceModulation != Vector3(1.0f)) {
+      rtlight.scaleRadiance(definition.radianceModulation);
+      m_steadyExternalLights.insert_or_assign(handle, definition);
+    } else {
+      m_steadyExternalLights.erase(handle);
+    }
+
     // A light that is added again before its removal is applied stays, and keeps its temporal data.
     m_pendingExternalLightErases.erase(handle);
     m_externalDomeLights.erase(handle);
@@ -1094,6 +1102,7 @@ namespace dxvk {
   void LightManager::forgetExternalLight(remixapi_LightHandle handle) {
     m_externalLightReplacements.erase(handle);
     m_externalLightKeys.erase(handle);
+    m_steadyExternalLights.erase(handle);
     m_changedExternalLights.erase(handle);
   }
 
@@ -1156,6 +1165,9 @@ namespace dxvk {
     ExternalLightReplacement& entry = m_externalLightReplacements[handle];
     entry.bucket = bucket;
     const Matrix4 transform = LightUtils::getLightTransform(source);
+    // What a replacement leaves out comes from the steady light. The modulation then applies to all of its values alike.
+    const auto steady = m_steadyExternalLights.find(handle);
+    const RtLight& definition = steady != m_steadyExternalLights.end() ? steady->second : source;
     size_t slot = 0;
     for (const AssetReplacement& replacement : bucket->replacements) {
       if (replacement.type != AssetReplacement::eLight || !replacement.lightData.has_value()) {
@@ -1163,11 +1175,12 @@ namespace dxvk {
       }
       LightData replacementLight = replacement.lightData.value();
       // Merged before the transform, since a replacement can take its type, position and shape from the API light.
-      replacementLight.merge(source);
+      replacementLight.merge(definition);
       RtLight light = replacementLight.toRtLight();
       if (replacementLight.relativeTransform()) {
         light.applyTransform(transform);
       }
+      light.scaleRadiance(definition.radianceModulation);
       light.isDynamic = source.isDynamic;
       light.ignoreViewModel = source.ignoreViewModel;
       light.indirectRadianceScale = source.indirectRadianceScale;

@@ -2181,6 +2181,33 @@ far from it. On a light with a gobo it does nothing.
 - `QueryStructSupport` reports revision 1 on both light functions. The 32-bit
   bridge does not carry it yet.
 
+### Modulation of a light (1.23)
+
+```c
+typedef struct remixapi_LightInfoModulationEXT {  // flat, REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT
+  remixapi_StructType sType;
+  void*               pNext;
+  uint32_t            bodySize;         // 24 for revision 1
+  uint32_t            revision;         // 1
+  remixapi_Float3D    scale;
+  uint32_t            reserved;         // 0
+} remixapi_LightInfoModulationEXT;
+```
+
+Chain this struct on the `remixapi_LightInfo` of a light that flickers or fades
+(`CreateLight`, `UpdateLightDefinition`). The LightInfo describes the steady
+light, and `scale` multiplies its radiance per colour for now.
+
+- A light replacement (`light_<key>` in a mod) edits the steady light, and
+  `scale` multiplies the result. So an edited lamp keeps its flicker. Without the
+  struct, a replacement that sets the radiance stops the flicker.
+- A light without the struct uses 1. `UpdateLightDefinition` without the struct
+  sets the light back to 1. Dome lights ignore the struct.
+- `CreateLight` returns `INVALID_ARGUMENTS` for a factor that is negative or not
+  finite. A struct with a `revision` below 1 or a `bodySize` below 24 is ignored.
+- `QueryStructSupport` reports revision 1 on both light functions. The 32-bit
+  bridge does not carry it yet.
+
 ### `DrawLightInstance`
 
 ```c
@@ -3032,6 +3059,8 @@ layouts, revisions and slots mean the same thing on both lines:
   (`remixapi_LightInfoFalloffEXT`, `0x4E561011`), and the category bit `REMIXAPI_INSTANCE_CATEGORY_BIT_VIEWER_LIT`
   (`1u << 31`), which uses up the category bits. The dielectric specular gets revision 3, and
   `remixapi_MaterialInfoTranslucentAnimatedNormalEXT` comes to this line. It appends no interface slot.
+- 1.23 is the modulation of a light (`remixapi_LightInfoModulationEXT`, `0x4E561012`). It appends no
+  interface slot.
 - The hex tiling bit and the D3D9 texture import flags that dev added as 1.13
   are flags, not slots; the Fallout 4 line's 1.13 was OpenPBR revision 4.
   Hosts detect each feature with `QueryStructSupport`, not by the version

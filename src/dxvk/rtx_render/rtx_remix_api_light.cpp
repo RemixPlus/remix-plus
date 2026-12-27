@@ -37,6 +37,9 @@ namespace dxvk {
     static_assert(sizeof(remixapi_LightInfoFalloffEXT) - offsetof(remixapi_LightInfoFalloffEXT, bodySize) == 16,
                   "The body of a flat struct is the same on x86 and x64");
 
+    static_assert(sizeof(remixapi_LightInfoModulationEXT) - offsetof(remixapi_LightInfoModulationEXT, bodySize) == 24,
+                  "The body of a flat struct is the same on x86 and x64");
+
     // Returns the flat struct T with this sType in the chain, or nullptr when there is none that revision 1 can read.
     template<class T> const T* findFlat(const void* pNext, const remixapi_StructType sType) {
       struct Header { remixapi_StructType sType; void* pNext; };
@@ -68,6 +71,20 @@ namespace dxvk {
         return false;
       }
       light.setFalloff(src.nearLightLimit, src.reach);
+      return true;
+    }
+
+    const remixapi_LightInfoModulationEXT* findModulation(const void* pNext) {
+      return findFlat<remixapi_LightInfoModulationEXT>(pNext, REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT);
+    }
+
+    bool applyModulation(RtLight& light, const remixapi_LightInfoModulationEXT& src) {
+      for (const float factor : { src.scale.x, src.scale.y, src.scale.z }) {
+        if (!std::isfinite(factor) || factor < 0.0f) {
+          return false;
+        }
+      }
+      light.radianceModulation = Vector3(src.scale.x, src.scale.y, src.scale.z);
       return true;
     }
 

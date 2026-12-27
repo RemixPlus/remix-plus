@@ -25,7 +25,7 @@ the API, see [`docs/RemixApi.md`](docs/RemixApi.md).
 | `REMIXAPI_VERSION_GET_MINOR(version)` | `(((uint64_t)(version) >> 16) & (uint64_t)0xFFFFFFFF)` |
 | `REMIXAPI_VERSION_GET_PATCH(version)` | `(((uint64_t)(version)      ) & (uint64_t)0xFFFF)` |
 | `REMIXAPI_VERSION_MAJOR` | `1` |
-| `REMIXAPI_VERSION_MINOR` | `22` |
+| `REMIXAPI_VERSION_MINOR` | `23` |
 | `REMIXAPI_VERSION_PATCH` | `0` |
 | `REMIXAPI_VERSION_BASELINE` | `REMIXAPI_VERSION_MAKE(1, 0, 0)` |
 | `REMIX_WINAPI_LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR` | `LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR` |
@@ -301,6 +301,7 @@ the API, see [`docs/RemixApi.md`](docs/RemixApi.md).
 | `REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_TERRAIN_LAYERS_EXT` | `0x4E560106` |  |
 | `REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT` | `0x4E561010` | Added in 1.22. Flat structs. |
 | `REMIXAPI_STRUCT_TYPE_LIGHT_INFO_FALLOFF_EXT` | `0x4E561011` |  |
+| `REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT` | `0x4E561012` | Added in 1.23. A flat struct. |
 
 ### `remixapi_ErrorCode`
 
@@ -1342,6 +1343,25 @@ not carry it yet. A flat struct (docs/api-vnext-design.md, section 3.5). Added i
 | `uint32_t` | `revision` | 1 |
 | `float` | `nearLightLimit` | Lets a strong lamp shine brighter on a surface right next to it than rtx.hostCalibration.nearLightLimit allows: that option is one value for all lights, right for a candle and far too low for a large fire. The most this light gives a surface, as radiance x pi x radius^2 / distance^2 in the light's own units. The larger of the two values counts. Without the option (0, the physical falloff) it does nothing. Finite, 0 or more. |
 | `float` | `reach` | The distance in world units at which the light is gone, for games whose lamps end at a radius of their own. The light is multiplied by (1 - (distance / reach)^4)^2: unchanged near the lamp, half as bright at 0.74 x reach. A light out of reach is not sampled either. 0 = no end. Finite, 0 or more. |
+
+### `remixapi_LightInfoModulationEXT`
+
+Chain on the remixapi_LightInfo of any analytical light (sphere, rect, disk, cylinder, distant or USD) that flickers
+or fades. The LightInfo then describes the steady light, which a replacement edits, and scale is what the light does
+right now: it multiplies the radiance of the light, or of the lights that replace it. So an edited light keeps its
+flicker. A light without the struct uses 1. Dome lights ignore it.
+Read by a runtime whose QueryStructSupport(REMIXAPI_FUNCTION_CREATE_LIGHT, ...) reports revision 1 or later;
+other runtimes ignore it. CreateLight, CreateLightBatched and UpdateLightDefinition read it; the 32-bit bridge does
+not carry it yet. A flat struct (docs/api-vnext-design.md, section 3.5). Added in 1.23.
+
+| Type | Field | Notes |
+| :-- | :-- | :-- |
+| `remixapi_StructType` | `sType` | REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT |
+| `void*` | `pNext` |  |
+| `uint32_t` | `bodySize` | 24 for revision 1 |
+| `uint32_t` | `revision` | 1 |
+| `remixapi_Float3D` | `scale` | The factor on the red, green and blue radiance. Finite, 0 or more. |
+| `uint32_t` | `reserved` | 0 |
 
 ### `remixapi_LightInfoRectEXT`
 

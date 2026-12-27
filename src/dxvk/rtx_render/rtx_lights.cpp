@@ -1266,6 +1266,7 @@ void RtLight::copyFrom(const RtLight& light) {
   ignoreViewModel = light.ignoreViewModel;
   atmosphereCloudShadowed = light.atmosphereCloudShadowed;
   indirectRadianceScale = light.indirectRadianceScale;
+  radianceModulation = light.radianceModulation;
   isSkyProviderLight = light.isSkyProviderLight;
   m_type = light.m_type;
   
@@ -1332,7 +1333,7 @@ void RtLight::copyFrom(const RtLight& light) {
 namespace {
   template<int RtLightSize> struct CheckRtLightSize {
     // The second line of the build error should contain the new size of RtLight in the template argument, i.e. `dxvk::CheckRtLightSize<newSize>`
-    static_assert(RtLightSize == 328, "RtLight size has changed.  Fix the copyFrom function above this message, then update the expected size.");
+    static_assert(RtLightSize == 344, "RtLight size has changed.  Fix the copyFrom function above this message, then update the expected size.");
   };
   CheckRtLightSize<sizeof(RtLight)> _rtLightSizeTest;
 }
@@ -1704,6 +1705,16 @@ XXH64_hash_t RtLight::getTransformedHash() const {
     return m_cylinderLight.getHash();
   case RtLightType::Distant:
     return m_distantLight.getHash();
+  }
+}
+
+void RtLight::scaleRadiance(const Vector3& scale) {
+  switch (m_type) {
+  case RtLightType::Sphere: m_sphereLight.scaleRadiance(scale); break;
+  case RtLightType::Rect: m_rectLight.scaleRadiance(scale); break;
+  case RtLightType::Disk: m_diskLight.scaleRadiance(scale); break;
+  case RtLightType::Cylinder: m_cylinderLight.scaleRadiance(scale); break;
+  case RtLightType::Distant: m_distantLight.scaleRadiance(scale); break;
   }
 }
 

@@ -390,6 +390,15 @@ namespace {
           "only the light functions read a falloff");
     check(bridgeStructRevision(REMIXAPI_FUNCTION_CREATE_LIGHT, REMIXAPI_STRUCT_TYPE_LIGHT_INFO_FALLOFF_EXT) == 0,
           "the bridge does not forward the falloff");
+    // The modulation of lights (1.23).
+    check(REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT == 0x4E561012 &&
+          isFlatStruct(REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT) &&
+          runtimeStructRevision(REMIXAPI_FUNCTION_CREATE_LIGHT, REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT) == 1 &&
+          runtimeStructRevision(REMIXAPI_FUNCTION_UPDATE_LIGHT_DEFINITION, REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT) == 1 &&
+          runtimeStructRevision(REMIXAPI_FUNCTION_CREATE_MATERIAL, REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT) == 0,
+          "only the light functions read a modulation");
+    check(bridgeStructRevision(REMIXAPI_FUNCTION_CREATE_LIGHT, REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT) == 0,
+          "the bridge does not forward the modulation");
     // Material covers (1.22).
     check(isFlatStruct(REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT), "the cover is a flat struct");
     check(runtimeStructRevision(REMIXAPI_FUNCTION_CREATE_MATERIAL, REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_COVER_EXT) == 1 &&

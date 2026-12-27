@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- 2026-12-27: version 1.23.0, the modulation of a light. The flat struct
+  `remixapi_LightInfoModulationEXT` (`REMIXAPI_STRUCT_TYPE_LIGHT_INFO_MODULATION_EXT` = 0x4E561012),
+  chained on any analytical light: a `scale` on its radiance that also applies to the lights
+  that replace it, so an edited light keeps its flicker. `QueryStructSupport` reports revision 1
+  on both light functions. The 32-bit bridge does not carry it yet. `remix.h` has
+  `remix::LightInfoModulationEXT`. See `docs/RemixApi.md`, "Modulation of a light".
 - 2026-12-25: the named export `remixapi_GetLoadingModCount` returns how many Remix mods are
   being loaded, or loaded again after a file change. Any thread may call it. No interface or
   version change, and the 32-bit bridge does not forward it.

@@ -31,6 +31,14 @@ Entry format:
 
 ## 2026-12-27
 
+### A flickering API light keeps its flicker when a mod edits it
+A host that dims a light each frame sent the dimmed light, and a replacement then took its place at a steady brightness. The host can now send the steady light and the current factor apart, and the factor also applies to the lights that replace it.
+- Options: none.
+- API: `remixapi_LightInfoModulationEXT` (`0x4E561012`), version 1.23.0, no new interface slot. A light without the struct is unchanged.
+- Docs: `docs/RemixApi.md`, "Modulation of a light".
+- Tests: `test_remix_api_discovery` and `test_remix_api_version`.
+- Commits: the commit that adds this entry.
+
 ### Skin light rays that hit nothing no longer look up a surface
 A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
