@@ -4795,6 +4795,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#resolution-changes-free-the-old-frame-images-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution changes free the old frame images first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#skin-light-rays-that-hit-nothing-no-longer-look-up-a-surface" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14680,6 +14691,17 @@
   
     <nav class="md-nav" aria-label="2026-12-27">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolution-changes-free-the-old-frame-images-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution changes free the old frame images first
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#skin-light-rays-that-hit-nothing-no-longer-look-up-a-surface" class="md-nav__link">
@@ -24571,6 +24593,10 @@
 - Docs: [RemixApi.md](RemixApi.md)   (only if a public doc covers it)
 </code></pre></div></p>
 <h2 id="2026-12-27">2026-12-27<a class="headerlink" href="#2026-12-27" title="Permanent link">&para;</a></h2>
+<h3 id="resolution-changes-free-the-old-frame-images-first">Resolution changes free the old frame images first<a class="headerlink" href="#resolution-changes-free-the-old-frame-images-first" title="Permanent link">&para;</a></h3>
+<p>Changing the resolution or the upscaler's quality made each new frame image while the old ones were still in use, so for a moment both sets had to fit in video memory. On a full card part of the new set landed in system memory and stayed there, which is slow until the next change. The old set is freed before the new one is made now. This covers the images of the path tracer and of DLSS, Ray Reconstruction, neural uplift, NRD, FSR, XeSS, lenses, depth of field, effects from files and performance mode's first hit. Two leftovers of the old size are fixed with it: the neural radiance cache kept using the old output image after a change of the output resolution alone, and the reference denoiser's accumulated image kept its first size.
+- Options: none.
+- Commits: the commit that adds this entry.</p>
 <h3 id="skin-light-rays-that-hit-nothing-no-longer-look-up-a-surface">Skin light rays that hit nothing no longer look up a surface<a class="headerlink" href="#skin-light-rays-that-hit-nothing-no-longer-look-up-a-surface" title="Permanent link">&para;</a></h3>
 <p>A subsurface ray that missed still read a surface and its material with an invalid number, and the result was thrown away. It ends right away now. The picture is meant to stay the same.
 - Options: none.
