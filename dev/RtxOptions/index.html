@@ -5374,6 +5374,14 @@
 <td style="text-align: left;">Scale applied to the FOV of Anti-Culling Frustum for matching the culling frustum in the original game.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.antiCulling.object.framesToKeepStillObjects</td>
+<td style="text-align: center;">int</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How many frames a solid object that stands still stays in the scene, counted from the frame the game last drew it in, also while it is in view.<br>For games, mods and wrappers that save time by drawing objects that do not change only every few frames. Set it to at least the number of frames between two draws.<br>An object the game removes disappears that many frames later. 0 removes it at once.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.antiCulling.object.hashInstanceWithBoundingBoxHash</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">True</td>
@@ -8798,6 +8806,14 @@
 <td style="text-align: left;">Diagnostic for the compact material records: every 300 frames, decodes every compact material record on the CPU and compares it with the existing record. Logs [CoreMaterial] check lines with the number of mismatches.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.culledSheetShadowDistance</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How near, in world units, a one-sided surface that the camera looks through from behind has to be in front of a surface to cast no shadow on it. Some games build a panel from two sheets that face each other, and from either side the far sheet shows through the back of the near one. With shadows from the near sheet the far one is black. Set it to a few times the gap between such sheets. 0 = these sheets cast shadows like any other surface.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.cutoutTransmission</td>
 <td style="text-align: center;">float</td>
 <td style="text-align: center;">0</td>
@@ -11798,6 +11814,22 @@
 <td style="text-align: left;">With exposureRelativeEmissiveBlends: the exposed level, before tone mapping, that a blended emitter's brightest channel may reach. Range 0 to 16; around 1 is display white.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.hostCalibration.emissiveBlendStrongDisplayLevel</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">With emissiveBlendWhiteIntensity: the exposed level, before tone mapping, that the white of the strongest blended emitters reaches. Not lower than emissiveBlendDisplayLevel.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.hostCalibration.emissiveBlendWhiteIntensity</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">With emissiveBlendsKeepShading: the material emissive intensity at which a blended emitter's white is at emissiveBlendDisplayLevel. A stronger emitter is brighter by the ratio, up to emissiveBlendStrongDisplayLevel, and keeps its colour. See-through parts gain less, so faint haze stays faint. Games draw neon signs with such strengths. Without it a sign is only as bright as one of strength 1. Set it to rtx.worldSpaceCapture.unlitColorIntensity where that is used. 0 = off.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.hostCalibration.emissiveBlendsFollowExposure</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">False</td>
@@ -11859,7 +11891,7 @@
 <td style="text-align: center;">0</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">The brightest a glowing surface looks when the camera sees it directly, through glass or in a mirror: the exposed level, before tone mapping, of a solid white emitter with a material emissive intensity of 1. All directly seen emitters are dimmed by the same factor, so they keep their colours and their brightness relative to each other, and the light they cast on their surroundings stays the same. Use it when lit signs, lamps and screens burn out to white in dark scenes. With a game whose emitters have an intensity of 64, 1/64 shows white at about display white. Blended effects follow emissiveBlendDisplayLevel, and view models follow viewModelEmissiveReferenceExposure where those are on. Range 0 to 16. 0 = off.</td>
+<td style="text-align: left;">The brightest a glowing surface looks when the camera sees it directly, through glass or in a mirror: the exposed level, before tone mapping, of a solid white emitter with a material emissive intensity of 1. All directly seen emitters are dimmed by the same factor, so they keep their colours and their brightness relative to each other, and the light they cast on their surroundings stays the same. Use it when lit signs, lamps and screens burn out to white in dark scenes. With a game whose emitters have an intensity of 64, 1/64 shows white at about display white. The colour of rtx.worldSpaceCapture.clearColorIntensity behind the windows of a room is dimmed in the same way. Blended effects follow emissiveBlendDisplayLevel, and view models follow viewModelEmissiveReferenceExposure where those are on. Range 0 to 16. 0 = off.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.hostCalibration.viewModelEmissiveReferenceExposure</td>
@@ -12878,6 +12910,14 @@
 <td style="text-align: left;">The highest intensity value a converted light can have.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.lightConversionPointLightRadiusFromFalloff</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Lets the program give a legacy point light a larger radius than rtx.lightConversionSphereLightFixedRadius: the Falloff field of its D3DLIGHT9, in world units, which D3D9 itself uses only for spot lights. The light keeps its total strength and lights nothing within that radius, such as the housing of a lamp. For a game whose lights cast no shadows and can therefore be placed inside solid objects, which would otherwise keep all of their light in. Leave it off for a program that writes other values into this field.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.lightConversionSphereLightFixedRadius</td>
 <td style="text-align: center;">float</td>
 <td style="text-align: center;">4</td>
@@ -13339,7 +13379,7 @@
 <td style="text-align: center;">0.3</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">With rtx.materialProbe.bakeGround: how far, in meters (see rtx.sceneScale), a ground candidate must lie above another candidate to keep its own material instead of the terrain cascades, such as a floor over the terrain under a house or a storey over a floor. A candidate counts as stacked when another candidate's whole box lies more than this below it, under at least half of its box across the up axis.</td>
+<td style="text-align: left;">With rtx.materialProbe.bakeGround: how far, in meters (see rtx.sceneScale), a ground candidate must lie above another candidate to keep its own material instead of the terrain cascades, such as a floor over the terrain under a house or a storey over a floor. A candidate counts as stacked when another candidate's whole box lies more than this below it, under at least half of its box across the up axis. Surfaces too steep or too small for the cascades do not count as below.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.materialProbe.groundVertexWeights</td>
@@ -19566,6 +19606,14 @@
 <td style="text-align: left;">The exposure value to use for the global tonemapper when auto exposure is disabled, or a bias multiplier on top of the auto exposure's calculated exposure value.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.tonemap.gameColorGrading</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">True</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Keeps the color grading that the game itself applies to its picture for a place or a weather, such as a tint, less color or more contrast. Turn it off to see the image without those colors. Blur, fades and the effects of injuries stay. Works only with a game plugin or wrapper that can leave the grading out (documentation/RemixGradeAPI.md), and does nothing otherwise.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.tonemap.gameGrade</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">False</td>
@@ -21139,7 +21187,7 @@
 <td style="text-align: center;">0</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">Above 0, camera rays that leave the scene show the colour the game cleared its picture to, with this emissive intensity, while the game draws no sky, as in rooms. Many games clear a room's picture to its fog colour and match the backdrops behind its windows to it. Use the same value as for rtx.worldSpaceCapture.unlitColorIntensity. The light the sky, the sun and the moon give to surfaces does not change. 0 always shows the sky.</td>
+<td style="text-align: left;">Above 0, camera rays that leave the scene show the colour the game cleared its picture to, with this emissive intensity, while the game draws no sky, as in rooms. Many games clear a room's picture to its fog colour and match the backdrops behind its windows to it. Use the same value as for rtx.worldSpaceCapture.unlitColorIntensity. rtx.hostCalibration.seenEmissiveDisplayLevel limits its brightness as it does for glowing surfaces. The light the sky, the sun and the moon give to surfaces does not change. 0 always shows the sky.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.worldSpaceCapture.constantSheetOpacity</td>
@@ -21219,7 +21267,7 @@
 <td style="text-align: center;">False</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">Lets the game's own full-screen effects, such as tints, blurs and fades, work on the ray traced image. The image goes into the picture the game draws its scene into before the game reads that picture, instead of over everything the game drew before its interface. A picture the game saves of its scene, as for the background of a menu, then holds the ray traced image too, and what the game draws in front of such a picture, such as a lock or a terminal, is drawn by the game itself. Needs a game that draws its scene into a render target before the screen. The game's own colour grading then also changes the image.</td>
+<td style="text-align: left;">Lets the game's own full-screen effects, such as tints, blurs and fades, work on the ray traced image. The image goes into the picture the game draws its scene into before the game reads that picture, instead of over everything the game drew before its interface. A picture the game saves of its scene, as for the background of a menu, then holds the ray traced image too, and what the game draws in front of such a picture, such as a lock or a terminal, is drawn by the game itself. Needs a game that draws its scene into a render target before the screen. The game's own colour grading then also changes the image. With HDR output, render targets of the screen's size are kept in a high range format, so bright highlights survive these effects.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.worldSpaceCapture.glossInAlpha</td>
@@ -21315,7 +21363,7 @@
 <td style="text-align: center;">0</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">Above 0, solid world-space captured draws glow in the emissive colour of Direct3D's material state (IDirect3DDevice9::SetMaterial), with this emissive intensity where that colour is 1. The surface emits its texture in that colour and is lit as before. A game or its proxy sets the state for surfaces with a glow of their own, such as light bulbs, wall lamps and neon signs, whose shader adds the glow to the light in the room, where it cannot be told apart. 0 does not read the state.</td>
+<td style="text-align: left;">Above 0, world-space captured draws glow in the emissive colour of Direct3D's material state (IDirect3DDevice9::SetMaterial), with this emissive intensity where that colour is 1. The surface emits its texture in that colour and is lit as before. A game or its proxy sets the state for surfaces with a glow of their own, such as light bulbs, wall lamps and neon signs, whose shader adds the glow to the light in the room, where it cannot be told apart. Of the blended draws, only those with an ordinary alpha blend glow. 0 does not read the state.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.worldSpaceCapture.meshNormals</td>

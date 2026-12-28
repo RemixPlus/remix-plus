@@ -5754,6 +5754,14 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </ul>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
+<li>2026-12-26: the game values <code>__grade.canLeaveOut</code> (<code>SetGameValue</code>) and <code>__grade.leaveOut</code>
+  (<code>GetGameValue</code>, set by the runtime). They let the player switch off the game's own color
+  grading in the graphics settings (<code>rtx.tonemap.gameColorGrading</code>). No interface change. See
+  <code>documentation/RemixGradeAPI.md</code>.</li>
+<li>2026-12-26: the runtime sets the game value <code>__world.framesToKeepStillObjects</code>: how many frames
+  the path traced picture keeps a still object that the game does not draw, <code>0</code> while the picture
+  is not path traced. Read it with <code>GetGameValue</code>. No interface change. See
+  <code>documentation/RemixWorldAPI.md</code>.</li>
 <li>2026-12-25: <code>__sky.originalLight</code>, <code>__sky.originalFog</code>, <code>__sky.originalStops</code> and
   <code>__sky.originalExposureBias</code> (<code>SetGameValue</code>). With <code>rtx.skyMode</code> 0 they give the game's
   original sky a sun or moon and its fog, set its brightness against the lamps and correct

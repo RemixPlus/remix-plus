@@ -5502,6 +5502,11 @@ rtx.worldSpaceCapture.relativeClipMatrices = True
 <li><strong>Imitated light.</strong> Flat cards for light beams, halos and fog add light that belongs to no lamp. Leave them out where
   the picture is too bright around lamps, and keep neon tubes, screens and fire.</li>
 <li><strong>A coarse copy of the land</strong> under the near ground. Rays meet it where it is higher than the detailed ground.</li>
+<li><strong>The same objects in every frame.</strong> A wall that has not moved is already in the path tracer's scene. Draw an object that
+  stands still only every few frames, in turns, and set <code>rtx.antiCulling.object.framesToKeepStillObjects</code> to that number of
+  frames. This saves the most where the processor sets the pace. Read
+  <a href="../AntiCullingSystem/#still-objects-drawn-only-every-few-frames">Still objects drawn only every few frames</a> first: anything
+  that moves, is animated, fades in or out, is see-through or has a skin needs its draw in every frame.</li>
 <li><strong>The glare of the sun.</strong> It is drawn as a flat picture in the middle of the scene, which can make Remix take the scene
   for finished.</li>
 </ul>

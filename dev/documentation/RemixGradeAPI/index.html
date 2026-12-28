@@ -3599,6 +3599,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#leaving-the-games-own-grading-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leaving the game's own grading out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#not-covered" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4901,6 +4912,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#leaving-the-games-own-grading-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leaving the game's own grading out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#not-covered" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4994,6 +5016,34 @@ parse, is neutral. Set them whenever they change; the runtime reads them every f
 <p>The grade runs on linear scene color before the tone curve (<code>rtx_color_grade_math.h</code>, <code>Params</code>). A game's
 own grading usually runs after its tone map, on display values, so the same numbers look somewhat stronger
 in brightness and contrast here; a plugin may scale them.</p>
+<h2 id="leaving-the-games-own-grading-out">Leaving the game's own grading out<a class="headerlink" href="#leaving-the-games-own-grading-out" title="Permanent link">&para;</a></h2>
+<p>Some games grade their finished picture themselves, and with <code>rtx.worldSpaceCapture.gameScreenEffects</code> that grading works on
+the ray traced image. A plugin or wrapper that can leave it out lets the player choose:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Set by</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__grade.canLeaveOut</code></td>
+<td>the game</td>
+<td><code>1</code> when it can leave its color grading out. The graphics settings then show <strong>Game's Color Grading</strong> (<code>rtx.tonemap.gameColorGrading</code>, default on).</td>
+</tr>
+<tr>
+<td><code>__grade.leaveOut</code></td>
+<td>the runtime</td>
+<td><code>1</code> while the player has switched the grading off, <code>0</code> otherwise.</td>
+</tr>
+</tbody>
+</table>
+<p>Leave out only the look of places and weather: saturation, contrast, brightness and tint. Blur, fades and the colors of an injury or
+a drug belong to the game's play and should stay.</p>
+<p>Read <code>__grade.leaveOut</code> with <code>GetGameValue</code> at the start, until there is an answer, and then only while the Remix menu is open
+(<code>GetUIState</code>) and shortly after it. Through the 32-bit bridge the call waits for the runtime, so it does not belong in every frame.</p>
 <h2 id="not-covered">Not covered<a class="headerlink" href="#not-covered" title="Permanent link">&para;</a></h2>
 <p>A game's color lookup table (LUT) is not part of the grade; there is no <code>__grade.lut</code> yet.</p>
 

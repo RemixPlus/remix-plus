@@ -6134,6 +6134,7 @@ rtx.worldSpaceCapture.autoCategories = True
 <li>When the game or your proxy sends every lit lamp in every frame, set <code>rtx.suppressLightKeeping = True</code>. Otherwise Remix keeps lamps that were switched off, and a muzzle flash can stay for good. Leave it off with <code>rtx.lampLights.enable</code>.</li>
 <li><code>d3d9.maxEnabledLights</code> in <code>dxvk.conf</code> raises the limit of 8 lights at a time.</li>
 <li>If lamp light is speckled in rooms where the sun cannot reach, set <code>rtx.di.distantLightVisibility = True</code>.</li>
+<li>Lamps without shadows can stand inside solid things: in their own housing, in a barrel, in a block of the ceiling. Ray traced, such a lamp lights nothing. A proxy that sends the lamps can look at the shapes around each one and write how far out its light has to begin into the <code>Falloff</code> field of the light. With <code>rtx.lightConversionPointLightRadiusFromFalloff = True</code> the light gets this radius and keeps its strength. It lights nothing within the radius, so the housing itself stays as dark as before.</li>
 </ul>
 <p><strong>Check it:</strong> stand in a room, look where the light comes from, and compare with the original. Then switch a lamp off in the game: its light has to go.</p>
 <h2 id="step-7-glow-and-effects">Step 7: glow and effects<a class="headerlink" href="#step-7-glow-and-effects" title="Permanent link">&para;</a></h2>
@@ -6189,7 +6190,7 @@ rtx.worldSpaceCapture.autoCategories = True
 </thead>
 <tbody>
 <tr>
-<td><code>rtx.hostCalibration.exposureRelativeEmissiveBlends</code>, <code>rtx.hostCalibration.emissiveBlendsFollowExposure</code></td>
+<td><code>rtx.hostCalibration.exposureRelativeEmissiveBlends</code>, <code>rtx.hostCalibration.emissiveBlendsKeepShading</code>, <code>rtx.hostCalibration.emissiveBlendsFollowExposure</code></td>
 <td>Ties glowing effects to the exposure</td>
 <td>Fire is as bright on the screen in a cellar as at noon</td>
 </tr>
@@ -6197,6 +6198,11 @@ rtx.worldSpaceCapture.autoCategories = True
 <td><code>rtx.hostCalibration.emissiveBlendDisplayLevel</code></td>
 <td>How bright they are on the screen</td>
 <td>Compare a fire with the original</td>
+</tr>
+<tr>
+<td><code>rtx.hostCalibration.emissiveBlendWhiteIntensity</code>, <code>rtx.hostCalibration.emissiveBlendStrongDisplayLevel</code></td>
+<td>Lets strong neon tubes and running lights be as bright as in the game. Use the value of <code>unlitColorIntensity</code> for the first. The second is the level of the strongest.</td>
+<td>Neon on a roof at night is not a faint line, and orange neon is orange</td>
 </tr>
 <tr>
 <td><code>rtx.wboitAdditiveBlending</code></td>
@@ -6357,7 +6363,7 @@ rtx.worldSpaceCapture.autoCategories = True
 </tr>
 </tbody>
 </table>
-<p><code>gameScreenEffects</code> needs a game that draws its scene into a render target and then copies it to the screen. Turn off the game's own HDR or tone mapping, because the picture is already mapped. Turn off <code>rtx.bloom.enable</code> when you use the game's glow. A game that starts every frame with a full-screen copy of the last one is not ray traced with this option. If the original picture comes back, turn it off.</p>
+<p><code>gameScreenEffects</code> needs a game that draws its scene into a render target and then copies it to the screen. Turn off the game's own HDR or tone mapping, because the picture is already mapped. Turn off <code>rtx.bloom.enable</code> when you use the game's glow. With HDR output the picture stays HDR through these effects, as long as their shaders do not limit the colours themselves. Highlights that the effects brighten roll off to <code>rtx.tonemap.hdrPeakNits</code>, so set it to the peak of your display. Switch HDR on in Windows before you start the game. A game that starts every frame with a full-screen copy of the last one is not ray traced with this option. If the original picture comes back, turn it off.</p>
 <p>If the interface is missing, tag its textures as UI (see <a href="../../modders/texture-categories/">Texture categories</a>).</p>
 <p><strong>Check it:</strong> go through every menu, a loading screen, a conversation and the map, and back into the game each time.</p>
 <h2 id="step-12-distant-terrain">Step 12: distant terrain<a class="headerlink" href="#step-12-distant-terrain" title="Permanent link">&para;</a></h2>
@@ -6635,6 +6641,16 @@ rtx.worldSpaceCapture.skipUnreadTargets = True
 <td><code>rtx.suppressLightKeeping</code></td>
 </tr>
 <tr>
+<td>A room is dark although its lamps are sent</td>
+<td>They stand inside solid things</td>
+<td><code>rtx.lightConversionPointLightRadiusFromFalloff</code>, with a proxy (step 6)</td>
+</tr>
+<tr>
+<td>A panel, a sign or a door is pure black</td>
+<td>Two one-sided sheets face each other, and the near one shadows the far one</td>
+<td><code>rtx.culledSheetShadowDistance</code>, a few times the gap</td>
+</tr>
+<tr>
 <td>Signs are pure white</td>
 <td>Their glow is above what the screen can show</td>
 <td><code>rtx.hostCalibration.seenEmissiveDisplayLevel</code></td>
@@ -6747,6 +6763,7 @@ rtx.worldSpaceCapture.unlitTextures = True
 rtx.worldSpaceCapture.unlitBrightLayers = True
 # Effects keep their brightness on the screen by day and by night.
 rtx.hostCalibration.exposureRelativeEmissiveBlends = True
+rtx.hostCalibration.emissiveBlendsKeepShading = True
 rtx.hostCalibration.emissiveBlendsFollowExposure = True
 rtx.hostCalibration.seenEmissiveDisplayLevel = 0.0625
 rtx.wboitAdditiveBlending = True
@@ -6794,7 +6811,8 @@ rtx.hostCalibration.lightsEv = -3
 rtx.suppressLightKeeping = True
 rtx.worldSpaceCapture.emissiveSamplers = GlowMap
 rtx.worldSpaceCapture.emissiveColorConstants = GlowColor
-# These three follow lightsEv.
+# These four follow lightsEv.
+rtx.hostCalibration.emissiveBlendWhiteIntensity = 64
 rtx.worldSpaceCapture.unlitColorIntensity = 64
 rtx.worldSpaceCapture.emissiveIntensity = 64
 rtx.worldSpaceCapture.materialGlowIntensity = 64
