@@ -4795,6 +4795,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#shaders-of-external-effects-keep-their-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shaders of external effects keep their name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#no-crash-at-the-start-from-the-lenses" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14763,6 +14774,17 @@
   
     <nav class="md-nav" aria-label="2026-12-29">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shaders-of-external-effects-keep-their-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shaders of external effects keep their name
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#no-crash-at-the-start-from-the-lenses" class="md-nav__link">
@@ -24737,6 +24759,10 @@
 - Docs: [RemixApi.md](RemixApi.md)   (only if a public doc covers it)
 </code></pre></div></p>
 <h2 id="2026-12-29">2026-12-29<a class="headerlink" href="#2026-12-29" title="Permanent link">&para;</a></h2>
+<h3 id="shaders-of-external-effects-keep-their-name">Shaders of external effects keep their name<a class="headerlink" href="#shaders-of-external-effects-keep-their-name" title="Permanent link">&para;</a></h3>
+<p>A shader kept only a pointer to the name of its external effect, and that name was freed right after loading. The log then showed random characters in its place, and reading freed memory can also end the game. The shader keeps a copy now.
+- Options: none.
+- Commits: the commit that adds this entry.</p>
 <h3 id="no-crash-at-the-start-from-the-lenses">No crash at the start from the lenses<a class="headerlink" href="#no-crash-at-the-start-from-the-lenses" title="Permanent link">&para;</a></h3>
 <p>Since "Resolution changes free the old frame images first" the lens code registered itself in a list that did not exist yet. Depending on what was in memory, the game crashed right at the start, or it started and a resolution change did not free the lens images. It registers once the list exists now.
 - Options: none.
