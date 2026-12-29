@@ -4783,6 +4783,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#no-crash-at-the-start-from-the-lenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No crash at the start from the lenses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#2026-12-27" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14679,6 +14707,34 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2026-12-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2026-12-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#no-crash-at-the-start-from-the-lenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No crash at the start from the lenses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#2026-12-27" class="md-nav__link">
@@ -24592,6 +24648,11 @@
 - Commits: abc1234, def5678.
 - Docs: [RemixApi.md](RemixApi.md)   (only if a public doc covers it)
 </code></pre></div></p>
+<h2 id="2026-12-29">2026-12-29<a class="headerlink" href="#2026-12-29" title="Permanent link">&para;</a></h2>
+<h3 id="no-crash-at-the-start-from-the-lenses">No crash at the start from the lenses<a class="headerlink" href="#no-crash-at-the-start-from-the-lenses" title="Permanent link">&para;</a></h3>
+<p>Since "Resolution changes free the old frame images first" the lens code registered itself in a list that did not exist yet. Depending on what was in memory, the game crashed right at the start, or it started and a resolution change did not free the lens images. It registers once the list exists now.
+- Options: none.
+- Commits: the commit that adds this entry.</p>
 <h2 id="2026-12-27">2026-12-27<a class="headerlink" href="#2026-12-27" title="Permanent link">&para;</a></h2>
 <h3 id="resolution-changes-free-the-old-frame-images-first">Resolution changes free the old frame images first<a class="headerlink" href="#resolution-changes-free-the-old-frame-images-first" title="Permanent link">&para;</a></h3>
 <p>Changing the resolution or the upscaler's quality made each new frame image while the old ones were still in use, so for a moment both sets had to fit in video memory. On a full card part of the new set landed in system memory and stayed there, which is slow until the next change. The old set is freed before the new one is made now. This covers the images of the path tracer and of DLSS, Ray Reconstruction, neural uplift, NRD, FSR, XeSS, lenses, depth of field, effects from files and performance mode's first hit. Two leftovers of the old size are fixed with it: the neural radiance cache kept using the old output image after a change of the output resolution alone, and the reference denoiser's accumulated image kept its first size.
