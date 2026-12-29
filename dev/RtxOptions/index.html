@@ -7326,6 +7326,14 @@
 <td style="text-align: left;">v3 haze with Scene Shadows: how much each spot of the haze sees of the sky is checked on its own coarser grid, with cells this many pixels wide, and spread over the finer haze grid. Sky light in the air changes slowly, so 12 looks like the finer grid's filtered sky light for a fraction of its rays. Cells are never smaller than the haze grid's. Above 16 the sky light can reach a little past the edges of doorways and windows. 0 checks the sky on the haze grid itself.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.atmosphere.hazeSkyVisibilityPinholes</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.15</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: left;">v3 haze with Scene Shadows: air that sees less of the sky than this share fades to seeing none. In a closed room or cave a single ray in thousands finds a crack between two walls, and the bright day outside makes that one spot of the haze a pale square. 0.15 hides them; air under trees, in doorways and by windows sees more sky than that. 0 keeps every ray.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.atmosphere.hazeSkyVisibilitySlices</td>
 <td style="text-align: center;">int</td>
 <td style="text-align: center;">0</td>
