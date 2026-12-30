@@ -5195,41 +5195,6 @@
 </thead>
 <tbody>
 <tr>
-<td><code>4046a839b60</code>, <code>113461bae0d</code>, <code>ab919f7e5c2</code>, <code>78c26b74505</code>, <code>8533ecde818</code>, <code>5d6e1408687</code></td>
-<td>Motion far from the world's zero point</td>
-<td><code>fix/20261227-motion-far-from-zero</code></td>
-</tr>
-<tr>
-<td><code>f664a3e9fc8</code>, second half</td>
-<td>Old picture buffers are freed before the new ones are made</td>
-<td><code>fix/20261227-free-before-resize</code></td>
-</tr>
-<tr>
-<td><code>b5376509ad9</code>, <code>d4181f42f38</code> in parts</td>
-<td>Clean exit</td>
-<td><code>fix/20261227-clean-exit</code></td>
-</tr>
-<tr>
-<td><code>0fd0dec77ef</code></td>
-<td>Shader variants that were not built ahead</td>
-<td><code>perf/20261227-prebuilt-shader-variants</code></td>
-</tr>
-<tr>
-<td><code>c0302866b6b</code>, the rest</td>
-<td>Frame generation where nothing was drawn</td>
-<td><code>fix/20261227-frame-generation-empty-pixels</code></td>
-</tr>
-<tr>
-<td><code>ca4d79cac</code>, <code>6d1b3eab3</code>, <code>82927c101</code> in parts</td>
-<td>Decals on glass and mirrors</td>
-<td><code>fix/20261227-decals-on-glass</code></td>
-</tr>
-<tr>
-<td><code>2b67b9fed38</code></td>
-<td>Texture streaming by size on screen</td>
-<td><code>perf/20261227-texture-streaming</code></td>
-</tr>
-<tr>
 <td><code>cd297ca79e7</code></td>
 <td>Foliage shimmer with the radiance caches</td>
 <td>open, later</td>
@@ -5752,8 +5717,8 @@
 <td><code>6d1b3eab3</code></td>
 <td>10-28</td>
 <td>First-hit decals before cached inline PSR</td>
-<td>in work</td>
-<td>Builds on upstream's first-hit decal resolve before inline PSR, which our G-buffer does not have. Whether decals on glass and mirrors are lost here is looked at on <code>fix/20261227-decals-on-glass</code>.</td>
+<td>own form → PR #218</td>
+<td>Builds on upstream's first-hit decal resolve before inline PSR, which our G-buffer does not have. Decals on glass and mirrors were lost here too; the camera ray now blends them in first.</td>
 </tr>
 </tbody>
 </table>
@@ -5823,8 +5788,8 @@
 <td><code>82927c101</code></td>
 <td>11-03</td>
 <td>Decals with PSR and ray-traced render targets</td>
-<td>in work</td>
-<td>Builds on upstream's first-hit decal resolve before inline PSR, which our G-buffer does not have. Whether decals on glass and mirrors are lost here is looked at on <code>fix/20261227-decals-on-glass</code>.</td>
+<td>own form → PR #218</td>
+<td>Builds on upstream's first-hit decal resolve before inline PSR, which our G-buffer does not have. Decals on glass and mirrors were lost here too; the camera ray now blends them in first.</td>
 </tr>
 <tr>
 <td><code>5331681a2</code></td>
@@ -6181,7 +6146,7 @@
 <td><code>c0302866b6b</code></td>
 <td>12-09</td>
 <td>Frame generation artifacts (DLFG)</td>
-<td>in parts: taken → <code>fix/20261227-upstream-small-fixes</code>, rest in work → <code>fix/20261227-frame-generation-empty-pixels</code></td>
+<td>in parts: taken → <code>fix/20261227-upstream-small-fixes</code>, rest taken → PR #222</td>
 <td>DLFG ships here. Taken first: the loop over generated frames stops at a failed acquire. The rest touches the G-buffer bindings and the motion output.</td>
 </tr>
 <tr>
@@ -6216,14 +6181,14 @@
 <td><code>5d6e1408687</code></td>
 <td>12-08</td>
 <td>GPU camera test on main, goldens</td>
-<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
+<td>taken → PR #220</td>
 <td>With <code>4046a839b60</code> (its test).</td>
 </tr>
 <tr>
 <td><code>8533ecde818</code></td>
 <td>12-04</td>
 <td>GPU test for primary hit reprojection and linear view Z</td>
-<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
+<td>taken → PR #220</td>
 <td>With <code>4046a839b60</code> (its test).</td>
 </tr>
 <tr>
@@ -6237,28 +6202,28 @@
 <td><code>78c26b74505</code></td>
 <td>12-03</td>
 <td>NRD linear view Z in translated world space, reset after skipped frames</td>
-<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
+<td>taken → PR #220</td>
 <td>Large open worlds far from the origin. With <code>4046a839b60</code>.</td>
 </tr>
 <tr>
 <td><code>ab919f7e5c2</code></td>
 <td>11-30</td>
 <td>NRD view matrices relative to the camera</td>
-<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
+<td>taken → PR #220</td>
 <td>fp32 camera delta error far from the origin. Small. With <code>4046a839b60</code>.</td>
 </tr>
 <tr>
 <td><code>113461bae0d</code></td>
 <td>12-07</td>
 <td>Two-sum comment</td>
-<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
+<td>taken → PR #220</td>
 <td>With <code>4046a839b60</code>.</td>
 </tr>
 <tr>
 <td><code>4046a839b60</code></td>
 <td>12-02</td>
 <td>Motion vectors in translated world space</td>
-<td>in work → <code>fix/20261227-motion-far-from-zero</code></td>
+<td>taken → PR #220</td>
 <td>False motion near the eye far from the world origin. Check against our <code>rtx.worldOrigin</code> rebase. Group of 6 commits, 1-2 days.</td>
 </tr>
 <tr>
@@ -6405,7 +6370,7 @@
 <td><code>0fd0dec77ef</code></td>
 <td>12-03</td>
 <td>G-buffer compile hitches missed by prewarming</td>
-<td>in work → <code>perf/20261227-prebuilt-shader-variants</code></td>
+<td>taken → PR #221</td>
 <td>Hitches. Our shader variants differ, so about 1 day.</td>
 </tr>
 <tr>
@@ -6842,7 +6807,7 @@
 <td><code>f664a3e9fc8</code></td>
 <td>12-11</td>
 <td>Video memory stability on resolution and DLSS changes</td>
-<td>first half taken → PR #154, second half in work → <code>fix/20261227-free-before-resize</code></td>
+<td>first half taken → PR #154, second half taken → PR #216</td>
 <td>We switch the upscaler instead of lowering the DLSS quality mode. The second half frees the old render targets before a resize.</td>
 </tr>
 <tr>
@@ -6863,7 +6828,7 @@
 <td><code>d4181f42f38</code></td>
 <td>12-15</td>
 <td>Stable device unit tests</td>
-<td>in parts: in work → <code>fix/20261227-clean-exit</code></td>
+<td>in parts: taken → PR #217</td>
 <td>Only <code>RtxTextureManager::onDestroy</code>, which breaks a reference cycle we have. Our unit tests create no device, so the test guard has no user yet.</td>
 </tr>
 <tr>
@@ -6891,7 +6856,7 @@
 <td><code>b5376509ad9</code></td>
 <td>12-16</td>
 <td>Clean exit</td>
-<td>in work → <code>fix/20261227-clean-exit</code></td>
+<td>taken → PR #217</td>
 <td>We leak the whole device at every shutdown.</td>
 </tr>
 <tr>
@@ -7017,7 +6982,7 @@
 <td><code>2b67b9fed38</code></td>
 <td>12-03</td>
 <td>Texture streaming heuristics by pixel count</td>
-<td>in work → <code>perf/20261227-texture-streaming</code></td>
+<td>taken → PR #223</td>
 <td>Better than our drop to the smallest mips. A project of its own.</td>
 </tr>
 <tr>
