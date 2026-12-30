@@ -4834,6 +4834,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#remix-lets-go-of-the-graphics-device-when-the-game-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remix lets go of the graphics device when the game does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#no-more-pale-squares-in-the-haze-of-closed-rooms-and-caves" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14815,6 +14826,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#remix-lets-go-of-the-graphics-device-when-the-game-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remix lets go of the graphics device when the game does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#no-more-pale-squares-in-the-haze-of-closed-rooms-and-caves" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -24768,6 +24790,11 @@
 - Options: none.
 - Commits: the commit that adds this entry.</p>
 <h2 id="2026-12-27">2026-12-27<a class="headerlink" href="#2026-12-27" title="Permanent link">&para;</a></h2>
+<h3 id="remix-lets-go-of-the-graphics-device-when-the-game-does">Remix lets go of the graphics device when the game does<a class="headerlink" href="#remix-lets-go-of-the-graphics-device-when-the-game-does" title="Permanent link">&para;</a></h3>
+<p>When a Direct3D 9 game released its device, to quit or to make a new one, the Remix menu's renderer and the texture loading thread still held it. The old device stayed in memory with everything on it until the process ended, and its threads were cut off while they ran. They end in order now: the mod loaders first, then the texture loader and the file watcher, the menu with its input window, the denoisers and upscalers, the neural radiance cache, and at last the shader manager and RTX IO. A Remix API host that destroys the game's device without <code>remixapi_Shutdown</code> gets <code>REMIX_DEVICE_WAS_NOT_REGISTERED</code> from later calls instead of a call into the freed device. Direct3D 11 games keep their device until the process ends, as before, and an overlay's short Direct3D 9 device beside such a game no longer shuts Remix down.
+- Options: none.
+- From upstream b5376509ad9 and d4181f42f38, with an order for the parts that only Remix Plus has.
+- Commits: the commit that adds this entry.</p>
 <h3 id="no-more-pale-squares-in-the-haze-of-closed-rooms-and-caves">No more pale squares in the haze of closed rooms and caves<a class="headerlink" href="#no-more-pale-squares-in-the-haze-of-closed-rooms-and-caves" title="Permanent link">&para;</a></h3>
 <p>In a closed place one sky ray in thousands finds a crack between two walls or rocks. With the bright day outside, that one spot of the v3 haze became a pale square for half a second. Air that sees less than 15 % of the sky now fades to seeing none. Air under trees, in doorways and by windows sees more than that and keeps its light. It is preset-independent, because it corrects the picture.
 - Options: added <code>rtx.atmosphere.hazeSkyVisibilityPinholes</code> (0.15, 0 = every ray counts as before).

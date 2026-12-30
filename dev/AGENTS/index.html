@@ -5677,6 +5677,13 @@
 </li>
 <li><strong>Includes</strong>: Place them at the start of the file, after the copyright header, never partway through the code. Standard library first, then third-party, then local. Separate groups with blank lines.</li>
 <li><strong>Memory</strong>: Prefer smart pointers (<code>std::unique_ptr</code>, <code>std::shared_ptr</code>). Use <code>Rc&lt;T&gt;</code> for GPU resources.</li>
+<li><strong>Common device objects</strong>: Any class owned by <code>DxvkObjects</code> that may hold an <code>Rc&lt;DxvkDevice&gt;</code>, or a resource that holds one, MUST release it in <code>onDestroy()</code>.<ul>
+<li>Examples are <code>DxvkContext</code>, <code>RtxStagingDataAlloc</code>, async worker threads and renderer backends such as <code>ImGUI</code>.</li>
+<li><code>DxvkObjects::onDestroy()</code> must call the <code>onDestroy()</code> of every such class, because <code>DxvkDevice</code> cannot be destroyed while they hold it.</li>
+<li>A leak is reported at exit as <code>common device objects were not disposed of</code>.</li>
+<li>State that a file keeps outside of these classes and that holds buffers, images or queries uses <code>deviceState&lt;T&gt;()</code> (<code>rtx_device_state.h</code>), which lets go of them with the device.</li>
+</ul>
+</li>
 <li><strong>Enums</strong>: Assign enum-typed variables with the named constant (<code>skyMode = SkyMode::Numos</code>), never a bare integer (<code>= 1</code>) or <code>static_cast&lt;Enum&gt;(1)</code>. Convert to an integer only at the CPU -&gt; GPU boundary, via <code>static_cast&lt;uint32_t&gt;(value)</code> when populating a shader-args struct.</li>
 <li><strong>Profiling</strong>: Use <code>ScopedCpuProfileZone()</code> / <code>ScopedGpuProfileZone(ctx, "name")</code> for performance-critical code.</li>
 </ul>
