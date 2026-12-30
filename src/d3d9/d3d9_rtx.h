@@ -453,6 +453,7 @@ namespace dxvk {
       // rtx.worldSpaceCapture.shaderLayers. The renderer reads it too, before a D3D9 device exists.
       static bool shaderLayers() { return RtxOptions::ShaderLayers::shaderLayers(); }
       static bool layersFromVertexWeights() { return shaderLayers() && RtxOptions::ShaderLayers::layersFromVertexWeights(); }
+      static bool layersFromDetailTextures() { return shaderLayers() && RtxOptions::ShaderLayers::layersFromDetailTextures(); }
       RTX_OPTION("rtx.worldSpaceCapture", bool, logShaderLayers, false,
                  "Logs every pixel shader rtx.worldSpaceCapture.shaderLayers reads once, with its mix or the reason it has none, "
                  "and every 300 frames a count of the draws by the way they are shown.");
@@ -589,7 +590,7 @@ namespace dxvk {
       RTX_OPTION("rtx.worldSpaceCapture", bool, skipRepeatPasses, false,
                  "Ray traces only the first pass of a mesh when a game draws it several times per frame. A world-space captured draw "
                  "that writes no depth or tests depth with less-equal or equal, blended or not, and draws a mesh range already ray "
-                 "traced this frame at the same placement and with the same first bones stays a raster draw. "
+                 "traced this frame at the same placement and with the same first bone stays a raster draw. "
                  "Enable for games that shade each mesh in more than one opaque pass, which otherwise gives duplicate, flickering geometry. "
                  "With auto-detection, normal-only lighting passes are separated from a matching later diffuse multiply pass, "
                  "which supplies the opaque ray-traced material. Additive normal-lighting duplicates are suppressed.");
@@ -1916,6 +1917,8 @@ namespace dxvk {
     struct LayerShader {
       DxsoLayerShader shader;
       bool logged = false;
+      // See dxsoLayerReadsDetail. Worked out when rtx.worldSpaceCapture.layersFromDetailTextures first asks for it.
+      std::optional<bool> readsDetail;
       // The mix by vertex weights (weightedPaints), and the recipe of its first paint alone, whose coordinate all paints share.
       std::optional<DxsoWeightedPaints> weighted;
       LayerRecipe firstPaint;
@@ -1935,6 +1938,9 @@ namespace dxvk {
     // Failed recipes worked out again in one frame, for families without and with a valid recipe: at most one and
     // kLayerRetriesPerFrame.
     static constexpr uint32_t kLayerRetriesPerFrame = 4;
+    // New recipes worked out in one frame for rtx.worldSpaceCapture.layersFromDetailTextures.
+    static constexpr uint32_t kDetailRecipesPerFrame = 2;
+    uint32_t m_detailRecipes = 0;
     uint32_t m_layerRetryFrame = 0;
     std::array<uint32_t, 2> m_layerRetries = {};
     // The recipes of one pixel shader under one state, by the values of the constants they depend on ("Cache keys").
@@ -1980,6 +1986,8 @@ namespace dxvk {
       // Why describeShaderLayers gave no description, and the sampler it is about, or -1.
       const char* refusal = "";
       int refusedSampler = -1;
+      // Only one paint with a detail texture gets layers (rtx.worldSpaceCapture.layersFromDetailTextures).
+      bool detailOnly = false;
       // The draw was hidden before the ground rules, by its texture's category.
       bool hiddenByCategory = false;
     };
@@ -2095,8 +2103,11 @@ namespace dxvk {
         VkCompareOp alphaTestCompareOp = VK_COMPARE_OP_ALWAYS;
         uint8_t alphaTestReference = 0;
         std::array<uint64_t, caps::MaxTexturesPS> baseTextures = {};
-        // The pixel shader of an opaque pass whose only colour is a glow.
-        XXH64_hash_t glowShader = 0;
+        // The pixel shader of an opaque pass that can turn out to be a lighting base (D3D9Rtx::canBeLightingBase).
+        XXH64_hash_t possibleBaseShader = 0;
+        // The textures of which that pass reads only the alpha. 0 in every entry when its only colour is a glow.
+        std::array<uint64_t, caps::MaxTexturesPS> alphaOnlyTextures = {};
+        bool readsAlphaOnly = false;
         // The lighting base's emission map and how strongly it glows. The texture multiplied over the base scales it too.
         Rc<DxvkImageView> emissionMap;
         Vector3 emissionTint = Vector3(1.f);
@@ -2629,8 +2640,8 @@ namespace dxvk {
       std::vector<std::pair<uint32_t, Vector4>> keptRegisters;
       // A multiplying blend over a camera-relative draw, which is left out of the scene unless it paints a lighting base.
       bool relativeMultiply = false;
-      // The opaque draw's only colour is a glow, so a later pass can turn it into a lighting base.
-      bool glowOnly = false;
+      // A later pass can turn the opaque draw into a lighting base.
+      bool possibleBase = false;
       // The camera-relative draw was placed with its own camera from its own constants, so its
       // world positions do not depend on the main camera and it need not wait for this frame's camera.
       bool ownCamera = false;
@@ -2904,13 +2915,19 @@ namespace dxvk {
     // only in the last frame, so a prepass never shows and other untextured surfaces show at once.
     fast_frame_map<XXH64_hash_t> m_untexturedSurfaceShaders;
     fast_unordered_set m_passShaders;
-    // Pixel shaders that light a surface with its normal map and give it no colour but a glow. Such a pass is the whole
-    // surface in one engine and the lighting base of a texture multiplied over it in another, which only that later pass
-    // tells: m_paintedLater holds the mesh ranges it covered, and m_paintedLaterShaders the shaders of their first passes.
-    fast_unordered_map<bool> m_glowOnlyShaders;
-    bool glowsOnly(const D3D9CommonShader& shader);
-    fast_frame_set m_glowRanges;
-    fast_frame_set m_glowRangesPrevious;
+    // Pixel shaders that light a surface with its normal map and give it no colour but a glow, or that read a texture for
+    // its alpha alone. Such a pass is the whole surface in one engine and the lighting base of a texture multiplied over it
+    // in another, which only that later pass tells: m_paintedLater holds the mesh ranges it covered, and
+    // m_paintedLaterShaders the shaders of their first passes.
+    struct PossibleBase {
+      bool glowsOnly = false;
+      uint32_t alphaOnly = 0;
+      explicit operator bool() const { return glowsOnly || alphaOnly; }
+    };
+    fast_unordered_map<PossibleBase> m_possibleBaseShaders;
+    PossibleBase canBeLightingBase(const D3D9CommonShader& shader);
+    fast_frame_set m_possibleBaseRanges;
+    fast_frame_set m_possibleBaseRangesPrevious;
     fast_frame_set m_paintedLater;
     fast_frame_set m_paintedLaterPrevious;
     fast_unordered_set m_paintedLaterShaders;
@@ -3919,7 +3936,7 @@ namespace dxvk {
       // The matrix is fitted to the frame's camera (resolveRelativeClip), not divided by the draw's own.
       bool relative = false;
       DxsoCtab::Constant matrix;
-      // The registers of the first bones, as the repeat pass rule reads them. A count of 0 means none.
+      // The registers of the first bone, or of the first entries of another array, as the repeat pass rule reads them. A count of 0 means none.
       uint32_t boneFirst = 0;
       uint32_t boneCount = 0;
     };
@@ -4099,6 +4116,8 @@ namespace dxvk {
     bool drawsOverSavedPicture(const DrawContext& drawContext);
     // True for a full-screen pass that replaces the whole target with a picture the game rendered.
     bool isPictureCopy(const DrawContext& drawContext) const;
+    // Returns true when every render target the full-screen pass reads holds interface drawn before the scene.
+    bool copiesInterface(uint64_t target);
     // Takes the bound target for the scene's picture when the draw is depth-tested.
     void noteScenePicture(const DrawContext& drawContext);
     // Tells the scene picture which part of an object the draw is, where it asks for that.

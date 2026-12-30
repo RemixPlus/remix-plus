@@ -235,10 +235,10 @@ namespace dxvk {
       return shaderCamerasNear(worldToView, referenceWorldToView, 1.f, 0.99f);
     }
 
-    // The registers of a skinned model's first bones, which tell its instances apart.
-    uint32_t boneKeyRegisters(const DxsoCtab::Constant& bones) {
-      constexpr uint32_t kBoneRegisters = 12;
-      return std::min({ uint32_t(bones.registerCount), kBoneRegisters, uint32_t(caps::MaxFloatConstantsVS) - uint32_t(bones.registerIndex) });
+    // The registers of the array that tell the instances of one model apart. See instanceKeyRegisters.
+    uint32_t arrayKeyRegisters(const DxsoCtab::Constant& array, const DxsoCtab::Constant* pBones) {
+      const bool bones = pBones != nullptr && pBones->registerIndex == array.registerIndex;
+      return instanceKeyRegisters(bones, array.registerIndex, array.registerCount, caps::MaxFloatConstantsVS);
     }
 
     // Reads a matrix constant as D3D9 stores fixed-function transforms: one register per row.
@@ -4116,16 +4116,32 @@ namespace dxvk {
     m_layerDraw = LayerDraw();
     // The recipes read the replay that the automatic camera makes. Weights need only a captured draw.
     const bool weights = captureWeightSelector() != 0;
-    if (!WorldSpaceCapture::shaderLayers() || (!WorldSpaceCapture::autoDetect() && !weights) || !m_worldSpaceDraw.active || m_worldSpaceDraw.water ||
-        !m_parent->UseProgrammablePS() || d3d9State().pixelShader == nullptr || d3d9State().vertexShader == nullptr) {
+    const bool detailOnly = !WorldSpaceCapture::autoDetect() && !weights;
+    if (!WorldSpaceCapture::shaderLayers() || (detailOnly && !WorldSpaceCapture::layersFromDetailTextures()) || !m_worldSpaceDraw.active ||
+        m_worldSpaceDraw.water || !m_parent->UseProgrammablePS() || d3d9State().pixelShader == nullptr || d3d9State().vertexShader == nullptr) {
       return;
+    }
+    if (detailOnly) {
+      const auto& depth = d3d9State().renderStates;
+      if (depth[D3DRS_ALPHABLENDENABLE] || !depth[D3DRS_ZENABLE] || !depth[D3DRS_ZWRITEENABLE]) {
+        return;
+      }
     }
     const auto start = std::chrono::steady_clock::now();
     const Direct3DState9& state = d3d9State();
     const D3D9CommonShader* pPixelShader = state.pixelShader->GetCommonShader();
     const XXH64_hash_t pixelHash = pPixelShader->GetBytecodeHash();
     LayerShader& shader = analysedPixelShader(*pPixelShader);
+    if (detailOnly) {
+      if (!shader.readsDetail.has_value()) {
+        shader.readsDetail = dxsoLayerReadsDetail(shader.shader);
+      }
+      if (!*shader.readsDetail) {
+        return;
+      }
+    }
     m_layerDraw.active = true;
+    m_layerDraw.detailOnly = detailOnly;
     m_layerDraw.hiddenByCategory = m_activeDrawCallState.categories.test(InstanceCategories::Hidden);
     m_layerDraw.pShader = &shader;
     m_layerDraw.pixelHash = pixelHash;
@@ -4225,11 +4241,17 @@ namespace dxvk {
     if (m_layerRetryFrame != m_d3d9FrameIndex) {
       m_layerRetryFrame = m_d3d9FrameIndex;
       m_layerRetries = {};
+      m_detailRecipes = 0;
     }
     const uint32_t learned = family.keys.learned ? 1u : 0u;
     const bool retry = pRecipe != nullptr && !pRecipe->recipe.valid && pRecipe->recipe.step >= 3 && pRecipe->tries < kLayerRecipeTries &&
                        m_layerRetries[learned] < (learned ? kLayerRetriesPerFrame : 1u);
 
+    if (pRecipe == nullptr && detailOnly && ++m_detailRecipes > kDetailRecipesPerFrame) {
+      // A later frame works it out. Until then the draw keeps its material.
+      m_layerRecipeCount = m_layerRecipeCount - familySize + family.recipes.size();
+      return;
+    }
     if (pRecipe == nullptr) {
       constexpr size_t kMaxRecipes = 1 << 14;
       if (m_layerRecipeCount >= kMaxRecipes) {
@@ -4754,6 +4776,11 @@ namespace dxvk {
       state.keepsBakedGround = false;
     };
     const DxsoLayerRecipe* pRecipe = m_layerDraw.pRecipe;
+    const bool paintWithDetail = WorldSpaceCapture::layersFromDetailTextures() && pRecipe != nullptr && !m_worldSpaceDraw.vertexColor.color &&
+                                 dxsoLayerIsPaintWithDetail(m_layerDraw.pShader->shader, *pRecipe);
+    if (m_layerDraw.detailOnly && !paintWithDetail) {
+      return;
+    }
     // Layers have no place for a tint from the vertices, which the material of one texture applies.
     const bool tintedAlone = WorldSpaceCapture::layersFromVertexWeights() && m_worldSpaceDraw.vertexColor.color && pRecipe != nullptr &&
                              pRecipe->layerCount == 1 && pRecipe->detail < 0;
@@ -4817,8 +4844,9 @@ namespace dxvk {
         }
       }
     } else {
-      // One paint: with a detail whose gain follows the normal it gates itself on walls; otherwise only on ground.
-      layered = (pRecipe->detail >= 0 && pRecipe->detailForm.gainInput >= 0) || ground;
+      // One paint: with a detail whose gain follows the normal it gates itself on walls. With another detail only on ground,
+      // unless rtx.worldSpaceCapture.layersFromDetailTextures asks for it everywhere.
+      layered = (pRecipe->detail >= 0 && pRecipe->detailForm.gainInput >= 0) || ground || paintWithDetail;
     }
     if (!layered) {
       ++m_layerCensus.colourOnly;
@@ -6744,8 +6772,10 @@ namespace dxvk {
       }
       return true;
     }
-    if (pTarget == nullptr || !m_activePresentParams.has_value() || !isRenderTargetPrimary(*m_activePresentParams, pTarget->Desc()) ||
-        !isPictureCopy(drawContext)) {
+    if (pTarget == nullptr || !m_activePresentParams.has_value() || !isRenderTargetPrimary(*m_activePresentParams, pTarget->Desc())) {
+      return false;
+    }
+    if (!isPictureCopy(drawContext) || copiesInterface(pTarget->remixResourceId)) {
       return false;
     }
     if (m_scenePicture.covered(pTarget->remixResourceId)) {
@@ -6763,6 +6793,21 @@ namespace dxvk {
                                m_rtxInjectTriggered ? ", after the ray traced image of this frame)" : ")"));
     }
     return true;
+  }
+
+  bool D3D9Rtx::copiesInterface(uint64_t target) {
+    bool interfaceOnly = false;
+    for (const uint32_t stage : bit::BitMask(m_parent->m_psShaderMasks.samplerMask & m_parent->m_activeTextures)) {
+      const D3D9CommonTexture* pTexture = stage < SamplerCount && d3d9State().textures[stage] != nullptr ? GetCommonTexture(d3d9State().textures[stage]) : nullptr;
+      if (pTexture == nullptr || !pTexture->IsRenderTarget() || pTexture->IsDepthStencil()) {
+        continue;
+      }
+      if (!m_scenePicture.interfaceCopied(pTexture->remixResourceId, target)) {
+        return false;
+      }
+      interfaceOnly = true;
+    }
+    return interfaceOnly;
   }
 
   void D3D9Rtx::noteScenePicture(const DrawContext& drawContext) {
@@ -6879,7 +6924,19 @@ namespace dxvk {
 
     // What the game draws over a picture it saved of its scene, as behind a menu, is no part of the ray traced scene.
     if (WorldSpaceCapture::gameScreenEffects() && drawsOverSavedPicture(drawContext)) {
+      // An effect that writes its result back over the scene looks the same, and a pass that marks an object can follow it.
+      if (m_rtxInjectTriggered) {
+        noteSecondDrawings(drawContext);
+      }
       m_reportExit = ReportExit::SavedPicture;
+      flags = PrepareDrawFlag::PreserveDrawCallAndItsState;
+      return false;
+    }
+
+    if (WorldSpaceCapture::gameScreenEffects() && !m_rtxInjectTriggered && !d3d9State().renderStates[D3DRS_ZENABLE] &&
+        d3d9State().renderTargets[kRenderTargetIndex] != nullptr &&
+        m_scenePicture.holdsInterface(d3d9State().renderTargets[kRenderTargetIndex]->GetCommonTexture()->remixResourceId)) {
+      m_reportExit = ReportExit::Ui;
       flags = PrepareDrawFlag::PreserveDrawCallAndItsState;
       return false;
     }
@@ -7032,6 +7089,16 @@ namespace dxvk {
       return false;
     }
 
+    if (triggerRtxInjection && WorldSpaceCapture::gameScreenEffects() &&
+        (m_offscreenSceneTarget == nullptr || m_scenePicture.awaitsObject())) {
+      const D3D9CommonTexture* pTarget = d3d9State().renderTargets[kRenderTargetIndex]->GetCommonTexture();
+      if (!pTarget->Desc()->IsBackBuffer && m_scenePicture.interfaceForObject(pTarget->remixResourceId)) {
+        ONCE(Logger::info("[ScenePicture] the game draws interface into a texture for an object that follows, which does not end the scene"));
+        flags = PrepareDrawFlag::PreserveDrawCallAndItsState;
+        return false;
+      }
+    }
+
     if (triggerRtxInjection) {
       // Bind all resources required for this drawcall to context first (i.e. render targets)
       m_parent->PrepareDraw(drawContext.PrimitiveType);
@@ -7083,10 +7150,10 @@ namespace dxvk {
       : reinterpret_cast<uint64_t>(vertexContext[0].pVBO);
     const uint64_t sourceVersion = indexContext.ibo != nullptr
       ? indexContext.ibo->remixContentVersion : vertexContext[0].pVBO->remixContentVersion;
-    // Copies of one skinned model share their index range and often their placement. Their first bones tell them apart.
+    // Copies of one skinned model share their index range and often their placement. Their first bone tells them apart.
     const DxsoCtab::Constant* pBones = vertexPlan().pBones;
     const uint64_t bones = pBones != nullptr
-      ? XXH3_64bits(&d3d9State().vsConsts.fConsts[pBones->registerIndex], boneKeyRegisters(*pBones) * sizeof(Vector4)) : 0;
+      ? XXH3_64bits(&d3d9State().vsConsts.fConsts[pBones->registerIndex], arrayKeyRegisters(*pBones, pBones) * sizeof(Vector4)) : 0;
     const uint64_t parts[] = { source, sourceVersion,
       uint64_t(indexContext.indexType), uint64_t(int64_t(drawContext.BaseVertexIndex)), drawContext.StartIndex,
       drawContext.PrimitiveCount, uint64_t(drawContext.PrimitiveType), place, bones };
@@ -7248,7 +7315,7 @@ namespace dxvk {
         !draw.water && draw.instancedStreams == 0;
       // A multiplied pass changes what the passes after it do. An untextured pass is known by the passes of other draws,
       // unless it is a plain layer.
-      const bool standsAlone = followsPasses && passBlend(rs) != ShaderPassBlend::Modulate && !draw.glowOnly &&
+      const bool standsAlone = followsPasses && passBlend(rs) != ShaderPassBlend::Modulate && !draw.possibleBase &&
         (!m_untexturedDraw || (rs[D3DRS_ALPHABLENDENABLE] && !rs[D3DRS_ZWRITEENABLE] && !addsOnlyReflection()));
       const bool writesDepth = rs[D3DRS_ZENABLE] && rs[D3DRS_ZWRITEENABLE];
       if (((placedAlone && standsAlone) || unchanged_draw::endsAnywhere(end)) && rs[D3DRS_CLIPPLANEENABLE] == 0 &&
@@ -7297,9 +7364,15 @@ namespace dxvk {
     // held only its light is multiplied over it the same way, and stays.
     if (followsPasses && !m_untexturedDraw && passBlend(d3d9State().renderStates) == ShaderPassBlend::Modulate) {
       const ShaderLightingSurface& surface = lightingSurface();
-      if (surface.glowShader != 0) {
+      // A pass that read only the alpha of the very texture that is multiplied over it held the light.
+      const uint32_t paintStage = surface.possibleBaseShader != 0 && surface.readsAlphaOnly ? findAlbedoStage() : kNoAlbedoStage;
+      const D3D9CommonTexture* pPaint = paintStage < caps::MaxTexturesPS && d3d9State().textures[paintStage] != nullptr
+        ? GetCommonTexture(d3d9State().textures[paintStage]) : nullptr;
+      const bool sameTexture = pPaint != nullptr && std::find(surface.alphaOnlyTextures.begin(), surface.alphaOnlyTextures.end(),
+                                                              pPaint->remixResourceId) != surface.alphaOnlyTextures.end();
+      if (surface.possibleBaseShader != 0 && (!surface.readsAlphaOnly || sameTexture)) {
         m_paintedLater.insert(meshRangeKey(vertexContext, drawContext));
-        m_paintedLaterShaders.insert(surface.glowShader);
+        m_paintedLaterShaders.insert(surface.possibleBaseShader);
       }
       // A surface that was drawn without a texture so far gets its texture here. It is noted even where this pass is
       // left out below, so that the next frame holds the untextured pass back and shows this one.
@@ -7324,15 +7397,23 @@ namespace dxvk {
       const uint64_t surfaceParts[2] = { rangeKey, placementKey(m_worldSpaceDraw.placement) };
       const XXH64_hash_t surfaceKey = XXH3_64bits(surfaceParts, sizeof(surfaceParts));
       const XXH64_hash_t pixelShader = d3d9State().pixelShader != nullptr ? d3d9State().pixelShader->GetCommonShader()->GetBytecodeHash() : 0;
-      if (!m_untexturedDraw && followsPasses && opaqueWithDepth && rangeKey != 0 &&
-          glowsOnly(*d3d9State().pixelShader->GetCommonShader())) {
+      const PossibleBase possibleBase = !m_untexturedDraw && followsPasses && opaqueWithDepth && rangeKey != 0
+        ? canBeLightingBase(*d3d9State().pixelShader->GetCommonShader()) : PossibleBase();
+      if (possibleBase) {
         ShaderLightingSurface& surface = lightingSurface();
-        surface.glowShader = pixelShader;
-        m_worldSpaceDraw.glowOnly = true;
-        m_glowRanges.insert(rangeKey);
-        // A mesh seen for the first time follows what its shader did on others, so its glow never shows for a frame.
+        surface.possibleBaseShader = pixelShader;
+        surface.readsAlphaOnly = !possibleBase.glowsOnly;
+        surface.alphaOnlyTextures.fill(0);
+        for (const uint32_t stage : bit::BitMask(surface.readsAlphaOnly ? possibleBase.alphaOnly : 0u)) {
+          if (stage < surface.alphaOnlyTextures.size() && d3d9State().textures[stage] != nullptr) {
+            surface.alphaOnlyTextures[stage] = GetCommonTexture(d3d9State().textures[stage])->remixResourceId;
+          }
+        }
+        m_worldSpaceDraw.possibleBase = true;
+        m_possibleBaseRanges.insert(rangeKey);
+        // A mesh seen for the first time follows what its shader did on others, so its light never shows for a frame.
         if (m_paintedLaterPrevious.count(rangeKey) != 0 ||
-            (m_paintedLaterShaders.count(pixelShader) != 0 && m_glowRangesPrevious.count(rangeKey) == 0)) {
+            (m_paintedLaterShaders.count(pixelShader) != 0 && m_possibleBaseRangesPrevious.count(rangeKey) == 0)) {
           noteLightingBase(surface);
           surface.passes.noteLightingBase();
           ++m_shaderLightPassesReplaced;
@@ -7597,10 +7678,10 @@ namespace dxvk {
     // another placement or with other bones are separate meshes and are all kept.
     if (m_worldSpaceDraw.active && WorldSpaceCapture::skipRepeatPasses()) {
       // Instances of one skinned model share a mesh range and differ only in their bones, which a shader keeps in its
-      // largest constant array. Its first bones tell the instances apart and match across the passes of one instance.
+      // largest constant array. Its first bone tells the instances apart and matches across the passes of one instance.
       XXH64_hash_t boneKey = kEmptyHash;
       if (const DxsoCtab::Constant* pBones = vertexPlan().pLargestArray; pBones != nullptr && pBones->registerIndex < caps::MaxFloatConstantsVS) {
-        boneKey = XXH3_64bits(&d3d9State().vsConsts.fConsts[pBones->registerIndex], boneKeyRegisters(*pBones) * sizeof(Vector4));
+        boneKey = XXH3_64bits(&d3d9State().vsConsts.fConsts[pBones->registerIndex], arrayKeyRegisters(*pBones, vertexPlan().pBones) * sizeof(Vector4));
       }
       const XXH64_hash_t rangeKey = meshRangeKey(vertexContext, drawContext);
       const uint64_t meshParts[2] = { rangeKey, boneKey };
@@ -10875,12 +10956,16 @@ namespace dxvk {
     return (meshSamplers->second & samplers) != 0 ? stage : kNoAlbedoStage;
   }
 
-  bool D3D9Rtx::glowsOnly(const D3D9CommonShader& shader) {
-    const auto [entry, added] = m_glowOnlyShaders.try_emplace(shader.GetBytecodeHash(), false);
+  D3D9Rtx::PossibleBase D3D9Rtx::canBeLightingBase(const D3D9CommonShader& shader) {
+    const auto [entry, added] = m_possibleBaseShaders.try_emplace(shader.GetBytecodeHash());
     if (added) {
       const DxsoInputReach& reach = shader.GetInputReach();
-      const uint32_t paints = shader.GetSamplerRoles().colorMask & ~shader.GetSamplerRoles().normalMask;
-      entry->second = reach.valid && paints != 0 && shader.GetSamplerRoles().normalMask != 0 && dxsoMostLitSamplers(reach, paints) == 0;
+      const auto& roles = shader.GetSamplerRoles();
+      const uint32_t paints = roles.colorMask & ~roles.normalMask;
+      if (reach.valid && paints != 0 && roles.normalMask != 0) {
+        entry->second.glowsOnly = dxsoMostLitSamplers(reach, paints) == 0;
+        entry->second.alphaOnly = dxsoAlphaOnlySamplers(reach) & ~roles.normalMask;
+      }
     }
     return entry->second;
   }
@@ -16987,7 +17072,7 @@ namespace dxvk {
     entry.matrix = *pMatrix;
     if (const DxsoCtab::Constant* pBones = plan.pLargestArray; pBones != nullptr && pBones->registerIndex < caps::MaxFloatConstantsVS) {
       entry.boneFirst = pBones->registerIndex;
-      entry.boneCount = boneKeyRegisters(*pBones);
+      entry.boneCount = arrayKeyRegisters(*pBones, plan.pBones);
     }
     return entry;
   }
@@ -17585,7 +17670,7 @@ namespace dxvk {
         !capture.stableRegisters.empty()) {
       return "placed by the camera";
     }
-    if (capture.glowOnly || capture.paintMixRepeat || capture.water || capture.instancedStreams != 0) {
+    if (capture.possibleBase || capture.paintMixRepeat || capture.water || capture.instancedStreams != 0) {
       return "part of another draw's surface, water or instanced";
     }
     if (capture.check != nullptr || capture.upFacing != nullptr) {
@@ -18894,8 +18979,8 @@ namespace dxvk {
     m_untexturedRangesPrevious = std::move(m_untexturedRanges);
     m_instanceDataPrevious = std::move(m_instanceDataCurrent);
     m_instanceDataCurrent.clear();
-    m_glowRangesPrevious = std::move(m_glowRanges);
-    m_glowRanges.clear();
+    m_possibleBaseRangesPrevious = std::move(m_possibleBaseRanges);
+    m_possibleBaseRanges.clear();
     m_paintedLaterPrevious = std::move(m_paintedLater);
     m_paintedLater.clear();
     m_untexturedRanges.clear();

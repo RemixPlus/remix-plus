@@ -170,6 +170,62 @@ namespace {
     require(!picture.isEarlyPass(kPass), "the option off ends that at once");
   }
 
+  // One frame of a game that takes the picture for behind an object, draws the interface for the object's screen into a
+  // texture, brings the picture back and draws the object. With blur, it blurs its scene before it takes the picture: that
+  // starts with a pass that reads the scene and ends with one that covers it.
+  bool playObjectWithScreenFrame(ScenePicture& picture, bool blur) {
+    constexpr uint64_t kBlurPass = kPass + 1;
+    picture.sceneDrawn(kScene);
+    bool injected = false;
+    const auto read = [&](uint64_t pass) {
+      if (injected) {
+        return;
+      }
+      if (picture.isEarlyPass(pass)) {
+        picture.passedEarly(pass);
+      } else {
+        picture.injected(pass);
+        injected = true;
+      }
+    };
+    if (blur) {
+      read(kBlurPass);
+      picture.covered(kScene);
+    }
+    read(kPass);
+    if (!injected) {
+      require(picture.interfaceForObject(kOther), "interface for the object's screen does not end the scene");
+      require(picture.holdsInterface(kOther), "and the texture holds interface");
+      require(!picture.interfaceForObject(kScene), "interface over the scene itself still ends it");
+    }
+    picture.cleared(kScene);
+    picture.covered(kScene);
+    if (picture.overSavedPicture()) {
+      picture.objectDrawnOverPicture(kScene);
+      picture.endFrame();
+      return false;
+    }
+    const bool inScene = !injected && picture.objectsInScene();
+    if (!injected) {
+      picture.sceneDrawn(kScene);
+      require(!picture.interfaceForObject(kOther), "interface after the object ends the scene");
+      require(!picture.isEarlyPass(kPass + 2), "with the object drawn, a pass that reads the scene brings the image in");
+    }
+    picture.endFrame();
+    return inScene;
+  }
+
+  void testObjectWithScreen(bool blur) {
+    ScenePicture picture;
+    picture.followLivePictures(true);
+    playFrame(picture);
+    require(!playObjectWithScreenFrame(picture, blur), "one frame can be a menu that opens");
+    require(!playObjectWithScreenFrame(picture, blur), "the second frame in a row shows a live picture");
+    for (uint32_t frame = 0; frame < 6; ++frame) {
+      require(playObjectWithScreenFrame(picture, blur), "from then on the object is in the scene in every frame");
+    }
+  }
+
   void testObjectParts() {
     ScenePicture picture;
     require(!picture.isNewObjectPart(7), "without an object nothing is a part of one");
@@ -233,7 +289,8 @@ namespace {
   }
 
   // A frame that draws parts 1 to 3 into kOther, then parts firstInScene to 6 into the scene, and reads kOther at the end.
-  bool playMarkedFrame(ScenePicture& picture, uint64_t firstInScene) {
+  // With effect, a pass writes its result back over the scene before that.
+  bool playMarkedFrame(ScenePicture& picture, uint64_t firstInScene, bool effect = false) {
     for (uint64_t part = 1; part <= 3; ++part) {
       drawPart(picture, kOther, part);
       // The game lays the depth down first.
@@ -246,6 +303,10 @@ namespace {
     }
     require(!picture.readAfterScene(kOther), "a pass before the image is in says nothing");
     picture.injected(kPass);
+    if (effect) {
+      picture.covered(kScene);
+      require(picture.overSavedPicture(), "the effect's result counts as a picture the game made from its scene");
+    }
     const bool found = picture.readAfterScene(kOther);
     picture.readAfterScene(kOther);
     require(!picture.readAfterScene(kScene), "the scene's picture is no second drawing of itself");
@@ -267,6 +328,9 @@ namespace {
     playFrame(picture);
     require(!playMarkedFrame(picture, 3), "a target whose objects are mostly missing in the scene is no second drawing");
     require(!picture.holdsSecondDrawing(kOther), "so it stays a part of the scene");
+    playFrame(picture);
+    require(playMarkedFrame(picture, 1, true), "an effect that goes back over the scene hides no marked object");
+    require(!playMarkedFrame(picture, 1, true) && picture.holdsSecondDrawing(kOther), "and the object stays marked behind it");
   }
 
   void testSecondDrawingOfEverything() {
@@ -298,6 +362,33 @@ namespace {
     picture.endFrame();
     require(!picture.holdsSecondDrawing(kOther), "nor in the frame after");
   }
+
+  // A device's screen is drawn into a texture of the screen's size and copied to another one, then comes a live scene.
+  void testInterfaceBeforeScene() {
+    ScenePicture picture;
+    playFrame(picture);
+    for (uint32_t frame = 0; frame < 3; ++frame) {
+      require(picture.interfaceForObject(kOther), "interface before the scene does not end it");
+      require(picture.interfaceCopied(kOther, kSaved), "a copy of interface is interface");
+      require(picture.interfaceCopied(kSaved, kScreen), "and so is a copy of that");
+      require(picture.holdsInterface(kOther) && picture.holdsInterface(kSaved), "both textures hold interface");
+      require(!picture.holdsInterface(kScene), "the picture of the scene does not");
+      require(!picture.overSavedPicture(), "it is no saved picture of the scene");
+      picture.sceneDrawn(kScene);
+      require(!picture.interfaceForObject(kOther), "interface after the scene ends it, whatever its target");
+      require(!picture.interfaceCopied(kScene, kSaved), "a copy of the scene is no interface");
+      picture.injected(0);
+      picture.endFrame();
+    }
+    require(!picture.interfaceCopied(kOther, kSaved), "each frame starts without interface");
+
+    require(!picture.interfaceForObject(kScene), "what goes into the known picture of the scene still ends it");
+    picture.interfaceForObject(kOther);
+    picture.interfaceCopied(kOther, kSaved);
+    picture.covered(kScene);
+    require(picture.overSavedPicture(), "a menu that then shows a saved picture is still told");
+    require(!picture.interfaceForObject(kOther), "and nothing before a scene is looked for over it");
+  }
 }
 
 int main() {
@@ -307,12 +398,15 @@ int main() {
     testMenuStays();
     testEarlyPass();
     testObjectOverLivePicture();
+    testObjectWithScreen(false);
+    testObjectWithScreen(true);
     testObjectParts();
     testPictureWithoutObject();
     testOffsetPicture();
     testSecondDrawing();
     testSecondDrawingOfEverything();
     testSceneMovesIntoMarkedTarget();
+    testInterfaceBeforeScene();
   } catch (const std::exception& e) {
     std::cerr << "FAILED: " << e.what() << std::endl;
     return 1;

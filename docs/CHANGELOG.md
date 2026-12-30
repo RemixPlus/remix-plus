@@ -41,6 +41,36 @@ Since "Resolution changes free the old frame images first" the lens code registe
 - Options: none.
 - Commits: the commit that adds this entry.
 
+### Replacement meshes keep their own normals under generated smooth normals
+A mesh replacement took over the Smooth Normals category of the draw it replaces, so the runtime generated new normals over the ones its author made. With `rtx.worldSpaceCapture.smoothNormals` (on by default) that reached every replacement of a captured draw without normals, and round shapes got hard edges. A replacement with normals now keeps them, unless it sets the category itself.
+- Docs: [WorldSpaceShaderCapture.md](../documentation/WorldSpaceShaderCapture.md)
+
+### Armour parts on a single bone no longer vanish indoors
+A game that draws light first and textures later needs each pass matched to its wearer. The match read the first four bones, but a part that hangs on one bone, such as a chest plate, leaves the others as an earlier draw set them. Its passes then no longer matched, and the part flickered or was missing. The match now reads the first bone alone.
+- Docs: [WorldSpaceShaderCapture.md](../documentation/WorldSpaceShaderCapture.md)
+
+### Skin stays its own colour under a second lamp
+A game can draw a surface's light first, tinted by a small helper texture, and multiply the surface's own texture over it in a later pass. With `rtx.worldSpaceCapture.skipRepeatPasses` the first pass was taken for the whole surface, so people's skin turned nearly black as soon as a lamp such as the player's own light reached them. A first pass that reads a texture only for its alpha now counts as light when that same texture is multiplied over it.
+- Docs: [WorldSpaceShaderCapture.md](../documentation/WorldSpaceShaderCapture.md)
+
+## 2026-12-28
+
+### Marked objects keep their outline behind an effect that writes over the scene
+Some mods write a bloom straight back into the scene's picture. With `rtx.worldSpaceCapture.gameScreenEffects` that counted as a saved picture, and the passes after it were no longer checked for the second drawing of a marked object, so its coloured outline was missing. They are checked now.
+- Docs: [WorldSpaceShaderCapture.md](../documentation/WorldSpaceShaderCapture.md)
+
+### Objects over a live picture no longer flicker
+With `rtx.worldSpaceCapture.objectsOverLivePicture`, a game that blurs the scene before it shows it behind an object read the scene in two passes, and the interface for the object's own screen was drawn between the picture and the object. Either brought the ray traced image in before the object was drawn, so the object was found and lost again every third frame, and the picture behind it changed between blurred and sharp. Both now wait for the object.
+- Docs: [WorldSpaceShaderCapture.md](../documentation/WorldSpaceShaderCapture.md)
+
+### The world stays when a game draws its interface first
+Some games and mods draw the screen of a device the player holds into a texture of the screen's size and the world after it. With `rtx.worldSpaceCapture.gameScreenEffects` that interface ended the scene before anything was in it, and a copy of it counted as a saved picture of the world. The world was then missing in part or drawn by the game itself, without ray tracing. Interface that goes into a texture before the frame's first scene draw now ends nothing.
+- Docs: [WorldSpaceShaderCapture.md](../documentation/WorldSpaceShaderCapture.md)
+
+### A game's own screenshots work through the bridge
+A game that locks the back buffer to save a screenshot got an empty picture. The bridge option that fetches the rendered picture did not help, because the client locked the surface before it filled the copy, and the second lock was refused. The copy is now filled first.
+- Options: `client.enableBackbufferCapture` in `bridge.conf` works again (default off).
+
 ## 2026-12-27
 
 ### Remix lets go of the graphics device when the game does
@@ -48,6 +78,15 @@ When a Direct3D 9 game released its device, to quit or to make a new one, the Re
 - Options: none.
 - From upstream b5376509ad9 and d4181f42f38, with an order for the parts that only Remix Plus has.
 - Commits: the commit that adds this entry.
+
+### Faint glows stay faint
+Games add glows to a finished, gamma encoded picture, where an opacity of 10 % is hardly visible. The renderer adds light, so the same opacity looked about a third as bright as a solid layer, and the soft glow around a muzzle flash turned into a bright disc. The opacity of such layers can now fade as it does in the game's picture. On view models these layers also followed the rule for lit screens, which has no upper limit; with the option on they stay at the level of other effects.
+- Options: added `rtx.hostCalibration.emissiveBlendsFadeInGamma` (default off).
+
+### Distant ground shows the game's grain
+Games draw distant land as one picture per block and multiply it by a small repeating grain texture. World-space capture showed the picture alone, so the land looked smooth and blurry. The shader layers now also handle one texture times a detail texture that repeats more often, without the automatic camera. They follow coordinates that the pixel shader scales itself, and leave out a texture that the draw's constants hide. It is preset-independent, because it shows what the game shows.
+- Options: added `rtx.worldSpaceCapture.layersFromDetailTextures` (default off).
+- Docs: [ShaderLayers.md](../documentation/ShaderLayers.md)
 
 ### No more pale squares in the haze of closed rooms and caves
 In a closed place one sky ray in thousands finds a crack between two walls or rocks. With the bright day outside, that one spot of the v3 haze became a pale square for half a second. Air that sees less than 15 % of the sky now fades to seeing none. Air under trees, in doorways and by windows sees more than that and keeps its light. It is preset-independent, because it corrects the picture.
