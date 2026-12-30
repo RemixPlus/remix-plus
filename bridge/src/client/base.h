@@ -353,6 +353,7 @@ protected:
   D3DBase(T* pD3DObject, IUnknown* pParent)
     : D3DRefCounted(*static_cast<RefCountType*>(this),
                     DeleterType([this]() { destroy(); }))
+    , RefCountType(0)
     , m_pParent(pParent)
     , m_type(toD3D9ObjectType<T>())
     , m_standalone(true)
@@ -366,6 +367,7 @@ protected:
   template<typename ContainerType>
   D3DBase(T* pD3DObject, IUnknown* const pDevice, ContainerType* pContainer)
     : D3DRefCounted(*pContainer)
+    , RefCountType(0)
     , m_pParent(pContainer)
     , m_type(toD3D9ObjectType<T>())
     , m_standalone(false)
