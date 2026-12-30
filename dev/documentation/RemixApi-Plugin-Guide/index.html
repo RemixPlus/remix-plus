@@ -2386,6 +2386,8 @@
       
         
       
+        
+      
     
     
     
@@ -2511,6 +2513,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -6043,7 +6073,7 @@ client forwards:</p>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>CreateMaterial</code>, <code>DestroyMaterial</code>, <code>CreateTexture</code>, <code>DestroyTexture</code>, <code>CreateMesh</code>, <code>CreateMeshBatched</code>, <code>DestroyMesh</code>, <code>SetupCamera</code>, <code>SetCameraMediumMaterial</code>, <code>DrawInstance</code>, <code>CreateLight</code>, <code>DestroyLight</code>, <code>DrawLightInstance</code>, <code>UpdateLightDefinition</code>, <code>AutoInstancePersistentLights</code>, <code>SetConfigVariable</code>, <code>SetGameValue</code></td>
+<td style="text-align: left;"><code>CreateMaterial</code>, <code>DestroyMaterial</code>, <code>CreateTexture</code>, <code>DestroyTexture</code>, <code>CreateMesh</code>, <code>CreateMeshBatched</code>, <code>DestroyMesh</code>, <code>SetupCamera</code>, <code>SetCameraMediumMaterial</code>, <code>DrawInstance</code>, <code>CreateLight</code>, <code>DestroyLight</code>, <code>DrawLightInstance</code>, <code>UpdateLightDefinition</code>, <code>AutoInstancePersistentLights</code>, <code>SetConfigVariable</code>, <code>SetGameValue</code>, <code>SetWaterSim</code>, <code>AddWaterDisturbance</code></td>
 <td style="text-align: left;">Forwarded. The client checks a few arguments and returns without waiting for the server, so a failure on the server shows only in the server's log. <code>UpdateLightDefinition</code> forwards every light shape, as <code>CreateLight</code> does.</td>
 </tr>
 <tr>
@@ -6795,6 +6825,10 @@ bits:</p>
 <tr>
 <td style="text-align: left;"><code>TERRAIN</code>, <code>ANIMATED_WATER</code></td>
 <td style="text-align: left;">Terrain blends and water surfaces.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SLUDGE</code></td>
+<td style="text-align: left;">An opaque layer that floats on water, such as slime or duckweed, and that disturbances open while the <a href="../WaterSimulation/">water simulation</a> runs. From API 1.26.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>VIEWER_LIT</code></td>

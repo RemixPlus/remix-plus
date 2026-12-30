@@ -2386,6 +2386,8 @@
       
         
       
+        
+      
     
     
     
@@ -2511,6 +2513,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -5781,6 +5811,17 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   See <code>docs/RemixApi.md</code>, "Updates and config layers through the bridge".</li>
 </ul>
 <ul>
+<li>2026-12-26: version 1.26.0, the water simulation. 1.23 to 1.25 belong to the Fallout 4 and Skyrim lines. The slot
+  after <code>DrawParticleBatch</code> is the one of their <code>SetFogVolumes</code> (1.25) and stays null here
+  (<code>ReservedSetFogVolumes</code>). Then two interface slots at the end of the table,
+  also as exports: <code>SetWaterSim</code> with <code>remixapi_WaterSimInfo</code> (<code>REMIXAPI_STRUCT_TYPE_WATER_SIM_INFO</code>
+  = 0x4E560108) and <code>AddWaterDisturbance</code> with <code>remixapi_WaterDisturbanceInfo</code>
+  (<code>REMIXAPI_STRUCT_TYPE_WATER_DISTURBANCE_INFO</code> = 0x4E560109). The category bit
+  <code>REMIXAPI_INSTANCE_CATEGORY_BIT_SLUDGE</code> (<code>1u &lt;&lt; 27</code>), which was still free. From NVIDIA's
+  <code>878b12bc5e9</code> and <code>a5894ee531d</code>, whose header has the struct types 30 and 31. The 32-bit bridge
+  forwards both functions. <code>remix.h</code> has <code>remix::WaterSimInfo</code>, <code>remix::WaterDisturbanceInfo</code>,
+  <code>Interface::SetWaterSim</code> and <code>Interface::AddWaterDisturbance</code>. See <code>docs/RemixApi.md</code>,
+  "Water simulation".</li>
 <li>2026-12-26: version 1.22.0, the look of water. The flat struct
   <code>remixapi_MaterialInfoTranslucentAnimatedNormalEXT</code>
   (<code>REMIXAPI_STRUCT_TYPE_MATERIAL_INFO_TRANSLUCENT_ANIMATED_NORMAL_EXT</code> = 0x4E56100C,
@@ -5795,8 +5836,8 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   the flag, and through the 32-bit bridge it reaches the runtime as before. See
   <code>docs/RemixApi.md</code>, "Dielectric specular".</li>
 <li>2026-12-26: version 1.22.0, <code>REMIXAPI_INSTANCE_CATEGORY_BIT_VIEWER_LIT</code> (<code>1u &lt;&lt; 31</code>): the
-  instance gets the light of <code>rtx.hostCalibration.viewerLight</code>, which is off by default. It is
-  the last free category bit. An older runtime ignores it. The 32-bit bridge forwards the
+  instance gets the light of <code>rtx.hostCalibration.viewerLight</code>, which is off by default. An
+  older runtime ignores it. The 32-bit bridge forwards the
   category flags as they are.</li>
 <li>2026-12-26: version 1.22.0, the falloff of a light. The flat struct
   <code>remixapi_LightInfoFalloffEXT</code> (<code>REMIXAPI_STRUCT_TYPE_LIGHT_INFO_FALLOFF_EXT</code> = 0x4E561011),

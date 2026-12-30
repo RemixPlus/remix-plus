@@ -2386,6 +2386,8 @@
       
         
       
+        
+      
     
     
     
@@ -2511,6 +2513,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documentation/WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -5940,8 +5970,8 @@
 <td><code>878b12bc5</code></td>
 <td>11-09</td>
 <td>Water simulation and water POM silhouettes</td>
-<td>maybe</td>
-<td>Multi-day port across the resolver and our slim variants.</td>
+<td>ported (2026-12-26)</td>
+<td>Branch <code>feat/20261226-water-simulation</code>, in G-buffer kernels of its own so that no other kernel changes. Left out: <code>silhouettesBehindTranslucency</code> (SCCR has its own silhouettes), the <code>dryUnderWater</code> geometry flag (no free bit, and it adds code to the indirect integrator), the image test app. See <a href="../../documentation/WaterSimulation/">WaterSimulation.md</a>.</td>
 </tr>
 <tr>
 <td><code>693b787e2</code></td>
@@ -6551,7 +6581,7 @@
 <td>11-30</td>
 <td>Motion vectors for displaced POM surfaces</td>
 <td>covered (SCCR mode only)</td>
-<td>Covered only in SCCR mode (<code>rtx.displacement.mode</code> = SCCR, the default): our SCCR depth offset (<code>rtx.displacement.enableDepthOffset</code>, default on) already writes depth and motion vectors at the relief point, and its distance divides by the parallax frame's own height rate, which is upstream's <code>pomHeightRate</code> fix. RaymarchPOM and QuadtreePOM, which upstream's fix targets, still write depth and motion at the mesh here. Upstream's change repairs its <code>pomRayDistance</code> from <code>878b12bc5</code> (not ported); the raymarch return-value change is dead code here, since only SCCR reads the hit depth. Unlike upstream, which keeps linear view Z at the mesh hit (its passes invert it to get the virtual hit distance), we also move linear view Z to the relief point; a later port of upstream's PSR or reconstruction code must not assume mesh-depth view Z. Recorded on <code>port/20261210-pom-motion-vectors</code>.</td>
+<td>Covered only in SCCR mode (<code>rtx.displacement.mode</code> = SCCR, the default): our SCCR depth offset (<code>rtx.displacement.enableDepthOffset</code>, default on) already writes depth and motion vectors at the relief point, and its distance divides by the parallax frame's own height rate, which is upstream's <code>pomHeightRate</code> fix. RaymarchPOM and QuadtreePOM, which upstream's fix targets, still write depth and motion at the mesh here. Upstream's change repairs its <code>pomRayDistance</code> from <code>878b12bc5</code> (that part is not ported); the raymarch return-value change is dead code here, since only SCCR reads the hit depth. Unlike upstream, which keeps linear view Z at the mesh hit (its passes invert it to get the virtual hit distance), we also move linear view Z to the relief point; a later port of upstream's PSR or reconstruction code must not assume mesh-depth view Z. Recorded on <code>port/20261210-pom-motion-vectors</code>.</td>
 </tr>
 <tr>
 <td><code>2341b1cc0b4</code></td>
@@ -6714,8 +6744,8 @@
 <td><code>63e281adc06</code></td>
 <td>12-18</td>
 <td>Water simulation and POM silhouette fixes, indirect sky through a medium</td>
-<td>taken in parts → PR #147</td>
-<td>Only the <code>integrator_indirect.slangh</code> hunk. The rest fixes <code>878b12bc5</code>, which we do not have.</td>
+<td>ported</td>
+<td>The <code>integrator_indirect.slangh</code> hunk with PR #147, the two water silhouette fixes with the water simulation (2026-12-26). Its fix of the POM silhouettes behind translucency has nothing to fix here.</td>
 </tr>
 <tr>
 <td><code>4a121594d35</code></td>
@@ -6778,14 +6808,14 @@
 <td>12-15</td>
 <td>POM silhouettes behind translucency, depth scale</td>
 <td>skip</td>
-<td>We use SCCR and have none of these options. Goes with <code>878b12bc5</code>.</td>
+<td>POM silhouettes behind translucency and the depth scale belong to upstream's POM modes. SCCR's optional shell march finds its own silhouettes, also behind water.</td>
 </tr>
 <tr>
 <td><code>a5894ee531d</code></td>
 <td>12-18</td>
 <td>Water disturbance API</td>
-<td>skip</td>
-<td>We have no water simulation. Goes with <code>878b12bc5</code>.</td>
+<td>ported (2026-12-26)</td>
+<td>With the water simulation, as Remix API 1.26: own struct types (<code>0x4E560108</code>, <code>0x4E560109</code>) instead of upstream's 30 and 31.</td>
 </tr>
 <tr>
 <td><code>30ba63b461f</code></td>
@@ -7330,8 +7360,8 @@
 <td><code>878b12bc5</code></td>
 <td>11-09</td>
 <td>Water simulation and water POM silhouettes</td>
-<td>still maybe</td>
-<td>58 files, about 3,000 lines. A project of its own, or not at all.</td>
+<td>ported (2026-12-26)</td>
+<td>Branch <code>feat/20261226-water-simulation</code>, in G-buffer kernels of its own so that no other kernel changes. Left out: <code>silhouettesBehindTranslucency</code> (SCCR has its own silhouettes), the <code>dryUnderWater</code> geometry flag (no free bit, and it adds code to the indirect integrator), the image test app. See <a href="../../documentation/WaterSimulation/">WaterSimulation.md</a>.</td>
 </tr>
 <tr>
 <td><code>62c1a5452</code></td>

@@ -2386,6 +2386,8 @@
       
         
       
+        
+      
     
     
     
@@ -2511,6 +2513,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documentation/WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -4149,6 +4179,17 @@
     <span class="md-ellipsis">
       
         Host particle batches — DrawParticleBatch (1.17)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#water-simulation-setwatersim--addwaterdisturbance-126" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Water simulation: SetWaterSim / AddWaterDisturbance (1.26)
       
     </span>
   </a>
@@ -6633,6 +6674,17 @@
     <span class="md-ellipsis">
       
         Host particle batches — DrawParticleBatch (1.17)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#water-simulation-setwatersim--addwaterdisturbance-126" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Water simulation: SetWaterSim / AddWaterDisturbance (1.26)
       
     </span>
   </a>
@@ -9707,6 +9759,46 @@ particles as geometry for. Not through the bridge (the slot stays null there),
 and not recorded by the API recorder. How it works:
 <a href="../../documentation/RasterParticles/#host-particle-batches">RasterParticles.md</a>.</p>
 <hr />
+<h2 id="water-simulation-setwatersim--addwaterdisturbance-126">Water simulation: <code>SetWaterSim</code> / <code>AddWaterDisturbance</code> (1.26)<a class="headerlink" href="#water-simulation-setwatersim--addwaterdisturbance-126" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">remixapi_WaterSimInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">remixapi_StructType</span><span class="w"> </span><span class="n">sType</span><span class="p">;</span><span class="w">                </span><span class="c1">// REMIXAPI_STRUCT_TYPE_WATER_SIM_INFO</span>
+<span class="w">  </span><span class="kt">void</span><span class="o">*</span><span class="w">               </span><span class="n">pNext</span><span class="p">;</span>
+<span class="w">  </span><span class="n">remixapi_Bool</span><span class="w">       </span><span class="n">clearAllDisturbances</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">remixapi_WaterSimInfo</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">remixapi_WaterDisturbanceInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">remixapi_StructType</span><span class="w">            </span><span class="n">sType</span><span class="p">;</span><span class="w">     </span><span class="c1">// REMIXAPI_STRUCT_TYPE_WATER_DISTURBANCE_INFO</span>
+<span class="w">  </span><span class="kt">void</span><span class="o">*</span><span class="w">                          </span><span class="n">pNext</span><span class="p">;</span>
+<span class="w">  </span><span class="n">remixapi_Float3D</span><span class="w">               </span><span class="n">position</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w">                          </span><span class="n">radius</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w">                          </span><span class="n">strength</span><span class="p">;</span>
+<span class="w">  </span><span class="n">remixapi_WaterDisturbanceFlags</span><span class="w"> </span><span class="n">flags</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w">                          </span><span class="n">sludgeClearStrength</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">remixapi_WaterDisturbanceInfo</span><span class="p">;</span>
+
+<span class="n">remixapi_ErrorCode</span><span class="w"> </span><span class="nf">remixapi_SetWaterSim</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">remixapi_WaterSimInfo</span><span class="o">*</span><span class="w"> </span><span class="n">info</span><span class="p">);</span>
+<span class="n">remixapi_ErrorCode</span><span class="w"> </span><span class="nf">remixapi_AddWaterDisturbance</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">remixapi_WaterDisturbanceInfo</span><span class="o">*</span><span class="w"> </span><span class="n">info</span><span class="p">);</span>
+</code></pre></div>
+<p>Ripples for the <a href="../../documentation/WaterSimulation/">water simulation</a>, which has to be on
+(<code>rtx.waterSim.enable</code>, for example with <code>SetConfigVariable</code>). While it is off, or while no animated water is in the
+scene, disturbances are dropped.</p>
+<ul>
+<li><code>AddWaterDisturbance</code> queues a round dent. <code>position</code> is in the space of this frame's instances and camera, so it is
+  relative to a moved <a href="../LargeWorldPrecision/">render origin</a>. <code>radius</code> and <code>strength</code> are in game units. <code>strength</code> is the
+  depth of the dent; a negative one raises the water, and 0 makes no wave. The height of <code>position</code> does not matter:
+  water at every height shows the waves of its place. The runtime applies up to 32 disturbances per frame in the order
+  of the calls and keeps the rest for the next frames.</li>
+<li><code>flags</code> with <code>REMIXAPI_WATER_DISTURBANCE_BIT_SLUDGE_CLEAR_ENABLED</code> clears sludge by <code>sludgeClearStrength</code> (0 or more)
+  instead of by the size of <code>strength</code>.</li>
+<li><code>SetWaterSim</code> with <code>clearAllDisturbances</code> flattens the ripples and drops the disturbances that still wait. The wind
+  waves go on.</li>
+<li><code>REMIXAPI_INSTANCE_CATEGORY_BIT_SLUDGE</code> (<code>1u &lt;&lt; 27</code>) marks an opaque instance that floats on the water and that
+  disturbances open.</li>
+</ul>
+<p><code>AddWaterDisturbance</code> returns <code>INVALID_ARGUMENTS</code> for a value that is not finite or a negative clear strength. Both slots
+are appended to <code>remixapi_Interface</code> in 1.26 (the runtime writes them only for callers that pass 1.26 or later), and both
+go through the 32-bit bridge for clients of 1.26 or later, one message per call.</p>
+<hr />
 <h2 id="game-state--setgamevalue--getgamevalue">Game-state — <code>SetGameValue</code> / <code>GetGameValue</code><a class="headerlink" href="#game-state--setgamevalue--getgamevalue" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">remixapi_ErrorCode</span><span class="w"> </span><span class="nf">SetGameValue</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
 <span class="n">remixapi_ErrorCode</span><span class="w"> </span><span class="nf">GetGameValue</span><span class="p">(</span>
@@ -10154,8 +10246,9 @@ the doc-update discipline.</p>
 <code>REMIXAPI_VERSION_MAKE(major, minor, patch)</code> to
 <code>remixapi_InitializeLibrary</code> and check the return for
 <code>REMIXAPI_ERROR_CODE_INCOMPATIBLE_VERSION</code>.</p>
-<p>The API version is 1.22.0. 1.6, 1.7, 1.8, 1.10 to 1.16 and 1.18 to 1.22 append no slot to <code>remixapi_Interface</code>; 1.9
-appends <code>SetDistortionVolumes</code> and 1.17 appends <code>DrawParticleBatch</code>. The sType <code>0x4E561005</code> is
+<p>The API version is 1.26.0. 1.6, 1.7, 1.8, 1.10 to 1.16 and 1.18 to 1.24 append no slot to <code>remixapi_Interface</code>; 1.9
+appends <code>SetDistortionVolumes</code>, 1.17 appends <code>DrawParticleBatch</code>, 1.25 appends a slot that stays null here, and 1.26
+appends <code>SetWaterSim</code> and <code>AddWaterDisturbance</code>. The sType <code>0x4E561005</code> is
 reserved for layered materials, which are deferred to a later version; <code>QueryStructSupport</code>
 reports revision 0 for it. See "Version numbers shared with the Fallout 4 line" below for 1.14 to 1.16
 and the sTypes <code>0x4E56100B</code> and <code>0x4E56100C</code>. The runtime accepts a caller with the same major
@@ -10202,8 +10295,16 @@ layouts, revisions and slots mean the same thing on both lines:</p>
   (<code>REMIXAPI_CAMERA_FRAME_EVENT_FALLBACK</code>).</li>
 <li>1.22 is the cover layer (<code>remixapi_MaterialInfoCoverEXT</code>, <code>0x4E561010</code>) and the falloff of a light
   (<code>remixapi_LightInfoFalloffEXT</code>, <code>0x4E561011</code>), and the category bit <code>REMIXAPI_INSTANCE_CATEGORY_BIT_VIEWER_LIT</code>
-  (<code>1u &lt;&lt; 31</code>), which uses up the category bits. The dielectric specular gets revision 3, and
+  (<code>1u &lt;&lt; 31</code>). The dielectric specular gets revision 3, and
   <code>remixapi_MaterialInfoTranslucentAnimatedNormalEXT</code> comes to this line. It appends no interface slot.</li>
+<li>1.23 is a version of the Fallout 4 line: the soft edge of a particle instance (<code>remixapi_InstanceInfoSoftEdgeEXT</code>).
+  Dev does not have the struct yet. It appends no interface slot, so a 1.23 caller gets the 1.17 table.</li>
+<li>1.24 and 1.25 are versions of the Skyrim line: revision 2 of the cover layer, and banks of fog (<code>SetFogVolumes</code>).
+  Dev has neither yet. The slot of <code>SetFogVolumes</code> is kept free as <code>ReservedSetFogVolumes</code> and is null.</li>
+<li>1.26 is the water simulation: the slots <code>SetWaterSim</code> and <code>AddWaterDisturbance</code> with <code>remixapi_WaterSimInfo</code>
+  (<code>0x4E560108</code>) and <code>remixapi_WaterDisturbanceInfo</code> (<code>0x4E560109</code>), and the category bit
+  <code>REMIXAPI_INSTANCE_CATEGORY_BIT_SLUDGE</code> (<code>1u &lt;&lt; 27</code>). NVIDIA's header numbers these structs 30 and 31, which this
+  header does not use.</li>
 <li>The hex tiling bit and the D3D9 texture import flags that dev added as 1.13
   are flags, not slots; the Fallout 4 line's 1.13 was OpenPBR revision 4.
   Hosts detect each feature with <code>QueryStructSupport</code>, not by the version

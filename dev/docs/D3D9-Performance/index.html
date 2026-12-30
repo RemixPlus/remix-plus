@@ -2896,6 +2896,8 @@
       
         
       
+        
+      
     
     
     
@@ -3021,6 +3023,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documentation/WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -6563,7 +6593,10 @@ are debugging tools, and their descriptions say neither is generally good for pe
   the budget has nothing to cut.</li>
 <li><strong>Size by what the player sees.</strong> Texture streaming stays within <code>rtx.texturemanager.budgetPercentageOfAvailableVram</code>
   (50%). Beyond it, textures load at lower quality, so oversized textures can cost you the sharpness of the ones that
-  matter.</li>
+  matter. With <code>rtx.texturemanager.streamBySizeOnScreen</code> (off by default), the detail that the fewest pixels show goes
+  first and no texture falls to its smallest mips while others keep more than they need.
+  <code>rtx.texturemanager.maxResolution</code> caps the size of every replacement texture, for example 2048, and
+  <code>rtx.texturemanager.limitBudgetByGpuMemory</code> sets a budget by the size of the card.</li>
 <li><strong>Stay below the staging size.</strong> A texture larger than <code>rtx.texturemanager.stagingBufferSizeMiB</code> (96) is not
   considered for streaming.</li>
 <li><strong>Use <code>preload_textures</code> rarely.</strong> That material input forces textures to the highest mip.</li>
@@ -6763,7 +6796,7 @@ kept").</p>
 <tr>
 <td style="text-align: left;">0</td>
 <td style="text-align: left;">Below 90%</td>
-<td style="text-align: left;">Drains sparse blocks, moves material textures out of them, drops mips nothing sampled for <code>rtx.vramBudget.idleMipFrames</code> and evicts micromaps unused for <code>rtx.vramBudget.idleMicromapFrames</code> (requests that wait for their bake stay). A dropped mip or micromap comes back on its next use. With <code>rtx.memory.keepOutOfView</code> both stay instead, and what was out of view the longest goes when driver usage minus free space reaches 90%.</td>
+<td style="text-align: left;">Drains sparse blocks, moves material textures out of them, drops mips nothing sampled for <code>rtx.vramBudget.idleMipFrames</code> and evicts micromaps unused for <code>rtx.vramBudget.idleMicromapFrames</code> (requests that wait for their bake stay). A dropped mip or micromap comes back on its next use. With <code>rtx.memory.keepOutOfView</code> both stay instead, and what was out of view the longest goes when driver usage minus free space reaches 90%. With <code>rtx.texturemanager.streamBySizeOnScreen</code> no mips are dropped by age.</td>
 </tr>
 <tr>
 <td style="text-align: left;">1 Elevated</td>

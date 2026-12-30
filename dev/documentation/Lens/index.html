@@ -2388,6 +2388,8 @@
       
         
       
+        
+      
     
     
     
@@ -2516,6 +2518,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -5181,7 +5211,8 @@ minus <code>t</code>.</p>
 <h2 id="motion">Motion<a class="headerlink" href="#motion" title="Permanent link">&para;</a></h2>
 <p>A lens pixel shows a point <code>X</code>, the virtual position along <code>d'</code> at the virtual distance minus <code>t</code>. Its previous pixel
 is where the previous camera saw <code>X</code> through the previous frame's lens in the same slot
-(<code>lensReprojectPosition</code>):</p>
+(<code>lensReprojectPosition</code>). Positions stay relative to the camera and the objectives here, so nothing is rounded to the
+float step at the camera's distance from the world origin:</p>
 <ol>
 <li><code>X</code> includes the surface's own motion.</li>
 <li>The previous objective direction is <code>normalize(X - O')</code>, split into <code>dA</code> and <code>dT</code> along the previous axis <code>A'</code>.</li>

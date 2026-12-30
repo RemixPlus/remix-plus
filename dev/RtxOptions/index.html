@@ -2386,6 +2386,8 @@
       
         
       
+        
+      
     
     
     
@@ -2511,6 +2513,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation/WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -10030,6 +10060,14 @@
 <td style="text-align: left;">For DLSS 4.5 frame generation, controls the number of interpolated frames for each rendered frame. Ignored for DLSS 3.0.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.dlfg.useFirstHitMotionAndDepth</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Gives DLSS and FSR frame generation the motion vector and depth of the first hit for pixels resolved by primary surface replacement (PSR), such as glass, mirrors and water.<br>Frame generation takes one vector and depth per pixel, and the PSR resolve leaves those of the last hit it reaches. For glass that is what is seen through the glass, or its reflection.<br>With this option the pixel keeps the motion and depth of the glass instead. The denoiser, the upscalers, ray reconstruction and the other passes keep the PSR values.<br>Content that moves on its own behind glass or in a reflection is then not interpolated with its own motion.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.dlss.preset</td>
 <td style="text-align: center;">int</td>
 <td style="text-align: center;">0</td>
@@ -11243,7 +11281,7 @@
 <td style="text-align: center;">False</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">Forces primary screen-space motion vectors to assume the scene geometry is static, ignoring per-object/skinned (virtual) motion. Camera motion is still fully accounted for.This reprojects the current pixel directly into the previous frame instead of reprojecting the absolute world-space hit position. This is mainly for testing purposes to detect issues due to world space position reprojection errors vs using translated world space which would be the solution.</td>
+<td style="text-align: left;">Forces primary screen-space motion vectors to assume the scene geometry is static, ignoring per-object/skinned (virtual) motion. Camera motion is still fully accounted for. This reprojects the current pixel from its NDC and depth with the camera matrices alone, where the normal path reprojects the camera-relative hit position together with its surface motion. This is mainly for testing purposes, to compare the two reprojections; a difference between them does not by itself identify its cause.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.frameFeatures.liveMaterialCounts</td>
@@ -19523,7 +19561,7 @@
 <td style="text-align: center;">50</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">The percentage of available VRAM we should use for material textures.  If material textures are required beyond this budget, then those textures will be loaded at lower quality.  Important note, it's impossible to perfectly match the budget while maintaining reasonable quality levels, so use this as more of a guideline.  If the replacements assets are simply too large for the target GPUs available vid mem, we may end up going overbudget regularly.  Defaults to 50% of the available VRAM.</td>
+<td style="text-align: left;">The percentage of available VRAM we should use for material textures.  If material textures are required beyond this budget, then those textures will be loaded at lower quality.  Important note, it's impossible to perfectly match the budget while maintaining reasonable quality levels, so use this as more of a guideline.  If the replacements assets are simply too large for the target GPUs available vid mem, we may end up going overbudget regularly.  Defaults to 50% of the available VRAM; rtx.texturemanager.limitBudgetByGpuMemory caps it.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.texturemanager.fixedBudgetEnable</td>
@@ -19558,6 +19596,22 @@
 <td style="text-align: left;">Amount of time to wait between filesystem OS events, for texture hot-reloading. In milliseconds.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.texturemanager.limitBudgetByGpuMemory</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Limits the texture budget by the GPU's memory size: 512 MiB up to 6 GiB, 1 GiB up to 8 GiB, 2 GiB up to 10 GiB, 3 GiB up to 12 GiB, 4 GiB up to 16 GiB, 6 GiB up to 24 GiB, a quarter of the memory above.<br>The available VRAM counts neither the memory other applications take later nor the geometry a new scene loads, so a percentage of it can fill a smaller GPU.<br>Not used with rtx.texturemanager.fixedBudgetEnable.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.texturemanager.maxResolution</td>
+<td style="text-align: center;">int</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">65536</td>
+<td style="text-align: left;">Largest mip of a streamed replacement texture kept in VRAM, in texels (2048 drops the 4096 mip of 4K textures). 0 = no limit. With rtx.lowMemoryGpu and rtx.texturemanager.streamBySizeOnScreen, 0 means 2048.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.texturemanager.neverDowngradeTextures</td>
 <td style="text-align: center;">bool</td>
 <td style="text-align: center;">False</td>
@@ -19588,6 +19642,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Size of a pre-allocated staging (intermediate) buffer to use when sending a texture from a RAM to GPU VRAM. If a texture size exceeds this limit, it will not be considered for the texture streaming. In mebibytes.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.texturemanager.streamBySizeOnScreen</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Decides which replacement textures keep their detail by how many pixels show each mip level, how much memory the level takes and how long ago it was last seen. When the textures do not fit the budget, all of them lose a little detail where it is seen least, and they settle there.<br>When off, textures are ranked by the detail they were sampled at and by their age, and the ones that do not fit keep only their smallest mip levels.<br>While on, rtx.vramBudget.idleMipFrames has no effect. The memory limits and rtx.memory.keepOutOfView work as before.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.timeDeltaBetweenFrames</td>
@@ -20948,6 +21010,214 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Each kind of Remix GPU memory block whose free space reaches this percent of its blocks is drained (rtx.vramBudget.drainSparseChunks).</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.cellSizeMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.04</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Size of one cell, so that the simulated area is resolution times this wide.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.detail</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">True</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Wind waves and droplet rings replace the material's normal maps.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.enable</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Moves the water with a simulation: wind waves in place of the water's normal maps, and ripples where the game reports a splash. It works on level surfaces marked as animated water, such as those in rtx.animatedWaterTextures. Costs nothing while off.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.gustSizeMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Size of the calmer and rougher patches that gusts make on the water.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.maxHeightMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">The highest a wave rises or the deepest a splash digs, which also bounds the parallax search.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.parallaxMaxSteps</td>
+<td style="text-align: center;">int</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Height samples a view ray takes at grazing angles to find the waves, a quarter of them looking straight down, and 0 for no parallax.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.resolution</td>
+<td style="text-align: center;">int</td>
+<td style="text-align: center;">512</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Cells along each side of the simulated area, which follows the camera.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.restDepthMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.04</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How far below the water mesh the water rests, so that the water line follows the shore (needs silhouettes).</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.rings.rain</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Rings everywhere, from 0 (only where splashes land) to 1 (rain).</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.rings.slope</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.35</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Steepness of the rings.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.rings.tileSizeMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1.28</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Size of one tile of the droplet texture on the water.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.rippleLifetimeSeconds</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Time for ripples to fade to about a third while the water settles back to rest.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.silhouettes</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">True</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Banks and objects hide the wave troughs behind them, at the cost of a short ray for each water pixel that looks into a trough.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.sludge.enable</td>
+<td style="text-align: center;">bool</td>
+<td style="text-align: center;">False</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Disturbances open sludge (rtx.sludgeTextures) into water.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.sludge.holeLifetimeSeconds</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Time for a hole to close to about a third, from its edges.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.sludge.holeSize</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Size of the hole a disturbance opens, in disturbance radii.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.sludge.waterMeasurementDistanceMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.12</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Distance at which light through the water under the sludge takes the waterTransmittance color.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.sludge.waterTransmittance</td>
+<td style="text-align: center;">float3</td>
+<td style="text-align: center;">0.55, 0.62, 0.38</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Color of the light through the water under the sludge after waterMeasurementDistanceMeters.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.swellLengthMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1.6</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Length of the swell waves.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.swellSlope</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.012</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Steepness of the long, gentle swell that keeps calm water alive.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.waveDirectionDegrees</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Direction the wind waves travel, measured from the first axis of the water plane.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.wavePeakLengthMeters</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.36</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Length of the largest wind waves, with shorter ones down to a sixth of it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.wavePeriodSeconds</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.77</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Time for the largest wind wave to pass a point, which sets how fast all wind waves move.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.waveSlope</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.035</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Steepness of the wind waves: 0.01 to 0.02 calm, about 0.05 breezy, 0.08 and more choppy.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.waveSpeedMetersPerSecond</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How fast ripples travel across the water.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.waveSpread</td>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">How widely the wind waves spread around their direction, from 0 (all along it) to 1 (every way).</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.wboitAdditiveBackgroundLevel</td>
@@ -22861,6 +23131,14 @@
 <td style="text-align: left;">Textures on draw calls used for the sky or are otherwise intended to be very far away from the camera at all times (no parallax).<br>Any draw calls using a texture in this list will be treated as sky and rendered as such in a manner different from typical geometry.</td>
 </tr>
 <tr>
+<td style="text-align: left;">rtx.sludgeTextures</td>
+<td style="text-align: center;">hash set</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Textures of a layer that floats on water, such as sludge, duckweed or scum. It is solid until the water simulation clears it into open water around a disturbance (rtx.waterSim.sludge.enable).<br>Needs geometry beneath the layer. Without it, the holes show empty space.<br>Has no effect on surfaces with a texture cutout.</td>
+</tr>
+<tr>
 <td style="text-align: left;">rtx.smoothNormalsTextures</td>
 <td style="text-align: center;">hash set</td>
 <td style="text-align: center;"></td>
@@ -22931,6 +23209,14 @@
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Textures on draw calls that get rtx.hostCalibration.viewerLight, usually people: skin, hair and clothes.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rtx.waterSim.rings.texture</td>
+<td style="text-align: center;">string</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Droplet texture (distance from the drop center over its radius, direction, phase), with relative paths starting at the game folder.</td>
 </tr>
 <tr>
 <td style="text-align: left;">rtx.weather.gameWeather</td>

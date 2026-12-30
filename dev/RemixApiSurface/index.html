@@ -2386,6 +2386,8 @@
       
         
       
+        
+      
     
     
     
@@ -2511,6 +2513,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation/WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -3535,6 +3565,17 @@
     <span class="md-ellipsis">
       
         remixapi_VertexSemantic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_waterdisturbanceflagbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_WaterDisturbanceFlagBit
       
     </span>
   </a>
@@ -4615,6 +4656,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#remixapi_watersiminfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_WaterSimInfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_waterdisturbanceinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_WaterDisturbanceInfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#remixapi_retainedinstanceupdate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5681,6 +5744,28 @@
     <span class="md-ellipsis">
       
         PFN_remixapi_DrawParticleBatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pfn_remixapi_setwatersim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PFN_remixapi_SetWaterSim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pfn_remixapi_addwaterdisturbance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PFN_remixapi_AddWaterDisturbance
       
     </span>
   </a>
@@ -7290,6 +7375,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#remixapi_waterdisturbanceflagbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_WaterDisturbanceFlagBit
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -8357,6 +8453,28 @@
     <span class="md-ellipsis">
       
         remixapi_ParticleBatchInfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_watersiminfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_WaterSimInfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remixapi_waterdisturbanceinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remixapi_WaterDisturbanceInfo
       
     </span>
   </a>
@@ -9436,6 +9554,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#pfn_remixapi_setwatersim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PFN_remixapi_SetWaterSim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pfn_remixapi_addwaterdisturbance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PFN_remixapi_AddWaterDisturbance
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -9548,7 +9688,7 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_VERSION_MINOR</code></td>
-<td style="text-align: left;"><code>22</code></td>
+<td style="text-align: left;"><code>26</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>REMIXAPI_VERSION_PATCH</code></td>
@@ -10318,6 +10458,10 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 <td style="text-align: left;"><code>remixapi_BufferId</code></td>
 <td style="text-align: left;"><code>uint64_t</code></td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>remixapi_WaterDisturbanceFlags</code></td>
+<td style="text-align: left;"><code>uint32_t</code></td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -10682,6 +10826,16 @@ the API, see <a href="../docs/RemixApi/"><code>docs/RemixApi.md</code></a>.</p>
 <td style="text-align: center;"><code>0x4E561011</code></td>
 <td style="text-align: left;"></td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_STRUCT_TYPE_WATER_SIM_INFO</code></td>
+<td style="text-align: center;"><code>0x4E560108</code></td>
+<td style="text-align: left;">Added in 1.26, for the water simulation. NVIDIA's header has the same structs as 30 and 31.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_STRUCT_TYPE_WATER_DISTURBANCE_INFO</code></td>
+<td style="text-align: center;"><code>0x4E560109</code></td>
+<td style="text-align: left;"></td>
+</tr>
 </tbody>
 </table>
 <h3 id="remixapi_errorcode"><code>remixapi_ErrorCode</code><a class="headerlink" href="#remixapi_errorcode" title="Permanent link">&para;</a></h3>
@@ -11042,6 +11196,11 @@ InstanceCategories order.</p>
 <td style="text-align: left;"></td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>REMIXAPI_INSTANCE_CATEGORY_BIT_SLUDGE</code></td>
+<td style="text-align: center;"><code>1 &lt;&lt; 27</code></td>
+<td style="text-align: left;">Something opaque that floats on water, such as the slime of a toxic pool. With rtx.waterSim.sludge.enable disturbances of the water open it (documentation/WaterSimulation.md). Ignored before version 1.26.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>REMIXAPI_INSTANCE_CATEGORY_BIT_HIGHLIGHT_HOSTILE</code></td>
 <td style="text-align: center;"><code>1 &lt;&lt; 28</code></td>
 <td style="text-align: left;">Remix Plus categories are taken from the top of the field down, so upstream additions from the bottom never collide with them. A runtime that predates them ignores them. Directly visible surfaces of the instance are outlined in lenses that highlight (documentation/Lens.md).</td>
@@ -11273,6 +11432,23 @@ may be called from any thread.</p>
 <td style="text-align: left;"><code>REMIXAPI_VERTEX_SEMANTIC_LAYER_WEIGHTS</code></td>
 <td style="text-align: center;"><code>8</code></td>
 <td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="remixapi_waterdisturbanceflagbit"><code>remixapi_WaterDisturbanceFlagBit</code><a class="headerlink" href="#remixapi_waterdisturbanceflagbit" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Member</th>
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>REMIXAPI_WATER_DISTURBANCE_BIT_SLUDGE_CLEAR_ENABLED</code></td>
+<td style="text-align: center;"><code>1 &lt;&lt; 0</code></td>
+<td style="text-align: left;">Clears sludge by sludgeClearStrength instead of by the size of strength.</td>
 </tr>
 </tbody>
 </table>
@@ -16735,6 +16911,83 @@ Batches are drawn back to front by their mean depth, before the raster pass's ow
 </tr>
 </tbody>
 </table>
+<h3 id="remixapi_watersiminfo"><code>remixapi_WaterSimInfo</code><a class="headerlink" href="#remixapi_watersiminfo" title="Permanent link">&para;</a></h3>
+<p>The water simulation (rtx.waterSim.*, documentation/WaterSimulation.md) moves level surfaces marked as animated water
+near the camera. Wind waves need no calls. Both functions do nothing while rtx.waterSim.enable is off.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>remixapi_StructType</code></td>
+<td style="text-align: left;"><code>sType</code></td>
+<td style="text-align: left;">REMIXAPI_STRUCT_TYPE_WATER_SIM_INFO</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>void*</code></td>
+<td style="text-align: left;"><code>pNext</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>remixapi_Bool</code></td>
+<td style="text-align: left;"><code>clearAllDisturbances</code></td>
+<td style="text-align: left;">Flattens the ripples and drops the disturbances that still wait.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="remixapi_waterdisturbanceinfo"><code>remixapi_WaterDisturbanceInfo</code><a class="headerlink" href="#remixapi_waterdisturbanceinfo" title="Permanent link">&para;</a></h3>
+<p>A round dent pressed into the simulated water, which spreads out as waves.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>remixapi_StructType</code></td>
+<td style="text-align: left;"><code>sType</code></td>
+<td style="text-align: left;">REMIXAPI_STRUCT_TYPE_WATER_DISTURBANCE_INFO</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>void*</code></td>
+<td style="text-align: left;"><code>pNext</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>remixapi_Float3D</code></td>
+<td style="text-align: left;"><code>position</code></td>
+<td style="text-align: left;">In the space of this frame's instances and camera.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>radius</code></td>
+<td style="text-align: left;">In game units.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>strength</code></td>
+<td style="text-align: left;">Depth in game units. Negative raises the water, 0 makes no wave.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>remixapi_WaterDisturbanceFlags</code></td>
+<td style="text-align: left;"><code>flags</code></td>
+<td style="text-align: left;">REMIXAPI_WATER_DISTURBANCE_BIT_*. Unknown bits are ignored.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;"><code>sludgeClearStrength</code></td>
+<td style="text-align: left;">0 or more, in game units. Read only with SLUDGE_CLEAR_ENABLED.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="remixapi_retainedinstanceupdate"><code>remixapi_RetainedInstanceUpdate</code><a class="headerlink" href="#remixapi_retainedinstanceupdate" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -17716,6 +17969,18 @@ not forward it. A runtime that predates it ignores the struct.</p>
 <ul>
 <li><code>const remixapi_ParticleBatchInfo* info</code></li>
 </ul>
+<h3 id="pfn_remixapi_setwatersim"><code>PFN_remixapi_SetWaterSim</code><a class="headerlink" href="#pfn_remixapi_setwatersim" title="Permanent link">&para;</a></h3>
+<p>Returns: <code>remixapi_ErrorCode</code></p>
+<p>Parameters:</p>
+<ul>
+<li><code>const remixapi_WaterSimInfo* info</code></li>
+</ul>
+<h3 id="pfn_remixapi_addwaterdisturbance"><code>PFN_remixapi_AddWaterDisturbance</code><a class="headerlink" href="#pfn_remixapi_addwaterdisturbance" title="Permanent link">&para;</a></h3>
+<p>Returns: <code>remixapi_ErrorCode</code></p>
+<p>Parameters:</p>
+<ul>
+<li><code>const remixapi_WaterDisturbanceInfo* info</code></li>
+</ul>
 <hr />
 <h2 id="remixapi_interface-table"><code>remixapi_Interface</code> table<a class="headerlink" href="#remixapi_interface-table" title="Permanent link">&para;</a></h2>
 <p>The function-pointer table that <code>remixapi_InitializeLibrary</code> fills out. Each field points at the matching <code>PFN_*</code> typedef documented in the previous section.</p>
@@ -18016,6 +18281,21 @@ that existed at its own version, and the runtime writes only that prefix.</p>
 <td style="text-align: left;"><code>PFN_remixapi_DrawParticleBatch</code></td>
 <td style="text-align: left;"><code>DrawParticleBatch</code></td>
 <td style="text-align: left;">Added in 1.17. The runtime writes it only for callers that pass 1.17 or later.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>void*</code></td>
+<td style="text-align: left;"><code>ReservedSetFogVolumes</code></td>
+<td style="text-align: left;">The slot of SetFogVolumes, which the Skyrim line added in 1.25. This line does not have it, so the slot is null. It must stay here: a client of 1.25 looks for SetFogVolumes in it.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PFN_remixapi_SetWaterSim</code></td>
+<td style="text-align: left;"><code>SetWaterSim</code></td>
+<td style="text-align: left;">Added in 1.26. The runtime writes them only for callers that pass 1.26 or later.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PFN_remixapi_AddWaterDisturbance</code></td>
+<td style="text-align: left;"><code>AddWaterDisturbance</code></td>
+<td style="text-align: left;"></td>
 </tr>
 </tbody>
 </table>

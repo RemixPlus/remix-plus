@@ -2386,6 +2386,8 @@
       
         
       
+        
+      
     
     
     
@@ -2511,6 +2513,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documentation/WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -5737,7 +5767,7 @@ made) with the version the runtime was built with:</p>
   <code>remixapi_lib_loadRemixDllAndInitialize</code> unloads the DLL and returns that code.</li>
 </ul>
 <p>The 32-bit bridge client applies the same rule to the version a 32-bit game passes to it.</p>
-<p>Remix Plus reports API version <strong>1.22.0</strong>. <code>rebased-9-19</code> and the first Remix Plus release candidate report
+<p>Remix Plus reports API version <strong>1.26.0</strong>. <code>rebased-9-19</code> and the first Remix Plus release candidate report
 <code>0.1000.1</code>. Major 1 marks the Remix Plus line as distinct from NVIDIA dxvk-remix (0.x) and from other forks
 (for example 0.1003.x), whose tables have other layouts.</p>
 <table>
@@ -5901,6 +5931,26 @@ that runtime's minor stay null. Structs a runtime does not read are reported wit
 <td style="text-align: left;">1.22</td>
 <td style="text-align: left;">none</td>
 <td style="text-align: left;"><code>remixapi_MaterialInfoCoverEXT</code>, <code>remixapi_LightInfoFalloffEXT</code>, <code>REMIXAPI_INSTANCE_CATEGORY_BIT_VIEWER_LIT</code>; <code>remixapi_MaterialInfoDielectricSpecularEXT</code> revision 3; <code>remixapi_MaterialInfoTranslucentAnimatedNormalEXT</code> (revision 3)</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.23</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">version of the Fallout 4 line: soft edge of a particle instance; no struct here yet</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.24</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">version of the Skyrim line: revision 2 of the cover layer; not here yet</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.25</td>
+<td style="text-align: left;">a slot that stays null (<code>ReservedSetFogVolumes</code>)</td>
+<td style="text-align: left;">version of the Skyrim line: banks of fog; not here yet</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.26</td>
+<td style="text-align: left;"><code>SetWaterSim</code>, <code>AddWaterDisturbance</code></td>
+<td style="text-align: left;"><code>remixapi_WaterSimInfo</code>, <code>remixapi_WaterDisturbanceInfo</code>, <code>REMIXAPI_INSTANCE_CATEGORY_BIT_SLUDGE</code></td>
 </tr>
 </tbody>
 </table>

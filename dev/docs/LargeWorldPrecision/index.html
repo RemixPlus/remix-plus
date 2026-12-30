@@ -2386,6 +2386,8 @@
       
         
       
+        
+      
     
     
     
@@ -2511,6 +2513,34 @@
     
   
     SCCR displacement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documentation/WaterSimulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water simulation
   
 
     
@@ -5047,7 +5077,8 @@ frame, and the camera sees that up close.</p>
 <li><strong>Fixed ray offsets.</strong> A ray that starts at a surface is pushed off by a small offset. When that offset is smaller
   than the coordinate step, the ray starts inside the surface.</li>
 <li><strong>Temporal history.</strong> Motion vectors are differences of two nearly equal large numbers, so their error is the full
-  coordinate step.</li>
+  coordinate step. Remix forms its own motion vectors relative to the camera, so its math adds no such error. What
+  the game's own positions and matrices lost before they reached Remix stays lost.</li>
 </ul>
 <h2 id="3-the-fix-keep-the-numbers-small-near-the-camera">3. The fix: keep the numbers small near the camera<a class="headerlink" href="#3-the-fix-keep-the-numbers-small-near-the-camera" title="Permanent link">&para;</a></h2>
 <p>Render everything relative to a <strong>render origin</strong> near the camera instead of the world origin. Render position plus
@@ -5130,6 +5161,13 @@ wrong for at least one frame, so a new feature that keeps a render position has 
   that never moves: render position plus <code>RenderOrigin::renderToCacheOffset()</code>, in shaders <code>renderToCachePosition()</code>
   (<code>render_origin.slangh</code>). Upscalers and frame generation get their camera in the same space.</li>
 </ul>
+<p><strong>Motion vectors need no special case.</strong> They are formed from camera-relative positions and from
+<code>RtCamera::getPreviousPositionDelta</code>, the previous ray origin minus the current one. A shift moves both origins by the
+same amount, so it cancels. Reprojecting relative to the camera and moving the render origin complete each other: the
+first works in every game without a setting, but only for the camera's own math. The second needs a host that supports
+it, and also makes vertices, acceleration structures, ray origins and light positions precise. For a new pass, reproject
+with <code>cameraTranslatedWorldPosToPrevNDC</code> and take depth from <code>translatedWorldToProjectionJittered</code> (<code>camera.slangh</code>).
+Do not multiply an absolute position with a world matrix.</p>
 <p>One pattern does not follow yet and jumps when the origin moves: the banks of the v3 haze's rolling fog
 (<code>rtx.atmosphere.hazeRollPatchiness</code>, off by default), which the NUMOS sky module ties to render positions.</p>
 <p>Three mistakes show up again and again:</p>
