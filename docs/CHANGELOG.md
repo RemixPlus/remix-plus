@@ -29,6 +29,13 @@ Entry format:
 - Docs: [RemixApi.md](RemixApi.md)   (only if a public doc covers it)
 ```
 
+## 2026-12-30
+
+### The bridge starts new D3D9 reference counts at zero
+In C++17 a new object could inherit a reference count from reused memory. The bridge initializes the counter before the first reference so that it releases resources at the right time.
+- Options: none.
+- Commits: the commit that adds this entry.
+
 ## 2026-12-29
 
 ### Shaders of external effects keep their name
