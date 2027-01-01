@@ -2033,8 +2033,10 @@ vec3 opaqueSurfaceMaterialCalcEmissiveRadiance(
   // to it. An over-driven orange fireball stays orange instead of the tone mapper turning it white, and effects below
   // the cap keep their physical emission.
   // A blended layer on a view model follows the exposure through cb.viewModelEmissiveExposureScale (resolve.slangh) and
-  // has no cap, like the solid emitters it lies on.
-  const bool viewModelLayer = cb.viewModelEmissiveExposureScale > 0.0f && surface.isViewModel;
+  // has no cap, like the solid emitters it lies on. With emissiveBlendsFadeInGamma a layer that adds light, such as a muzzle
+  // flash, is held at the display level like any other effect.
+  const bool viewModelEmitter = cb.viewModelEmissiveExposureScale > 0.0f && surface.isViewModel;
+  const bool viewModelLayer = viewModelEmitter && !(cb.emissiveBlendFadePower > 0.0f && surface.isEmissiveBlend);
   // A layer of the backdrop shows in its display colours instead (surfaceIsBackdropLayer).
   if (surfaceIsBackdropLayer(surface, surfaceInteraction))
   {
@@ -2049,6 +2051,12 @@ vec3 opaqueSurfaceMaterialCalcEmissiveRadiance(
       const float scale = cap / (max(intensity, cb.emissiveBlendReferenceIntensity) * cb.preExposure);
       emissiveRadiance *= cb.emissiveBlendReferenceIntensity > 0.0f ? scale : min(1.0f, scale);
 
+      if (cb.emissiveBlendFadePower > 0.0f && surface.isEmissiveBlend)
+      {
+        // The opacity is already in the radiance once.
+        emissiveRadiance *= pow(saturate(float(emissiveBlendOverrideInfluence)), cb.emissiveBlendFadePower);
+      }
+
       if (cb.emissiveBlendWhiteIntensity > 0.0f && intensity > cb.emissiveBlendWhiteIntensity)
       {
         // A see-through part takes its share of the strength only. A faint sheet of haze would else light up the sky.
@@ -2062,6 +2070,12 @@ vec3 opaqueSurfaceMaterialCalcEmissiveRadiance(
     if (peak > cap)
     {
       emissiveRadiance *= cap / peak;
+    }
+
+    if (viewModelEmitter)
+    {
+      // The caller multiplies the emission of every view model surface by this scale.
+      emissiveRadiance /= cb.viewModelEmissiveExposureScale;
     }
   }
 #ifdef RAY_TRACING_PRIMARY_RAY

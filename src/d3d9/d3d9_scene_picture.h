@@ -57,7 +57,9 @@ namespace dxvk {
     }
 
     bool isEarlyPass(uint64_t pass) const {
-      return m_earlyPasses.count(pass) != 0 || isLivePass(pass);
+      // Between the live picture's return and the object, every pass that reads the scene works on the picture behind the
+      // object, as one that copies it again after a blur.
+      return m_earlyPasses.count(pass) != 0 || isLivePass(pass) || (pass != 0 && m_broughtBack && awaitsObject());
     }
 
     // The game draws a pass that brings no image in, since the scene goes on after it.
@@ -73,6 +75,11 @@ namespace dxvk {
     // The game brought a picture of this frame's scene back, and the objects it draws over that belong to the scene.
     bool objectsInScene() const {
       return m_broughtBack;
+    }
+
+    // The game took the live picture of its scene, and the object over it is still to come.
+    bool awaitsObject() const {
+      return m_livePassDrawn && !m_objectDrawn;
     }
 
     // A part of such an object goes into the scene's picture. part names its mesh and texture.
@@ -95,6 +102,32 @@ namespace dxvk {
       }
       m_objectDrawn = true;
       return m_livePass == m_injectedPass && m_liveFrames + 1 == kLiveFrames;
+    }
+
+    // The interface is drawn into a texture of the screen's size, such as the screen of a device the player holds.
+    // Returns true when no scene has been drawn yet in this frame, or when the object with that screen is still to come
+    // over the live picture. It ends no scene then.
+    bool interfaceForObject(uint64_t target) {
+      if ((m_sceneDrawn && !awaitsObject()) || m_over != 0 || target == m_scene || target == m_lastInjected) {
+        return false;
+      }
+      m_interfaces.insert(target);
+      return true;
+    }
+
+    // A full-screen pass reads source and covers target. What it makes of such an interface is part of it.
+    // Returns true when that is so, which makes it no picture of a scene.
+    bool interfaceCopied(uint64_t source, uint64_t target) {
+      if (m_interfaces.count(source) == 0) {
+        return false;
+      }
+      m_interfaces.insert(target);
+      return true;
+    }
+
+    // The target holds such an interface, so what the game draws into it without a depth test belongs to it.
+    bool holdsInterface(uint64_t target) const {
+      return m_interfaces.count(target) != 0;
     }
 
     // A full-screen pass covered the target with a rendered picture. Before the scene that picture is from an earlier
@@ -220,6 +253,7 @@ namespace dxvk {
       m_livePassDrawn = false;
       m_broughtBack = false;
       m_objectParts.clear();
+      m_interfaces.clear();
       m_objectDrawn = false;
       m_sceneDrawn = false;
       m_samePicture = false;
@@ -274,6 +308,8 @@ namespace dxvk {
     bool m_objectDrawn = false;
     // The parts of the object drawn into the scene's picture in this frame.
     std::unordered_set<uint64_t> m_objectParts;
+    // The textures that hold interface drawn before this frame's scene.
+    std::unordered_set<uint64_t> m_interfaces;
     std::unordered_set<uint64_t> m_earlyPasses;
     std::unordered_set<uint64_t> m_offsetPictures;
     // The image went into the same picture as in the last frame.
